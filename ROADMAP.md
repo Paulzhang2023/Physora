@@ -57,6 +57,8 @@
 - **Motion 0.26** · RigidCarry · Three arms move a 6 kg load through a 90° turn. A swept collision blocks the whole step.
 - **Motion 0.27** · MotionPlugins · Actor plugins validate DSL arguments, expand commands and can veto a step.
 - **Motion 0.28** · MotionScene · Nearby actors and teammates stay together. Independent groups run in parallel and commit as one frame.
+- **Motion 0.29** · firstSphereImpact · Optional swept spheres detect first contact across groups during linear motion and block the entire step.
+- **Motion 0.30** · replayScene · Scene snapshots support branching. Replay checks rejected steps as well as accepted ones and reports the first mismatch.
 
 ---
 

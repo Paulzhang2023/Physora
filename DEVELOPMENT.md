@@ -8,6 +8,16 @@ This log tracks Physora's version milestones and local software simulation bench
 
 ---
 
+## Motion 0.29 / 0.30
+
+**Motion 0.29** · firstSphereImpact · Optional swept spheres detect first contact across groups during linear motion and block the entire step.
+
+**Motion 0.30** · replayScene · Scene snapshots support branching. Replay checks rejected steps as well as accepted ones and reports the first mismatch.
+
+Two workers reproduced the serial run, including contact at 31.25% of the rejected step and a successful shorter retry.
+
+---
+
 ## Motion 0.26 / 0.27 / 0.28
 
 **Motion 0.26** · RigidCarry · Three arms move a 6 kg load through a 90° turn. A swept collision blocks the whole step.

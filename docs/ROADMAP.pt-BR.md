@@ -57,6 +57,8 @@
 - **Motion 0.26** · RigidCarry · Três braços transportam uma carga de 6 kg e a giram 90°. Uma colisão no trajeto impede o avanço de toda a equipe.
 - **Motion 0.27** · MotionPlugins · Plugins por ator validam argumentos DSL, expandem comandos e podem vetar um passo.
 - **Motion 0.28** · MotionScene · Vizinhos e colegas de equipe ficam juntos. Grupos independentes são processados em paralelo e o quadro é confirmado por inteiro.
+- **Motion 0.29** · firstSphereImpact · Esferas opcionais detectam o primeiro contato entre grupos em movimento linear e bloqueiam o passo inteiro.
+- **Motion 0.30** · replayScene · Uma captura do estado permite ramificar a simulação. A reprodução também compara os passos rejeitados e indica a primeira divergência.
 
 ---
 

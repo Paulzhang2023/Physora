@@ -8,6 +8,16 @@ Este registro acompanha a evolução por versões do Physora e os resultados loc
 
 ---
 
+## Motion 0.29 / 0.30
+
+**Motion 0.29** · firstSphereImpact · Esferas opcionais detectam o primeiro contato entre grupos em movimento linear e bloqueiam o passo inteiro.
+
+**Motion 0.30** · replayScene · Uma captura do estado permite ramificar a simulação. A reprodução também compara os passos rejeitados e indica a primeira divergência.
+
+Duas threads reproduziram a execução sequencial, incluindo o contato a 31,25% do passo rejeitado e a nova tentativa bem-sucedida com um passo menor.
+
+---
+
 ## Motion 0.26 / 0.27 / 0.28
 
 **Motion 0.26** · RigidCarry · Três braços transportam uma carga de 6 kg e a giram 90°. Uma colisão no trajeto impede o avanço de toda a equipe.
