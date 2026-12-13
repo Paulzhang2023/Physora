@@ -44,7 +44,8 @@
 - **Avatar 0.3** · Troca de personagem durante um passo · Ao selecionar um GLB compatível, o solucionador de corpo inteiro se ajusta à altura e ao comprimento de cada braço. A troca preserva o alvo global e a fase do passo. O comprimento das pernas é estimado pela altura.
 - **Avatar 0.4** · Calibração corporal e caminhada contínua · Usamos as medidas do tronco e de cada perna. Em piso plano é possível caminhar, mudar de personagem ou cadência e parar com os pés juntos. Roupas justas podem herdar os pesos do esqueleto e as formas corporais compatíveis.
 - **Motion 0.13** · Planejamento de poses e controle híbrido de força e posição · Uma trajetória se adapta a diferentes comprimentos de braço, limites articulares e proporções corporais. Gestos relativos admitem amplitudes menores autorizadas. O controle segue a tangente da superfície e regula a força normal.
-- **Próximos passos** · Avançar na troca de alvo em tempo real (0.12.8), nas restrições de corredor (0.12.7) e no contato contínuo em superfícies móveis (0.14).
+- **Motion 0.13.1** · Corredores e mudança de alvo em movimento · O planejador verifica toda a curva do centro da ferramenta dentro de cada caixa reduzida. A mudança de alvo mantém a continuidade até a terceira derivada da posição e a aceleração angular. Se a mudança for rejeitada, a trajetória anterior permanece ativa.
+- **Próximos passos** · Acompanhar o contato em superfícies deformáveis (0.14) e avançar no atrito e na distribuição de carga entre contatos (0.15).
 
 ---
 

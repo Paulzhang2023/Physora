@@ -8,6 +8,14 @@ This log tracks Physora's version milestones and local software simulation bench
 
 ---
 
+## Motion 0.13.1 · Corridors and live replanning
+
+The planner checks the entire tool-centre curve against each inset box. Changing the goal preserves translation through jerk and rotation through angular acceleration. A rejected change leaves the current route intact.
+
+Nine gantry simulations at 60, 120 and 240 Hz switched exits mid-motion. The smallest sampled gap between the tool edge and its assigned boundary was 16.34 mm. This test covers the tool only.
+
+---
+
 ## Motion 0.13 · Pose planning and hybrid contact
 
 A shared pose path drives different arm lengths, joint limits and human proportions. Relative gestures can use smaller approved displacements. Contact tracking follows the surface tangent and regulates normal force.

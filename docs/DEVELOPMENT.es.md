@@ -8,6 +8,14 @@ Este registro documenta la evolución por versiones de Physora y los resultados 
 
 ---
 
+## Motion 0.13.1 · Corredores y cambio de objetivo en movimiento
+
+El planificador comprueba la curva completa del centro de la herramienta dentro de cada caja reducida. Al cambiar de objetivo mantiene la continuidad hasta la tercera derivada de la posición y la aceleración angular. Si rechaza el cambio, conserva la trayectoria anterior.
+
+En nueve simulaciones de pórtico a 60, 120 y 240 Hz se cambió de salida en movimiento. La distancia mínima medida por fotograma entre el borde de la herramienta y el límite asignado fue de 16,34 mm. Solo se evaluó la herramienta.
+
+---
+
 ## Motion 0.13 · Planificación de poses y control híbrido de fuerza y posición
 
 Una trayectoria se adapta a distintas longitudes de brazo, límites articulares y proporciones corporales. Los gestos relativos admiten amplitudes reducidas autorizadas. El control sigue la tangente de la superficie y regula la fuerza normal.

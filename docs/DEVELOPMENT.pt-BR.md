@@ -8,6 +8,14 @@ Este registro acompanha a evolução por versões do Physora e os resultados loc
 
 ---
 
+## Motion 0.13.1 · Corredores e mudança de alvo em movimento
+
+O planejador verifica toda a curva do centro da ferramenta dentro de cada caixa reduzida. A mudança de alvo mantém a continuidade até a terceira derivada da posição e a aceleração angular. Se a mudança for rejeitada, a trajetória anterior permanece ativa.
+
+Nove simulações de pórtico a 60, 120 e 240 Hz trocaram a saída durante o movimento. A folga mínima medida por quadro entre a borda da ferramenta e o limite atribuído foi de 16,34 mm. O teste avaliou apenas a ferramenta.
+
+---
+
 ## Motion 0.13 · Planejamento de poses e controle híbrido de força e posição
 
 Uma trajetória se adapta a diferentes comprimentos de braço, limites articulares e proporções corporais. Gestos relativos admitem amplitudes menores autorizadas. O controle segue a tangente da superfície e regula a força normal.
