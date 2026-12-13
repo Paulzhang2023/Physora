@@ -54,6 +54,9 @@
 - **Motion 0.24** · Núcleos Rust e WebAssembly · A cinemática inversa plana reutiliza os pivôs. WASM SIMD permite calcular transformações globais em 3D.
 - **Motion 0.25** · Instruções em linguagem natural e validação · Uma gramática limitada em chinês e inglês ou um modelo opcional propõe o transporte de uma caixa. A demonstração valida uma simulação independente antes de liberar a reprodução.
 - **Motion 0.25.1** · Motion DSL v1 e interface de planejamento · O aplicativo fornece o objetivo, o estado atual e os recursos disponíveis. Um futuro modelo poderá propor um grafo de ações ou decidir como decompor e revisar a tarefa.
+- **Motion 0.26** · RigidCarry · Três braços transportam uma carga de 6 kg e a giram 90°. Uma colisão no trajeto impede o avanço de toda a equipe.
+- **Motion 0.27** · MotionPlugins · Plugins por ator validam argumentos DSL, expandem comandos e podem vetar um passo.
+- **Motion 0.28** · MotionScene · Vizinhos e colegas de equipe ficam juntos. Grupos independentes são processados em paralelo e o quadro é confirmado por inteiro.
 
 ---
 

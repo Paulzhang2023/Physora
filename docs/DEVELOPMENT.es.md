@@ -8,6 +8,18 @@ Este registro documenta la evolución por versiones de Physora y los resultados 
 
 ---
 
+## Motion 0.26 / 0.27 / 0.28
+
+**Motion 0.26** · RigidCarry · Tres brazos transportan una carga de 6 kg y la giran 90°. Una colisión en el trayecto detiene el paso de todo el equipo.
+
+**Motion 0.27** · MotionPlugins · Los complementos por actor validan argumentos DSL, expanden comandos y pueden vetar un paso.
+
+**Motion 0.28** · MotionScene · Los vecinos y compañeros de equipo se agrupan. Los grupos independientes se procesan en paralelo y el fotograma se confirma en bloque.
+
+Con 2048 actores, los 8 fotogramas medidos tras el calentamiento coincidieron. Mediana en ms por fotograma para 1 y 32 cálculos de cinemática inversa plana por actor (serie → cuatro hilos) · `1 × IK  11.88 → 12.42 ms` · `32 × IK  86.30 → 30.83 ms`
+
+---
+
 ## Motion 0.25.1 · Motion DSL v1 e interfaz de planificación
 
 La aplicación proporciona el objetivo, el estado actual y las capacidades disponibles. Un futuro modelo podrá proponer un grafo de acciones o decidir cómo dividir y revisar la tarea.

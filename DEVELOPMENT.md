@@ -8,6 +8,18 @@ This log tracks Physora's version milestones and local software simulation bench
 
 ---
 
+## Motion 0.26 / 0.27 / 0.28
+
+**Motion 0.26** · RigidCarry · Three arms move a 6 kg load through a 90° turn. A swept collision blocks the whole step.
+
+**Motion 0.27** · MotionPlugins · Actor plugins validate DSL arguments, expand commands and can veto a step.
+
+**Motion 0.28** · MotionScene · Nearby actors and teammates stay together. Independent groups run in parallel and commit as one frame.
+
+2,048 actors, 8 measured frames after warmup. Serial and four-worker results matched. Median ms per frame at 1 and 32 planar IK solves per actor respectively · `1 × IK  11.88 → 12.42 ms` · `32 × IK  86.30 → 30.83 ms`
+
+---
+
 ## Motion 0.25.1 · Motion DSL v1 and planner contracts
 
 The host supplies the goal, current state and available capabilities. A future planner can propose an action graph or choose how to decompose and revise the task.

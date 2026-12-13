@@ -54,6 +54,9 @@
 - **Motion 0.24** · Rust and WebAssembly kernels · Batch planar IK caches pivots. Optional WASM SIMD composes 3D world transforms.
 - **Motion 0.25** · Language instructions and motion validation · A constrained Chinese and English grammar or an optional model adapter proposes a crate transfer. The demo checks a fresh simulation before enabling playback.
 - **Motion 0.25.1** · Motion DSL v1 and planner contracts · The host supplies the goal, current state and available capabilities. A future planner can propose an action graph or choose how to decompose and revise the task.
+- **Motion 0.26** · RigidCarry · Three arms move a 6 kg load through a 90° turn. A swept collision blocks the whole step.
+- **Motion 0.27** · MotionPlugins · Actor plugins validate DSL arguments, expand commands and can veto a step.
+- **Motion 0.28** · MotionScene · Nearby actors and teammates stay together. Independent groups run in parallel and commit as one frame.
 
 ---
 
