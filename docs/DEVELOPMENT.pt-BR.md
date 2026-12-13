@@ -8,6 +8,14 @@ Este registro acompanha a evolução por versões do Physora e os resultados loc
 
 ---
 
+## Motion 0.21 / 0.22 · Grafos de tarefas e transporte cooperativo
+
+A versão 0.21 inclui ramificações condicionais, espera com prazo, pausa e retomada. Na 0.22, mecanismos independentes compartilham uma carga. As juntas são atualizadas em conjunto após verificar forças de contato, limites dos atuadores, equilíbrio e colisões dos elos selecionados.
+
+Duas plataformas cartesianas concluíram os 54 transportes simulados com 3, 8 ou 14 kg, três posições do centro de massa, dois destinos e frequências de 60 a 240 Hz. Após uma interrupção e um passo rejeitado, a trajetória coincidiu com a execução contínua. A carga permaneceu horizontal e a verificação de colisões cobriu as almofadas de apoio.
+
+---
+
 ## Motion 0.20 · Comandos de movimento e execução em lote
 
 Uma fila comum permite programar a preensão, o transporte e a liberação por chamadas encadeadas ou JSON. Comparamos o desempenho de TypeScript, Rust nativo e WebAssembly.

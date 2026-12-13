@@ -8,6 +8,14 @@ This log tracks Physora's version milestones and local software simulation bench
 
 ---
 
+## Motion 0.21 / 0.22 · Task graphs and shared loads
+
+0.21 adds conditional branches, timed gates and pause/resume. In 0.22 independent rigs share one payload. All joint updates commit together after checking contact forces, drive limits, support and selected link collisions.
+
+Two Cartesian stages completed all 54 simulated transfers with 3, 8 or 14 kg, three centre-of-mass offsets, two destinations and 60–240 Hz updates. After an interruption and a rejected step, the resumed run matched the uninterrupted trajectory. The payload stayed level and collision checks covered the lifting pads.
+
+---
+
 ## Motion 0.20 · Motion commands and batch execution
 
 A shared queue runs pickup, transport and release from chained calls or JSON. The benchmark compares TypeScript, native Rust and WebAssembly.

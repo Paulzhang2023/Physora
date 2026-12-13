@@ -49,6 +49,7 @@
 - **Motion 0.16 / 0.17** · Dual-arm transport and dynamic balance · 0.16 coordinates two grasp sites and replans after braking. 0.17 uses link inertia, momentum and ground reactions to check stability at each step.
 - **Motion 0.18 / 0.19** · Actuator limits and contact transitions · 0.18 estimates joint effort from inertia, gravity and external forces. 0.19 checks swept link capsules and sequences pickup, transport and release.
 - **Motion 0.20** · Motion commands and batch execution · A shared queue runs pickup, transport and release from chained calls or JSON. The benchmark compares TypeScript, native Rust and WebAssembly.
+- **Motion 0.21 / 0.22** · Task graphs and shared loads · 0.21 adds conditional branches, timed gates and pause/resume. In 0.22 independent rigs share one payload. All joint updates commit together after checking contact forces, drive limits, support and selected link collisions.
 
 ---
 
