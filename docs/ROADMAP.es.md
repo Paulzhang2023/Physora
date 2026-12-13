@@ -41,6 +41,7 @@
 - **0.12.5**: Completada la verificación de seguimiento de pose en lazo cerrado con el solver multiarticular a 60 / 120 / 240 Hz en múltiples longitudes de brazo y escenarios humanos de pies fijos, con **138 pruebas aprobadas**. [Ver registro de desarrollo](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.es.md)
 - **Avatar 0.1 / Expression 0.1** · Adaptación de movimiento y expresiones. Se evaluarán más esqueletos, medidas corporales y deformaciones de la ropa.
 - **Avatar 0.2** · Coordinación de hombros y mirada · Cada brazo se adapta a su longitud medida. Los gestos relativos cambian de dirección suavemente y los objetivos en coordenadas globales permanecen fijos. Los ojos se adelantan a la cabeza sin modificar los contactos físicos.
+- **Avatar 0.3** · Cambio de personaje durante un paso · Al seleccionar un GLB compatible, el solucionador de cuerpo entero se ajusta a la estatura y la longitud de cada brazo. Se mantienen el objetivo global y la fase del paso. La longitud de las piernas se estima a partir de la estatura.
 - **Siguiente paso**: Avanzar en replanificación en vivo (0.12.8) y restricciones de corredor (0.12.7), e iniciar el control híbrido fuerza/posición (0.13).
 
 ---

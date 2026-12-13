@@ -8,6 +8,14 @@ This log tracks Physora's version milestones and local software simulation bench
 
 ---
 
+## Avatar 0.3 · Switching characters during a step
+
+Select a compatible GLB to fit the full-body solver to its height and arm lengths. Switching preserves the world target and step phase. Leg lengths still scale with height.
+
+Four characters reached the same target in the browser. Across 18 simulated forward steps and returns on level ground, planted ankle drift stayed below 0.001 mm. This measures skeleton joints only. All 160 local tests passed.
+
+---
+
 ## Avatar 0.2 · Shoulder assistance and gaze tracking
 
 Both arms use their own measured lengths. Relative gestures ease through changes of direction, while world targets stay fixed. Eyes lead the head visually without changing physical contacts.

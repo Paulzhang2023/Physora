@@ -41,6 +41,7 @@
 - **0.12.5**: Completed closed-loop pose trajectory following with the multi-joint solver across 60 / 120 / 240 Hz, varied arm dimensions, and fixed-foot full-body scenarios, with **138 tests passing**. [See Development Log](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md)
 - **Avatar 0.1 / Expression 0.1** · Character retargeting and expressions. Next steps include more rig mappings, body measurements and clothing deformation.
 - **Avatar 0.2** · Shoulder assistance and gaze tracking · Both arms use their own measured lengths. Relative gestures ease through changes of direction, while world targets stay fixed. Eyes lead the head visually without changing physical contacts.
+- **Avatar 0.3** · Switching characters during a step · Select a compatible GLB to fit the full-body solver to its height and arm lengths. Switching preserves the world target and step phase. Leg lengths still scale with height.
 - **Next**: Advance live online retargeting (0.12.8) and corridor constraints (0.12.7), then initiate 0.13 hybrid force/position control.
 
 ---

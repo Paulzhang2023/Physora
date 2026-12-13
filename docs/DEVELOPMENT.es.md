@@ -8,6 +8,14 @@ Este registro documenta la evolución por versiones de Physora y los resultados 
 
 ---
 
+## Avatar 0.3 · Cambio de personaje durante un paso
+
+Al seleccionar un GLB compatible, el solucionador de cuerpo entero se ajusta a la estatura y la longitud de cada brazo. Se mantienen el objetivo global y la fase del paso. La longitud de las piernas se estima a partir de la estatura.
+
+Cuatro personajes alcanzaron el mismo objetivo en el navegador. En 18 simulaciones de avance y retorno en terreno plano, el tobillo de apoyo se desplazó menos de 0,001 mm. La medición solo abarca las articulaciones del esqueleto. Se superaron las 160 pruebas locales.
+
+---
+
 ## Avatar 0.2 · Coordinación de hombros y mirada
 
 Cada brazo se adapta a su longitud medida. Los gestos relativos cambian de dirección suavemente y los objetivos en coordenadas globales permanecen fijos. Los ojos se adelantan a la cabeza sin modificar los contactos físicos.

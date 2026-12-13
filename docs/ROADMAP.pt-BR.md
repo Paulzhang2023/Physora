@@ -41,6 +41,7 @@
 - **0.12.5**: Validação de seguimento de pose em malha fechada com o solver multiarticular a 60 / 120 / 240 Hz em diferentes comprimentos de braço e cenários humanos de pés fixos concluída, com **138 testes aprovados**. [Ver registro de desenvolvimento](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.pt-BR.md)
 - **Avatar 0.1 / Expression 0.1** · Adaptação de movimentos e expressões. As próximas etapas incluem mais esqueletos, medidas corporais e deformação de roupas.
 - **Avatar 0.2** · Coordenação dos ombros e do olhar · Cada braço usa sua própria medida. Os gestos relativos mudam suavemente de direção e os alvos globais permanecem fixos. Os olhos se movem antes da cabeça sem alterar os contatos físicos.
+- **Avatar 0.3** · Troca de personagem durante um passo · Ao selecionar um GLB compatível, o solucionador de corpo inteiro se ajusta à altura e ao comprimento de cada braço. A troca preserva o alvo global e a fase do passo. O comprimento das pernas é estimado pela altura.
 - **Próximos passos**: Avançar no replanejamento online (0.12.8) e nas restrições de corredor (0.12.7), iniciando em seguida o controle híbrido força/posição (0.13).
 
 ---
