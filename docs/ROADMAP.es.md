@@ -45,7 +45,8 @@
 - **Avatar 0.4** · Calibración corporal y marcha continua · Se usan las medidas del torso y de cada pierna. En terreno llano se puede caminar, cambiar de personaje o cadencia y detenerse con los pies juntos. Las prendas ajustadas pueden heredar los pesos del esqueleto y las formas corporales compatibles.
 - **Motion 0.13** · Planificación de poses y control híbrido de fuerza y posición · Una trayectoria se adapta a distintas longitudes de brazo, límites articulares y proporciones corporales. Los gestos relativos admiten amplitudes reducidas autorizadas. El control sigue la tangente de la superficie y regula la fuerza normal.
 - **Motion 0.13.1** · Corredores y cambio de objetivo en movimiento · El planificador comprueba la curva completa del centro de la herramienta dentro de cada caja reducida. Al cambiar de objetivo mantiene la continuidad hasta la tercera derivada de la posición y la aceleración angular. Si rechaza el cambio, conserva la trayectoria anterior.
-- **Siguiente paso** · Seguir el contacto en superficies deformables (0.14) y abordar la fricción y el reparto de cargas entre contactos (0.15).
+- **Motion 0.14 / 0.15** · Superficies móviles y fuerzas de contacto · 0.14 sigue puntos materiales de una malla deformable. 0.15 añade adherencia y deslizamiento, realimentación de fuerza y par, y reparto de cargas con restricciones.
+- **Siguiente paso** · Coordinar el agarre con dos brazos en lazo cerrado y replanificar ante obstáculos móviles (0.16).
 
 ---
 

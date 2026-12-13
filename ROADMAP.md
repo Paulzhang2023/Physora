@@ -45,7 +45,8 @@
 - **Avatar 0.4** · Body calibration and continuous walking · The solver uses measured torso and leg dimensions. Characters can switch mid-walk, change cadence and stop with both feet together on level ground. Close garments can inherit skin weights and supported body shapes.
 - **Motion 0.13** · Pose planning and hybrid contact · A shared pose path drives different arm lengths, joint limits and human proportions. Relative gestures can use smaller approved displacements. Contact tracking follows the surface tangent and regulates normal force.
 - **Motion 0.13.1** · Corridors and live replanning · The planner checks the entire tool-centre curve against each inset box. Changing the goal preserves translation through jerk and rotation through angular acceleration. A rejected change leaves the current route intact.
-- **Next** · Track persistent contact on deforming surfaces (0.14), then add friction and multi-contact load distribution (0.15).
+- **Motion 0.14 / 0.15** · Moving surfaces and contact forces · 0.14 tracks material points as a mesh deforms. 0.15 adds stick and slip, force and torque feedback, and constrained load sharing across point contacts.
+- **Next** · Coordinate two arms under closed-loop constraints and replan around moving obstacles (0.16).
 
 ---
 

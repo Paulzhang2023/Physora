@@ -8,6 +8,14 @@ This log tracks Physora's version milestones and local software simulation bench
 
 ---
 
+## Motion 0.14 / 0.15 · Moving surfaces and contact forces
+
+0.14 tracks material points as a mesh deforms. 0.15 adds stick and slip, force and torque feedback, and constrained load sharing across point contacts.
+
+In nine scans at 60–240 Hz with a 12 N target, peak force error after travel began was below 0.121 N. For two independent stages targeting 24 N total after 0.5 s of settling, peak errors were below 0.234 N in summed normal load and 0.078 N·m in its moment. This excludes drag moments.
+
+---
+
 ## Motion 0.13.1 · Corridors and live replanning
 
 The planner checks the entire tool-centre curve against each inset box. Changing the goal preserves translation through jerk and rotation through angular acceleration. A rejected change leaves the current route intact.

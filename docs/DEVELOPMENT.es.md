@@ -8,6 +8,14 @@ Este registro documenta la evolución por versiones de Physora y los resultados 
 
 ---
 
+## Motion 0.14 / 0.15 · Superficies móviles y fuerzas de contacto
+
+0.14 sigue puntos materiales de una malla deformable. 0.15 añade adherencia y deslizamiento, realimentación de fuerza y par, y reparto de cargas con restricciones.
+
+En nueve barridos de 12 N a 60–240 Hz, el error máximo de fuerza tras iniciar el recorrido fue inferior a 0,121 N. En dos plataformas independientes con un objetivo total de 24 N, tras 0,5 s los errores máximos de fuerza normal total y de su momento fueron inferiores a 0,234 N y 0,078 N·m. Se excluyó el momento de fricción.
+
+---
+
 ## Motion 0.13.1 · Corredores y cambio de objetivo en movimiento
 
 El planificador comprueba la curva completa del centro de la herramienta dentro de cada caja reducida. Al cambiar de objetivo mantiene la continuidad hasta la tercera derivada de la posición y la aceleración angular. Si rechaza el cambio, conserva la trayectoria anterior.

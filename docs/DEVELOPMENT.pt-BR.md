@@ -8,6 +8,14 @@ Este registro acompanha a evolução por versões do Physora e os resultados loc
 
 ---
 
+## Motion 0.14 / 0.15 · Superfícies móveis e forças de contato
+
+A versão 0.14 acompanha pontos materiais da malha deformável. A 0.15 inclui aderência e deslizamento, realimentação de força e torque e distribuição de cargas com restrições.
+
+Em nove varreduras de 12 N a 60–240 Hz, o erro máximo de força após o início do percurso ficou abaixo de 0,121 N. Em duas plataformas independentes com meta total de 24 N, após 0,5 s os erros máximos da força normal total e de seu momento ficaram abaixo de 0,234 N e 0,078 N·m. O momento do atrito foi excluído.
+
+---
+
 ## Motion 0.13.1 · Corredores e mudança de alvo em movimento
 
 O planejador verifica toda a curva do centro da ferramenta dentro de cada caixa reduzida. A mudança de alvo mantém a continuidade até a terceira derivada da posição e a aceleração angular. Se a mudança for rejeitada, a trajetória anterior permanece ativa.
