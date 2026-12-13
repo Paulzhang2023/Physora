@@ -1,174 +1,176 @@
-# Physora 开发日志
+# Physora Development Log
 
-[项目说明](.github/README.md) · [开发路线](ROADMAP.md) · [GitHub 仓库](https://github.com/Paulzhang2023/Physora)
+**English** | [简体中文](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.zh-CN.md) | [繁體中文](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.zh-TW.md) | [日本語](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.ja.md) | [한국어](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.ko.md) | [Español](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.es.md) | [Português](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.pt-BR.md) | [العربية](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.ar.md)
 
-以下按版本记录 Physora 的主要能力演进与本地软件模拟验证结果（所有性能数据均来自 Apple M5 Pro、Node.js 24 环境，尚未做实物硬件标定）。
+[Overview](https://github.com/Paulzhang2023/Physora/blob/main/.github/README.md) · [Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/ROADMAP.md) · [GitHub Repository](https://github.com/Paulzhang2023/Physora)
 
----
-
-## Motion 0.12.5 & Rig 0.7.2 · 位姿轨迹与多关节闭环跟随
-
-本版本将轨迹规划与多关节运动求解器打通，使机械臂与全身骨架能够在关节限位、速度/加速度限制及安全边界约束下，稳定跟随空间位姿轨迹。
-
-- **闭环跟随与容错保护**：当机构受限于关节速率出现滞后时，系统自动放慢或暂停参考进度，超时后明确上报阻塞状态；遇到安全边界拦截或不可行目标时，完整保持当前构型与时钟，不破坏运行状态。
-- **灵活的姿态约束**：支持在位置优先场景下放开局部旋转自由度，避免因过约束导致动作中断。
-
-### 多工况跟随对照（位置容差 1 mm · 旋转容差 0.003 rad）
-
-**机械臂不同臂长、限速与关节下限（120 Hz）**
-
-| 工况（臂长 / 下限 / 关节限速） | 状态 | 完成度 | 峰值位置误差 | 峰值旋转误差 | 峰值关节速度 |
-| --- | --- | --- | --- | --- | --- |
-| 标准臂（0.31 m / 0.1 / 2.0 rad/s） | 完成 | 100% | 0.170 mm | 8.3×10⁻⁶ rad | 0.966 rad/s |
-| 长臂（0.39 m / 0.1 / 2.0 rad/s） | 完成 | 100% | 0.069 mm | 6.7×10⁻⁶ rad | 0.720 rad/s |
-| 低限速（0.31 m / 0.1 / 0.55 rad/s） | 完成 | 100% | 1.664 mm | 5.1×10⁻⁴ rad | 0.550 rad/s |
-| 收紧下限（0.31 m / 1.2 / 2.0 rad/s） | 受限停止 | 58.2% | 1.175 mm | 8.3×10⁻⁶ rad | 0.919 rad/s |
-| 短臂（0.26 m / 0.1 / 2.0 rad/s） | 受限停止 | 61.8% | 2.010 mm | 1.2×10⁻⁵ rad | 2.000 rad/s |
-
-同一组工况在 60 / 120 / 240 Hz 下均完成验证：提高频率后峰值位置误差单调收敛（标准臂由 0.243 mm 降至 0.134 mm）。
-
-**全身人体固定双脚跟随（120 Hz）**
-
-| 身高 / 工况 | 状态 | 完成度 | 峰值位置误差 | 峰值旋转误差 | 双脚漂移 |
-| --- | --- | --- | --- | --- | --- |
-| 1.55 m · 标准路径 | 完成 | 100% | 0.499 mm | 2.7×10⁻⁴ rad | ~1.0×10⁻¹⁵ m |
-| 1.85 m · 标准路径 | 完成 | 100% | 0.379 mm | 2.5×10⁻⁴ rad | ~9.8×10⁻¹⁶ m |
-| 1.55 m · 抬高目标（严控姿态） | 受限停止 | 52.6% | 1.114 mm | 7.1×10⁻⁴ rad | ~8.1×10⁻¹⁶ m |
-| 1.85 m · 抬高目标（严控姿态） | 受限停止 | 53.9% | 1.153 mm | 8.1×10⁻⁴ rad | ~8.2×10⁻¹⁶ m |
-| 1.55 m · 抬高目标（释放局部旋转） | 完成 | 100% | 0.040 mm | 0.328 rad | ~1.4×10⁻¹⁵ m |
-| 1.85 m · 抬高目标（释放局部旋转） | 完成 | 100% | 0.032 mm | 0.283 rad | ~9.4×10⁻¹⁶ m |
-
-- **验证**：138 项自动化测试全部通过；确立双轨授权策略（个人、学术及 10 人及以下小团队免费；超过 10 人按商业授权处理）。
+This log tracks Physora's version milestones and local software simulation benchmarks (measured on Apple M5 Pro, Node.js 24; not yet calibrated against physical hardware).
 
 ---
 
-## Motion 0.12.4 · 空间曲线与位姿轨迹原型
+## Motion 0.12.5 & Rig 0.7.2 · Closed-Loop Multi-Joint Pose Following
 
-本版本将空间几何路径、速度时间规划与工具姿态控制解耦，支持在保持原有几何路径不变的前提下动态调整过弯限速与停顿点。
+Connected spatial pose trajectories with the multi-joint motion solver so robotic arms and full-body skeletons can track 3D pose paths under joint limits, velocity/acceleration bounds, and safety guards.
 
-### 弯道限速对比（路径全长约 2.163 m，起终点静止）
+- **Closed-loop tracking & fault isolation**: When joint rate limits cause lag, the reference clock automatically slows or pauses and reports a stall after timeout; safety-guard triggers or infeasible targets cleanly preserve the current pose and clock.
+- **Flexible orientation constraints**: Supports relaxing local rotation when position tracking takes priority, preventing over-constrained stalls.
 
-| 侧向加速度上限 | 采样侧向峰值 | 最大弯曲处速度 | 总时长 |
-| --- | --- | --- | --- |
+### Multi-Scenario Tracking Benchmarks (1 mm position / 0.003 rad rotation tolerance)
+
+**Robotic arm across link lengths, joint speed limits, and lower bounds (120 Hz)**
+
+| Case (arm length / lower limit / speed limit) | Status | Progress | Peak Position Error | Peak Rotation Error | Peak Joint Speed |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Standard arm (0.31 m / 0.1 / 2.0 rad/s) | Done | 100% | 0.170 mm | 8.3×10⁻⁶ rad | 0.966 rad/s |
+| Long arm (0.39 m / 0.1 / 2.0 rad/s) | Done | 100% | 0.069 mm | 6.7×10⁻⁶ rad | 0.720 rad/s |
+| Low speed (0.31 m / 0.1 / 0.55 rad/s) | Done | 100% | 1.664 mm | 5.1×10⁻⁴ rad | 0.550 rad/s |
+| Tightened lower bound (0.31 m / 1.2 / 2.0 rad/s) | Stalled | 58.2% | 1.175 mm | 8.3×10⁻⁶ rad | 0.919 rad/s |
+| Short arm (0.26 m / 0.1 / 2.0 rad/s) | Stalled | 61.8% | 2.010 mm | 1.2×10⁻⁵ rad | 2.000 rad/s |
+
+All arm cases were also verified at 60 / 120 / 240 Hz: peak position error converges monotonically with higher frequency (standard arm: 0.243 mm at 60 Hz down to 0.134 mm at 240 Hz).
+
+**Full-body human fixed-foot tracking (120 Hz)**
+
+| Height / Case | Status | Progress | Peak Position Error | Peak Rotation Error | Foot Drift |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1.55 m · Standard path | Done | 100% | 0.499 mm | 2.7×10⁻⁴ rad | ~1.0×10⁻¹⁵ m |
+| 1.85 m · Standard path | Done | 100% | 0.379 mm | 2.5×10⁻⁴ rad | ~9.8×10⁻¹⁶ m |
+| 1.55 m · Elevated target (strict orientation) | Stalled | 52.6% | 1.114 mm | 7.1×10⁻⁴ rad | ~8.1×10⁻¹⁶ m |
+| 1.85 m · Elevated target (strict orientation) | Stalled | 53.9% | 1.153 mm | 8.1×10⁻⁴ rad | ~8.2×10⁻¹⁶ m |
+| 1.55 m · Elevated target (free local rotation) | Done | 100% | 0.040 mm | 0.328 rad | ~1.4×10⁻¹⁵ m |
+| 1.85 m · Elevated target (free local rotation) | Done | 100% | 0.032 mm | 0.283 rad | ~9.4×10⁻¹⁶ m |
+
+- **Verification**: **138 automated tests passing**; established dual-tier licensing (free for individuals, academia, and teams ≤ 10 people; commercial license for teams > 10 people).
+
+---
+
+## Motion 0.12.4 · Spatial Curves & Pose Trajectory Prototype
+
+Decoupled geometric path definition from speed scheduling and tool orientation, allowing corner speed limits and explicit stops to be adjusted without altering the underlying spatial curve.
+
+### Corner Speed Comparison (~2.163 m curve, rest-to-rest)
+
+| Lateral Acceleration Cap | Sampled Lateral Peak | Speed at Tightest Bend | Total Duration |
+| :--- | :--- | :--- | :--- |
 | 0.4 m/s² | 0.383 m/s² | 0.425 m/s | 4.270 s |
 | 1.6 m/s² | 1.504 m/s² | 0.851 m/s | 2.924 s |
 
-- **能力范围**：支持平滑空间曲线、自动弯道减速、显式停顿、多轴同步以及位置与姿态的协同规划。
-- **验证**：132 项自动化测试通过，桌面及移动端浏览器交互检查通过，五个独立包本地安装验证通过。
+- **Capabilities**: Smooth spatial curves, automatic corner slowdown, explicit stops, multi-axis synchronization, and coordinated position/orientation planning.
+- **Verification**: 132 automated tests passing, desktop and mobile browser checks passing, and 5 standalone packages verified offline.
 
 ---
 
-## Physora 0.2 规划基线（Rig 0.7.1 · Motion 0.12.1 · Human 0.12.0 · Surface 0.11.0）
+## Physora 0.2 Baseline (Rig 0.7.1 · Motion 0.12.1 · Human 0.12.0 · Surface 0.11.0)
 
-确立 Physora 0.2 系统级演进方向，并完成核心求解器的性能优化与稳定性基线验证：
+Established the Physora 0.2 roadmap and completed high-frequency solver optimization and stability verification:
 
-- **能力覆盖**：通用骨架支持多自由度目标、指向约束、闭环机构（如四连杆、双脚固定伸手与双末端协同）；人体模块支持独立体型与平地单步前伸；表面模块支持动态网格接触、粘滑与柔性材料响应。
-- **性能提升（120 Hz，仅计求解与轨迹记录）**：
-  - 20 条机械臂链极限伸展的单帧中位耗时由约 2.03 ms 降至 **0.38 ms**；
-  - 全身人体复杂约束求解的单帧中位耗时由约 1.33 ms 降至 **0.61 ms**；
-  - 五组历史基准的关节轨迹输出与优化前保持完全一致。
-- **验证**：123 项自动化测试通过。
-
----
-
-## Motion 0.11 · 尺寸自适应与柔顺接触反馈
-
-本版本让运动系统能够根据不同体型、臂长与机构比例自动适配动作，而非依赖固定经验参数，并打通了柔性物体的双向接触反馈。
-
-- **自由动作与现实接触分离**：挥手、伸展等自由动作随自身比例自然迁移；桌面接触、抓取、按压等任务则保持真实世界目标，由骨架自动求解可达姿态，超出范围时报告距离缺口。
-- **机械臂柔顺按压对照（目标压入 12 mm，同一高模量柔性样块）**：
-
-| 上臂 / 前臂 | 关节力反馈 | 实际压入 | 垂直反力 |
-| --- | --- | --- | --- |
-| 160 / 160 mm | 关闭 | 12.00 mm | 7.05 N |
-| 160 / 160 mm | 开启 | 9.20 mm | 4.94 N |
-| 190 / 140 mm | 开启 | 9.22 mm | 4.91 N |
-| 140 / 190 mm | 开启 | 9.23 mm | 4.98 N |
-| 120 / 120 mm（高基座） | 开启 | 未接触 | 0 N |
-
-- **验证**：96 项自动化测试通过，五个独立包仓库外安装验证通过。
+- **Coverage**: Generic rigs support multi-DOF targets, pointing constraints, and closed-loop linkages (four-bar, fixed-foot reaching, dual-effector coordination); Human supports parametric body sizing and single-step reaching; Surface supports dynamic mesh contact, stick-slip, and deformable material response.
+- **Performance (120 Hz, solve + logging only)**:
+  - 20 serial chains at full extension: median frame time reduced from ~2.03 ms to **0.38 ms**;
+  - 81-node full-body human constraint solving: median frame time reduced from ~1.33 ms to **0.61 ms**;
+  - All five historical benchmark trajectories remained identical to pre-optimization hashes.
+- **Verification**: 123 automated tests passing.
 
 ---
 
-## Motion 0.10 · 分层柔性材料与恒力交互
+## Motion 0.11 · Geometric Adaptation & Compliant Contact Feedback
 
-- **能力升级**：支持多层复合柔性材料模拟（可独立配置软硬层与回弹特性）、恒力按压控制、多点载荷分配与压力中心估算，以及与刚体物理引擎的双向反力联动。
-- **模拟对照**：施加 12 N 恒力时，软芯材料压入 13.76 mm、硬芯材料压入 6.95 mm；固定压入 12 mm 时，软芯反力 9.85 N、硬芯反力 26.66 N。无刚性地面落球测试可稳定收敛至球体自重平衡。
-- **验证**：84 项自动化测试通过。
+Enabled motion routines to adapt automatically to body proportions, arm lengths, and mechanical dimensions rather than fixed constants, and closed the bidirectional contact feedback loop with deformable bodies.
 
----
+- **Free motion vs. physical contact**: Expressive motions scale naturally with body proportions, while tabletop contact, grasping, and pressing preserve world-space targets and report reach gaps when out of range.
+- **Compliant arm press comparison (12 mm target indentation on a high-modulus deformable block)**:
 
-## Motion 0.9 · 大规模网格查询加速与曲面拖动
+| Upper / Forearm | Joint Force Feedback | Actual Indentation | Vertical Reaction |
+| :--- | :--- | :--- | :--- |
+| 160 / 160 mm | Off | 12.00 mm | 7.05 N |
+| 160 / 160 mm | On | 9.20 mm | 4.94 N |
+| 190 / 140 mm | On | 9.22 mm | 4.91 N |
+| 140 / 190 mm | On | 9.23 mm | 4.98 N |
+| 120 / 120 mm (elevated base) | On | No contact | 0 N |
 
-- **能力升级**：大幅优化大型动态三角网格的空间查询效率，支持探头与运动表面同时移动时的连续防穿透检测，以及曲面旋转/弯曲时的切向粘滑与回弹模拟。
-- **查询性能对比（131,072 个三角形）**：最近点查询中位耗时由 0.584 ms 降至 **0.0116 ms**（提速约 50 倍）。
-- **验证**：72 项自动化测试通过。
-
----
-
-## Motion 0.8 · 运动网格接触与多动作协调
-
-- **能力升级**：支持多条动作轨道同步与错峰编排，实现骨骼蒙皮运动与动态三角网格接触形变的实时联动，并区分表面自身运动与外部相对滑动。
-- **性能验证（3,560 顶点 / 7,040 三角形）**：30 / 60 / 120 Hz 下单帧全流程（含骨架、蒙皮、接触检测与校正，不含渲染）P95 耗时分别为 **0.947 ms / 0.944 ms / 0.956 ms**，接触贴合误差 < 0.001 mm。
-- **验证**：64 项自动化测试通过。
+- **Verification**: 96 automated tests passing and 5 standalone packages verified outside the workspace.
 
 ---
 
-## Motion 0.7 · 曲面接触与连续动作衔接
+## Motion 0.10 · Layered Soft Materials & Constant-Force Interaction
 
-- **能力升级**：将柔性接触扩展至平面与随载体旋转的曲面，支持多点切向拖动、回弹及多段关键点之间的连续平滑过渡。
-- **性能实测（11,481 顶点，纯计算不含渲染）**：平面单点 / 四点单帧 P95 为 **0.113 ms / 0.260 ms**；曲面单点 / 四点单帧 P95 为 **0.172 ms / 0.351 ms**。
-- **验证**：57 项自动化测试通过。
-
----
-
-## Motion 0.6 · 连续碰撞预判与主动避障
-
-- **能力升级**：引入帧间连续防穿透检测、平滑限位驱动、基于实际模型尺寸的自适应安全范围计算，以及机械结构的主动避障与沿面滑动响应。
-- **验证**：50 项自动化测试通过，五个独立包均升级至 0.6.0 并通过独立安装验证。
+- **Highlights**: Added multi-layer soft material simulation with configurable stiffness and recovery, constant-force pressing control, multi-contact load sharing and center-of-pressure estimation, and bidirectional reaction coupling with rigid-body physics.
+- **Simulation results**: Under 12 N constant force, soft core indented 13.76 mm vs. firm core 6.95 mm; at 12 mm fixed travel, reactions were 9.85 N vs. 26.66 N. Free-falling sphere tests settled cleanly to gravity equilibrium without a rigid floor.
+- **Verification**: 84 automated tests passing.
 
 ---
 
-## Motion 0.5 · GLB 模型重定向、自碰撞与柔性表面原型
+## Motion 0.9 · Large-Mesh Query Acceleration & Curved Surface Drag
 
-- **能力升级**：支持本地导入 GLB 模型并进行骨骼映射与动作重定向（保留原模型骨长与绑定姿态）、实时自碰撞检测，以及零依赖的柔性表面接触形变原型（请求压入 20 mm 时，刚性表面 0 mm、泡棉 19 mm、仿皮肤 11.6 mm）。
-- **架构边界**：确立核心包与渲染器、行业预设严格解耦的约束，并通过自动化边界测试验证。
-- **验证**：41 项自动化测试通过。
-
----
-
-## Motion 0.4 · 通用骨架与人体预设拆包
-
-- **架构拆分**：将通用多关节骨架引擎（`@physora/rig`，零运行时依赖，压缩约 7 KB）与人体骨架预设（`@physora/human`，压缩约 3 KB）彻底解耦为独立包，同步验证工业龙门夹爪与全身人体骨架两类场景。
-- **验证**：29 项自动化测试通过。
+- **Highlights**: Accelerated spatial queries on large dynamic triangle meshes, added continuous anti-tunneling detection for simultaneously moving probes and meshes, and implemented tangential stick-slip drag and recovery on rotating/bending curved surfaces.
+- **Query benchmark (131,072 triangles)**: Median closest-point query dropped from 0.584 ms to **0.0116 ms** (~50× speedup).
+- **Verification**: 72 automated tests passing.
 
 ---
 
-## Motion 0.3 · 三维多关节联动与反关节防护
+## Motion 0.8 · Moving-Mesh Contact & Multi-Track Coordination
 
-- **能力升级**：构建三维多关节串联求解能力，解决运动中的反关节、翻转与姿态漂移问题，支持局部旋转轴、单向限位、父子动态耦合限位与整体速度约束。
-- **验证**：23 项自动化测试通过；连续 5 轮往返姿态差异 < 0.001 rad，1,800 帧重复测试零反折，抓取对齐误差 < 1 mm。
-
----
-
-## Motion 0.2 · 平滑连续运动、多关节求解与物理抓取
-
-- **能力升级**：提升运动加速度连续性，新增多轨迹权重混合、多关节限位求解、静态障碍越障规划与刚体物理抓取释放，并完成 TypeScript 与 Rust/WASM 批量求解的性能对照（3,000 组并发求解中位耗时：TS 2.863 ms vs Rust/WASM 2.471 ms，最大角度差 $2.44 \times 10^{-15}$ rad）。
-- **验证**：16 项自动化测试通过。
+- **Highlights**: Added synchronized and staggered multi-track motion orchestration, real-time coupling between skinned skeleton motion and dynamic mesh contact deformation, and separation of carrier motion from relative surface slip.
+- **Performance (3,560 vertices / 7,040 triangles)**: Full-step P95 (rig, skinning, contact, and correction, excluding rendering) measured **0.947 ms / 0.944 ms / 0.956 ms** at 30 / 60 / 120 Hz, with contact fit error < 0.001 mm.
+- **Verification**: 64 automated tests passing.
 
 ---
 
-## Motion 0.1 · 独立动作引擎与性能基线
+## Motion 0.7 · Curved Surface Contact & Continuous Waypoint Blending
 
-- **能力升级**：推出不依赖渲染器与物理引擎的独立动作模块，支持运动途中平滑改向、动作队列、基础逆向运动学与可达性判断，并建立 TypeScript 与 Rust/WASM 的计算基准（30,000 条轨迹并发采样：TS 128.4 μs vs Rust/WASM 直接内存访问 85.1 μs，数值误差为零）。据此确立以 TypeScript 为默认核心、按实测收益按需引入原生/WASM 加速的务实路线。
-- **验证**：9 项自动化测试通过。
+- **Highlights**: Extended soft contact to flat and rotating curved surfaces with multi-point tangential drag, recovery, and smooth continuous transitions through intermediate waypoints.
+- **Performance (11,481 vertices, compute only)**: Flat surface single/four-point P95 **0.113 ms / 0.260 ms**; curved surface single/four-point P95 **0.172 ms / 0.351 ms**.
+- **Verification**: 57 automated tests passing.
 
 ---
 
-## 立项与核心原则
+## Motion 0.6 · Continuous Collision Prediction & Active Avoidance
 
-Physora 立项时确立了打造开放、轻量、可组合的下一代 3D 运动与仿真引擎的愿景（*Describe the world. Physora brings it to life.*），并坚持一条长期架构准则：
+- **Highlights**: Added inter-frame continuous anti-tunneling detection, smooth bounded driving, dimension-aware joint safety ranges, and active obstacle avoidance with surface sliding.
+- **Verification**: 50 automated tests passing; all five standalone packages upgraded to 0.6.0 and verified offline.
+
+---
+
+## Motion 0.5 · GLB Retargeting, Self-Collision & Soft-Surface Prototype
+
+- **Highlights**: Added local GLB skeleton mapping and motion retargeting (preserving target bone lengths and bind poses), real-time self-collision detection, and a zero-dependency soft-surface deformation prototype (at 20 mm requested press: rigid 0 mm, foam 19 mm, skin-like 11.6 mm).
+- **Architecture boundary**: Enforced strict isolation between core packages, renderers, and domain presets via automated boundary tests.
+- **Verification**: 41 automated tests passing.
+
+---
+
+## Motion 0.4 · Decoupling Generic Rigs from Human Presets
+
+- **Modular split**: Separated the zero-dependency generic rig engine (`@physora/rig`, ~7 KB compressed) from the optional human skeleton package (`@physora/human`, ~3 KB compressed), validated across both industrial gantry grippers and full-body human rigs.
+- **Verification**: 29 automated tests passing.
+
+---
+
+## Motion 0.3 · 3D Multi-Joint Coordination & Anti-Hyperextension
+
+- **Highlights**: Built 3D serial multi-joint solving with local rotation axes, one-way joint stops, parent-coupled dynamic limits, posture drift suppression, and coordinated joint speed scaling.
+- **Verification**: 23 automated tests passing; < 0.001 rad drift across 5 round trips, zero elbow hyperextension across 1,800 frames, and < 1 mm grasp alignment error.
+
+---
+
+## Motion 0.2 · Smooth Motion, Multi-Joint Solving & Physical Grasping
+
+- **Highlights**: Upgraded acceleration continuity, added multi-track weighted blending, multi-joint limit solving, static obstacle detour planning, rigid-body grasping/release, and TypeScript vs. Rust/WASM batch benchmarks (3,000 concurrent solves median: TS 2.863 ms vs. Rust/WASM 2.471 ms; max angular diff 2.44×10⁻¹⁵ rad).
+- **Verification**: 16 automated tests passing.
+
+---
+
+## Motion 0.1 · Standalone Motion Engine & Performance Baseline
+
+- **Highlights**: Launched the renderer- and physics-independent motion module with live retargeting, motion queues, basic inverse kinematics, and TS vs. Rust/WASM trajectory sampling benchmarks (30,000 trajectories: TS 128.4 μs vs. Rust/WASM direct memory 85.1 μs, zero numerical error). This established pure TypeScript as the default core with optional native/WASM acceleration only where end-to-end gains justify it.
+- **Verification**: 9 automated tests passing.
+
+---
+
+## Founding Vision & Core Principles
+
+Physora was founded to build an open, lightweight, composable 3D motion and simulation engine (*Describe the world. Physora brings it to life.*) guided by one enduring architectural rule:
 
 > **Simple things should be simple. Complex things should be possible. New technologies should be pluggable.**
 
-核心设计原则包括：`Simple First`、`AI Native`、`Physics Aware`、`Motion Native`、`Representation Agnostic`、`Web Native`、`Modular` 与 `Open by Design`。
+Core design principles: `Simple First`, `AI Native`, `Physics Aware`, `Motion Native`, `Representation Agnostic`, `Web Native`, `Modular`, and `Open by Design`.

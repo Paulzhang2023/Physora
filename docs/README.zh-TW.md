@@ -4,7 +4,7 @@
 
 [English](https://github.com/Paulzhang2023/Physora/blob/main/.github/README.md) | [简体中文](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.zh-CN.md) | **繁體中文** | [日本語](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.ja.md) | [한국어](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.ko.md) | [Español](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.es.md) | [Português](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.pt-BR.md) | [العربية](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.ar.md)
 
-[開發路線 Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/ROADMAP.md) · [開發日誌 Development Log](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md)
+[開發路線 Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.zh-TW.md) · [開發日誌 Development Log](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.zh-TW.md)
 
 ---
 
@@ -41,7 +41,7 @@ Physora 是一款輕量、渲染器無關的 **TypeScript 3D 運動控制、運�
   * 120 Hz 下，81 節點全身人體複雜約束求解單幀中位耗時 **0.61 ms**；
   * **閉迴路位姿跟隨**（60 / 120 / 240 Hz）：機械手臂與 1.55 m / 1.85 m 全身固定雙腳伸手軌跡跟蹤峰值位置誤差 **< 0.5 mm**，雙腳漂移處於浮點精度量級（~10⁻¹⁵ m）。
 
-詳細版本演進與基準數據見 [DEVELOPMENT.md](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md)，後續規劃見 [ROADMAP.md](https://github.com/Paulzhang2023/Physora/blob/main/ROADMAP.md)。
+詳細版本演進與基準數據見 [DEVELOPMENT.md](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.zh-TW.md)，後續規劃見 [ROADMAP.md](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.zh-TW.md)。
 
 > 註：儲存庫目前公開專案說明、開發路線與本地驗證日誌；正式原始碼與 npm 套件發布正在準備中。所有量測數據均來自軟體模擬。
 

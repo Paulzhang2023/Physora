@@ -4,7 +4,7 @@
 
 [English](https://github.com/Paulzhang2023/Physora/blob/main/.github/README.md) | [简体中文](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.zh-CN.md) | [繁體中文](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.zh-TW.md) | **日本語** | [한국어](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.ko.md) | [Español](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.es.md) | [Português](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.pt-BR.md) | [العربية](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.ar.md)
 
-[ロードマップ Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/ROADMAP.md) · [開発ログ Development Log](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md)
+[ロードマップ Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.ja.md) · [開発ログ Development Log](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.ja.md)
 
 ---
 
@@ -41,7 +41,7 @@ Physora は、TypeScript 向けの軽量かつレンダラー非依存な **3D �
   * 120 Hz で 81 ノード全身人体拘束ソルバーの 1 ティック中央値 **0.61 ms**；
   * **閉ループ姿勢追従**（60 / 120 / 240 Hz）：ロボットアームおよび身長 1.55 m / 1.85 m 両足固定リーチでの最大位置追従誤差 **< 0.5 mm**、両足ドリフトは浮動小数点精度レベル（~10⁻¹⁵ m）。
 
-詳細なバージョン履歴とベンチマークは [DEVELOPMENT.md](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md)、今後の計画は [ROADMAP.md](https://github.com/Paulzhang2023/Physora/blob/main/ROADMAP.md) をご覧ください。
+詳細なバージョン履歴とベンチマークは [DEVELOPMENT.md](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.ja.md)、今後の計画は [ROADMAP.md](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.ja.md) をご覧ください。
 
 > 注：現在このリポジトリではプロジェクト概要・ロードマップ・ローカル検証ログを公開しています。ソースコードおよび npm パッケージの正式公開は準備中です。すべての計測値はソフトウェアシミュレーションによるものです。
 

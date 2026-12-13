@@ -1,56 +1,58 @@
-# Physora 开发路线
+# Physora Roadmap
 
-[项目说明](.github/README.md) · [开发日志](DEVELOPMENT.md) · [GitHub 仓库](https://github.com/Paulzhang2023/Physora)
+**English** | [简体中文](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.zh-CN.md) | [繁體中文](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.zh-TW.md) | [日本語](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.ja.md) | [한국어](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.ko.md) | [Español](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.es.md) | [Português](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.pt-BR.md) | [العربية](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.ar.md)
 
-**Physora 0.2 是系统级里程碑。** Motion、Rig、Human 和 Surface 各自独立演进版本，下表反映核心能力的工作顺序与阶段目标。
+[Overview](https://github.com/Paulzhang2023/Physora/blob/main/.github/README.md) · [Development Log](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md) · [GitHub Repository](https://github.com/Paulzhang2023/Physora)
 
----
-
-## Physora 0.2 · 曲线运动与轨迹规划
-
-| 方向 | 阶段与优先级 | 核心目标 |
-| --- | --- | --- |
-| 路径与时间解耦 | 0.12.4 ~ 0.12.5 · P0 | 独立空间曲线路径、自动弯道限速、平滑通过与显式停顿控制 |
-| 受限速度规划与在线改目标 | 0.12.5 / 0.12.8 · P0/P1 | 严格遵守速度与加速度极限的平滑启停、多轴同步，以及运行中无缝在线重规划 |
-| 空间位姿轨迹 | 0.12.6 · P0 | 平移与旋转共享时间基准，保证大角度转动与纯旋转时的运动连续性 |
-| 多路点全局平滑优化 | 0.12.7 · P1 | 给定多组空间路点与边界条件，自动生成全局平滑轨迹并逐步支持安全走廊约束 |
+**Physora 0.2 is a system-level milestone.** Motion, Rig, Human, and Surface evolve their package versions independently. The table below outlines the core capability sequence and stage goals.
 
 ---
 
-## 工程基础与交互控制演进
+## Physora 0.2 · Curved Motion & Trajectory Planning
 
-| 阶段 | 核心交付方向 |
-| --- | --- |
-| **0.12.1 ~ 0.12.2** | 核心求解器低内存开销优化、高频稳定性验证与数值一致性回归 |
-| **0.12.3** | 评估高并发场景下的可选 Rust/WASM 加速原型，保持纯 TypeScript 默认可用 |
-| **0.13** | 空间柔顺控制与混合力位控制（法向控力 + 切向沿路径运动） |
-| **0.14** | 复杂动态曲面上的连续接触追踪、变形适配与相对运动感知 |
-| **0.15** | 多维力/力矩反馈、摩擦响应与多点载荷分配 |
-| **0.16** | 双手/多末端协同抓取、闭环约束与动态避障重规划 |
-| **0.17** | 惯性、动量与动态平衡控制 |
+| Track | Stage & Priority | Core Objectives |
+| :--- | :--- | :--- |
+| Decoupled Path & Timing | 0.12.4 ~ 0.12.5 · P0 | Independent spatial curves, automatic corner speed limits, smooth pass-through, and explicit stop control |
+| Constrained Speed & Online Retargeting | 0.12.5 / 0.12.8 · P0/P1 | Smooth start/stop within strict speed and acceleration limits, multi-axis synchronization, and seamless live replanning |
+| Spatial Pose Trajectories | 0.12.6 · P0 | Shared time base for translation and rotation with continuous motion across large-angle and pure rotations |
+| Global Multi-Waypoint Smoothing | 0.12.7 · P1 | Automatic globally smooth trajectories across waypoints with boundary conditions and progressive safety-corridor support |
 
 ---
 
-## 当前进度
+## Engineering Foundation & Interactive Control
 
-- **0.12.1 ~ 0.12.2**：已完成核心求解器高频优化与数值一致性回归，120 Hz 多链及全身求解耗时大幅下降且保持历史结果一致。[详情见开发日志](DEVELOPMENT.md)
-- **0.12.3**：可选原生/WASM 批处理评估仍在计划中，当前默认保持零工具链的纯 TypeScript 实现。
-- **0.12.4**：已完成空间曲线路径、弯道自动限速、位姿轨迹及多路点全局平滑的本地原型验证。
-- **0.12.5**：已完成位姿轨迹接入多关节求解器的闭环跟随验证（60 / 120 / 240 Hz 多臂长与全身固定双脚场景），138 项测试全部通过。[详情见开发日志](DEVELOPMENT.md)
-- **下一步**：继续推进运行中在线改目标（0.12.8）与走廊约束（0.12.7），并逐步启动 0.13 混合力位控制。
-
----
-
-## 持续工程标准
-
-- **确定性与可复现**：同版本、同运行时与同步长下保证结果稳定可复现；跨平台定义明确的误差边界。
-- **高频性能矩阵**：持续覆盖 60 / 120 / 240 Hz 及单链至大规模多链并发基准，严格监控尾延迟与内存分配。
-- **模块解耦**：核心运动、骨架与表面模块保持零渲染依赖，独立打包验证。
+| Stage | Core Deliverables |
+| :--- | :--- |
+| **0.12.1 ~ 0.12.2** | Low-allocation solver optimization, high-frequency stability verification, and numerical consistency regression |
+| **0.12.3** | Evaluation of optional Rust/WASM acceleration prototypes for high-concurrency workloads while keeping pure TypeScript as the default |
+| **0.13** | Spatial compliance and hybrid force/position control (normal force regulation + tangential path tracking) |
+| **0.14** | Continuous contact tracking, deformation adaptation, and relative-motion sensing on complex dynamic surfaces |
+| **0.15** | Multi-axis force/torque feedback, friction response, and multi-contact load distribution |
+| **0.16** | Dual-arm / multi-effector coordinated grasping, closed-loop constraints, and dynamic obstacle replanning |
+| **0.17** | Inertia, momentum, and dynamic balance control |
 
 ---
 
-## 开源与授权规划
+## Current Progress
 
-- **免费使用**：个人开发者、学术研究及 **10 人及以下小团队（≤ 10 人）** 免费使用。
-- **商业授权**：**超过 10 人的团队或企业组织（> 10 人）** 按商业授权处理，请联系作者 [@Paulzhang2023](https://github.com/Paulzhang2023) 咨询。
-- 正式 `LICENSE` 文件与 npm 包发布将在核心 API 契约稳定后随源码一并公开。
+- **0.12.1 ~ 0.12.2**: Completed high-frequency solver optimization and numerical consistency regression. Median 120 Hz solve times dropped substantially while preserving historical outputs. [See Development Log](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md)
+- **0.12.3**: Optional native/WASM batch kernel evaluation remains planned; zero-toolchain pure TypeScript remains the default.
+- **0.12.4**: Completed local prototypes for spatial curve paths, automatic corner speed limiting, pose trajectories, and multi-waypoint smoothing.
+- **0.12.5**: Completed closed-loop pose trajectory following with the multi-joint solver across 60 / 120 / 240 Hz, varied arm dimensions, and fixed-foot full-body scenarios, with **138 tests passing**. [See Development Log](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md)
+- **Next**: Advance live online retargeting (0.12.8) and corridor constraints (0.12.7), then initiate 0.13 hybrid force/position control.
+
+---
+
+## Ongoing Engineering Standards
+
+- **Determinism & Reproducibility**: Bitwise-reproducible results under identical version, runtime, and step size, with explicit cross-platform tolerance bounds.
+- **High-Frequency Benchmarks**: Continuous coverage across 60 / 120 / 240 Hz from single chains to large multi-chain workloads, tracking tail latency and memory overhead.
+- **Module Decoupling**: Core motion, rig, and surface packages remain zero-renderer-dependency and independently packable.
+
+---
+
+## Licensing & Release Plan
+
+- **Free Tier**: Free for individuals, academic research, and **small teams of 10 people or fewer (≤ 10 people)**.
+- **Commercial License**: Required for **teams or organizations of more than 10 people (> 10 people)**. Please contact [@Paulzhang2023](https://github.com/Paulzhang2023).
+- The formal `LICENSE` file and npm packages will be published alongside the source release once core API contracts stabilize.

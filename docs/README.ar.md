@@ -6,7 +6,7 @@
 
 **محرك ثلاثي الأبعاد بدون واجهة (Headless) ومستقل عن محرك التصيير للحركة والكينماتيكا والتلامس المرن بلغة TypeScript.**
 
-[خارطة الطريق Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/ROADMAP.md) · [سجل التطوير Development Log](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md)
+[خارطة الطريق Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.ar.md) · [سجل التطوير Development Log](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.ar.md)
 
 ---
 
@@ -43,7 +43,7 @@ Physora هو محرك خفيف ومستقل عن محرك التصيير لـ **
   * وسيط **0.61 ms** لكل خطوة عند 120 Hz لحل قيود جسم بشري كامل من 81 عقدة؛
   * **تتبع الوضعية المغلق** (60 / 120 / 240 Hz): خطأ تتبع موضع ذروي **< 0.5 mm** على الأذرع الروبوتية والوصول البشري بثبات القدمين (1.55 m / 1.85 m)، مع انحراف للقدمين ضمن حدود دقة الفاصلة العائمة (~10⁻¹⁵ m).
 
-راجع [DEVELOPMENT.md](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md) لسجل الإصدارات والقياسات التفصيلية، و[ROADMAP.md](https://github.com/Paulzhang2023/Physora/blob/main/ROADMAP.md) للمراحل القادمة.
+راجع [DEVELOPMENT.md](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.ar.md) لسجل الإصدارات والقياسات التفصيلية، و[ROADMAP.md](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.ar.md) للمراحل القادمة.
 
 > ملاحظة: ينشر هذا المستودع حالياً نظرة عامة على المشروع وخارطة الطريق وسجلات التحقق المحلية. يجري التحضير للإصدار العام للشيفرة المصدرية وحزم npm. جميع القياسات ناتجة عن محاكاة برمجية.
 

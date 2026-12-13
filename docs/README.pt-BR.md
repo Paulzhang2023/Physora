@@ -4,7 +4,7 @@
 
 [English](https://github.com/Paulzhang2023/Physora/blob/main/.github/README.md) | [简体中文](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.zh-CN.md) | [繁體中文](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.zh-TW.md) | [日本語](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.ja.md) | [한국어](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.ko.md) | [Español](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.es.md) | **Português** | [العربية](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.ar.md)
 
-[Roteiro Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/ROADMAP.md) · [Registro de Desenvolvimento Development Log](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md)
+[Roteiro Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.pt-BR.md) · [Registro de Desenvolvimento Development Log](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.pt-BR.md)
 
 ---
 
@@ -41,7 +41,7 @@ O foco atual é o marco **Physora 0.2** (trajetórias curvas desacopladas, segui
   * **0.61 ms** de mediana por tick a 120 Hz para resolução de restrições de corpo humano completo com 81 nós;
   * **Seguimento de pose em malha fechada** (60 / 120 / 240 Hz): erro pico de posição **< 0.5 mm** em braços robóticos e alcances humanos com pés fixos (1.55 m / 1.85 m), com desvio dos pés no nível de precisão de ponto flutuante (~10⁻¹⁵ m).
 
-Veja [DEVELOPMENT.md](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md) para o histórico de versões e benchmarks, e [ROADMAP.md](https://github.com/Paulzhang2023/Physora/blob/main/ROADMAP.md) para os próximos marcos.
+Veja [DEVELOPMENT.md](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.pt-BR.md) para o histórico de versões e benchmarks, e [ROADMAP.md](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.pt-BR.md) para os próximos marcos.
 
 > Nota: Este repositório publica atualmente a visão geral do projeto, o roteiro e os registros locais de validação. O lançamento público do código-fonte e dos pacotes npm está em preparação. Todas as medições são provenientes de simulações em software.
 

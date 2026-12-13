@@ -1,0 +1,58 @@
+# Roteiro do Physora
+
+[English](https://github.com/Paulzhang2023/Physora/blob/main/ROADMAP.md) | [简体中文](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.zh-CN.md) | [繁體中文](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.zh-TW.md) | [日本語](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.ja.md) | [한국어](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.ko.md) | [Español](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.es.md) | **Português** | [العربية](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.ar.md)
+
+[Visão geral](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.pt-BR.md) · [Registro de desenvolvimento](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.pt-BR.md) · [Repositório no GitHub](https://github.com/Paulzhang2023/Physora)
+
+**Physora 0.2 é um marco em nível de sistema.** Motion, Rig, Human e Surface evoluem suas versões de pacote de forma independente. A tabela abaixo resume a ordem de trabalho e os objetivos de cada etapa.
+
+---
+
+## Physora 0.2 · Movimento Curvo e Planejamento de Trajetórias
+
+| Frente | Etapa e Prioridade | Objetivos Principais |
+| :--- | :--- | :--- |
+| Desacoplamento de Caminho e Tempo | 0.12.4 ~ 0.12.5 · P0 | Curvas espaciais independentes, limite automático de velocidade em curvas, passagem suave e paradas explícitas |
+| Velocidade Restrita e Replanejamento Online | 0.12.5 / 0.12.8 · P0/P1 | Partida/parada suaves dentro de limites estritos de velocidade e aceleração, sincronização multieixo e replanejamento contínuo em execução |
+| Trajetórias de Pose Espacial | 0.12.6 · P0 | Base temporal compartilhada entre translação e rotação, garantindo continuidade em grandes ângulos e rotações puras |
+| Suavização Global Multiponto | 0.12.7 · P1 | Geração automática de trajetórias globalmente suaves entre múltiplos pontos de passagem, com suporte progressivo a corredores de segurança |
+
+---
+
+## Base de Engenharia e Controle Interativo
+
+| Etapa | Entregas Principais |
+| :--- | :--- |
+| **0.12.1 ~ 0.12.2** | Otimização de baixa alocação nos solvers, estabilidade em alta frequência e regressão de consistência numérica |
+| **0.12.3** | Avaliação de protótipos opcionais de aceleração Rust/WASM para alta concorrência, mantendo TypeScript puro como padrão |
+| **0.13** | Complacência espacial e controle híbrido força/posição (força normal + rastreamento tangencial de caminho) |
+| **0.14** | Rastreamento contínuo de contato, adaptação à deformação e detecção de movimento relativo em superfícies dinâmicas |
+| **0.15** | Retorno multieixo de força/torque, resposta de atrito e distribuição de carga multiponto |
+| **0.16** | Preensão coordenada bimanual/multiefetor, restrições de malha fechada e replanejamento diante de obstáculos dinâmicos |
+| **0.17** | Inércia, momento e controle de equilíbrio dinâmico |
+
+---
+
+## Progresso Atual
+
+- **0.12.1 ~ 0.12.2**: Otimização em alta frequência e regressão numérica concluídas; tempos medianos a 120 Hz reduzidos drasticamente mantendo consistência com resultados históricos. [Ver registro de desenvolvimento](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.pt-BR.md)
+- **0.12.3**: A avaliação opcional em lote nativo/WASM segue planejada; TypeScript puro sem toolchain permanece como padrão.
+- **0.12.4**: Protótipos locais de curvas espaciais, limite automático em curvas, trajetórias de pose e suavização multiponto concluídos.
+- **0.12.5**: Validação de seguimento de pose em malha fechada com o solver multiarticular a 60 / 120 / 240 Hz em diferentes comprimentos de braço e cenários humanos de pés fixos concluída, com **138 testes aprovados**. [Ver registro de desenvolvimento](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.pt-BR.md)
+- **Próximos passos**: Avançar no replanejamento online (0.12.8) e nas restrições de corredor (0.12.7), iniciando em seguida o controle híbrido força/posição (0.13).
+
+---
+
+## Padrões Contínuos de Engenharia
+
+- **Determinismo e reprodutibilidade**: Resultados reproduzíveis na mesma versão, runtime e passo temporal, com margens explícitas entre plataformas.
+- **Benchmarks de alta frequência**: Cobertura contínua em 60 / 120 / 240 Hz de cadeias simples a cenários massivos, monitorando latência de cauda e memória.
+- **Desacoplamento modular**: Pacotes centrais de movimento, rig e superfície mantêm zero dependência de renderizador e empacotamento independente.
+
+---
+
+## Plano de Licenciamento e Lançamento
+
+- **Uso Gratuito**: Gratuito para desenvolvedores individuais, pesquisa acadêmica e **equipes pequenas de até 10 pessoas (≤ 10 pessoas)**.
+- **Licença Comercial**: Necessária para **equipes ou organizações com mais de 10 pessoas (> 10 pessoas)**. Entre em contato com [@Paulzhang2023](https://github.com/Paulzhang2023).
+- O arquivo formal `LICENSE` e os pacotes npm serão publicados junto com o código-fonte assim que os contratos de API estabilizarem.

@@ -4,7 +4,7 @@
 
 [English](https://github.com/Paulzhang2023/Physora/blob/main/.github/README.md) | [简体中文](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.zh-CN.md) | [繁體中文](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.zh-TW.md) | [日本語](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.ja.md) | [한국어](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.ko.md) | **Español** | [Português](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.pt-BR.md) | [العربية](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.ar.md)
 
-[Hoja de ruta Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/ROADMAP.md) · [Registro de desarrollo Development Log](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md)
+[Hoja de ruta Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.es.md) · [Registro de desarrollo Development Log](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.es.md)
 
 ---
 
@@ -41,7 +41,7 @@ El desarrollo actual se centra en **Physora 0.2** (trayectorias curvas desacopla
   * **0.61 ms** de mediana por tick a 120 Hz para resolución de restricciones de cuerpo completo humano de 81 nodos;
   * **Seguimiento de pose en lazo cerrado** (60 / 120 / 240 Hz): error pico de posición **< 0.5 mm** en brazos robóticos y alcance humano con pies fijos (1.55 m / 1.85 m), con deriva de pies a nivel de precisión de punto flotante (~10⁻¹⁵ m).
 
-Consulta [DEVELOPMENT.md](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md) para ver el historial de versiones y benchmarks, y [ROADMAP.md](https://github.com/Paulzhang2023/Physora/blob/main/ROADMAP.md) para los próximos hitos.
+Consulta [DEVELOPMENT.md](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.es.md) para ver el historial de versiones y benchmarks, y [ROADMAP.md](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.es.md) para los próximos hitos.
 
 > Nota: Este repositorio publica actualmente la descripción del proyecto, la hoja de ruta y los registros de validación local. La publicación del código fuente y los paquetes npm está en preparación. Todas las mediciones provienen de simulaciones por software.
 

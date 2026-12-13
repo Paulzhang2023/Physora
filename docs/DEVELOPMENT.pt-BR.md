@@ -1,0 +1,93 @@
+# Registro de Desenvolvimento do Physora
+
+[English](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md) | [简体中文](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.zh-CN.md) | [繁體中文](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.zh-TW.md) | [日本語](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.ja.md) | [한국어](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.ko.md) | [Español](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.es.md) | **Português** | [العربية](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.ar.md)
+
+[Visão geral](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.pt-BR.md) · [Roteiro](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.pt-BR.md) · [Repositório no GitHub](https://github.com/Paulzhang2023/Physora)
+
+Este registro acompanha a evolução por versões do Physora e os resultados locais de simulação em software (medidos em Apple M5 Pro, Node.js 24; sem calibração em hardware físico).
+
+---
+
+## Motion 0.12.5 & Rig 0.7.2 · Seguimento Multiarticular em Malha Fechada
+
+Conectamos trajetórias de pose espacial ao solver multiarticular para que braços robóticos e esqueletos humanos sigam trajetórias 3D sob limites articulares, limites de velocidade/aceleração e guardas de segurança.
+
+- **Seguimento em malha fechada e isolamento de falhas**: Quando limites de velocidade causam atraso, o relógio de referência desacelera ou pausa automaticamente e reporta bloqueio após timeout; guardas de segurança ou alvos inviáveis preservam intactos a pose e o relógio.
+- **Restrições flexíveis de orientação**: Permite liberar a rotação local quando a posição tem prioridade, evitando travamentos por sobre-restrição.
+
+### Benchmarks de Seguimento (tolerância: 1 mm posição / 0.003 rad rotação)
+
+**Braço robótico (120 Hz)**
+
+| Caso (comprimento / limite inferior / velocidade máx.) | Status | Progresso | Erro Pico Posição | Erro Pico Rotação | Velocidade Pico |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Braço padrão (0.31 m / 0.1 / 2.0 rad/s) | Concluído | 100% | 0.170 mm | 8.3×10⁻⁶ rad | 0.966 rad/s |
+| Braço longo (0.39 m / 0.1 / 2.0 rad/s) | Concluído | 100% | 0.069 mm | 6.7×10⁻⁶ rad | 0.720 rad/s |
+| Baixa velocidade (0.31 m / 0.1 / 0.55 rad/s) | Concluído | 100% | 1.664 mm | 5.1×10⁻⁴ rad | 0.550 rad/s |
+| Limite apertado (0.31 m / 1.2 / 2.0 rad/s) | Interrompido | 58.2% | 1.175 mm | 8.3×10⁻⁶ rad | 0.919 rad/s |
+| Braço curto (0.26 m / 0.1 / 2.0 rad/s) | Interrompido | 61.8% | 2.010 mm | 1.2×10⁻⁵ rad | 2.000 rad/s |
+
+Verificado também em 60 / 120 / 240 Hz: o erro pico converge monotonicamente com maior frequência (braço padrão: 0.243 mm → 0.134 mm).
+
+**Corpo humano completo com pés fixos (120 Hz)**
+
+| Altura / Caso | Status | Progresso | Erro Pico Posição | Erro Pico Rotação | Desvio dos Pés |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1.55 m · Caminho padrão | Concluído | 100% | 0.499 mm | 2.7×10⁻⁴ rad | ~1.0×10⁻¹⁵ m |
+| 1.85 m · Caminho padrão | Concluído | 100% | 0.379 mm | 2.5×10⁻⁴ rad | ~9.8×10⁻¹⁶ m |
+| 1.55 m · Alvo elevado (orientação estrita) | Interrompido | 52.6% | 1.114 mm | 7.1×10⁻⁴ rad | ~8.1×10⁻¹⁶ m |
+| 1.85 m · Alvo elevado (orientação estrita) | Interrompido | 53.9% | 1.153 mm | 8.1×10⁻⁴ rad | ~8.2×10⁻¹⁶ m |
+| 1.55 m · Alvo elevado (rotação local livre) | Concluído | 100% | 0.040 mm | 0.328 rad | ~1.4×10⁻¹⁵ m |
+| 1.85 m · Alvo elevado (rotação local livre) | Concluído | 100% | 0.032 mm | 0.283 rad | ~9.4×10⁻¹⁶ m |
+
+- **Verificação**: **138 testes automatizados aprovados**; política de licença em duas faixas definida (gratuito ≤ 10 pessoas; licença comercial > 10 pessoas).
+
+---
+
+## Motion 0.12.4 · Protótipo de Curvas Espaciais e Trajetórias de Pose
+
+Desacoplamento entre caminho geométrico, perfil de velocidade e orientação de ferramenta, permitindo ajustar limites em curvas e paradas sem alterar a geometria.
+
+| Limite Aceleração Lateral | Pico Lateral Amostrado | Velocidade na Curva Fechada | Duração Total |
+| :--- | :--- | :--- | :--- |
+| 0.4 m/s² | 0.383 m/s² | 0.425 m/s | 4.270 s |
+| 1.6 m/s² | 1.504 m/s² | 0.851 m/s | 2.924 s |
+
+- **Verificação**: 132 testes aprovados, verificações desktop/mobile e 5 pacotes validados offline.
+
+---
+
+## Linha de Base Physora 0.2 (Rig 0.7.1 · Motion 0.12.1 · Human 0.12.0 · Surface 0.11.0)
+
+- 20 cadeias a 120 Hz: mediana reduzida de ~2.03 ms para **0.38 ms**;
+- Corpo humano de 81 nós a 120 Hz: mediana reduzida de ~1.33 ms para **0.61 ms**;
+- Os cinco benchmarks históricos mantiveram resultados idênticos; 123 testes aprovados.
+
+---
+
+## Motion 0.11 · Adaptação Geométrica e Retorno Complacente
+
+Adaptação automática de movimentos conforme estatura, comprimento de braços e proporções mecânicas, separando gestos livres de contatos físicos no espaço do mundo. Em pressão alvo de 12 mm com retorno ativo, o braço cede suavemente para 9.20 mm e 4.94 N (vs. 12.00 mm e 7.05 N sem retorno). 96 testes aprovados.
+
+---
+
+## Resumo de Marcos Anteriores (Motion 0.10 ~ 0.1)
+
+- **Motion 0.10**: Materiais deformáveis multicamada, controle de força constante, distribuição multiponto e acoplamento bidirecional rígido (a 12 N: núcleo macio 13.76 mm vs. firme 6.95 mm); 84 testes.
+- **Motion 0.9**: Aceleração ~50× em consultas de malhas grandes (131,072 triângulos: 0.584 ms → **0.0116 ms**), detecção contínua antitunelamento e arrasto em curvas; 72 testes.
+- **Motion 0.8**: Coordenação multipista e contato em malhas com skinning (3,560 vértices a 120 Hz, P95 0.956 ms, erro < 0.001 mm); 64 testes.
+- **Motion 0.7**: Contato deformável em superfícies planas e curvas rotativas, arrasto multiponto e transições contínuas (11,481 vértices: plano P95 0.113 ms / curva 0.172 ms); 57 testes.
+- **Motion 0.6**: Previsão contínua de colisão entre quadros, acionamento suave limitado e desvio ativo; 50 testes.
+- **Motion 0.5**: Retargeting GLB local, autocolisão e protótipo de superfície deformável sem dependências; 41 testes.
+- **Motion 0.4**: Separação total entre `@physora/rig` (~7 KB) e `@physora/human` (~3 KB); 29 testes.
+- **Motion 0.3**: Resolução 3D multiarticular com proteção contra hiperextensão (0 inversões em 1,800 quadros, erro < 1 mm); 23 testes.
+- **Motion 0.2**: Movimento contínuo suave, mesclagem multipista, desvio de obstáculos e preensão física (3,000 resoluções: TS 2.863 ms vs. Rust/WASM 2.471 ms); 16 testes.
+- **Motion 0.1**: Módulo de movimento independente e benchmark TS vs. Rust/WASM (30,000 trajetórias: TS 128.4 μs vs. Rust/WASM direto 85.1 μs, erro numérico zero); 9 testes.
+
+---
+
+## Visão Fundadora e Princípios
+
+> **Simple things should be simple. Complex things should be possible. New technologies should be pluggable.**
+
+Princípios de design: `Simple First`, `AI Native`, `Physics Aware`, `Motion Native`, `Representation Agnostic`, `Web Native`, `Modular`, `Open by Design`.

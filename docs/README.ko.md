@@ -4,7 +4,7 @@
 
 [English](https://github.com/Paulzhang2023/Physora/blob/main/.github/README.md) | [简体中文](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.zh-CN.md) | [繁體中文](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.zh-TW.md) | [日本語](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.ja.md) | **한국어** | [Español](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.es.md) | [Português](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.pt-BR.md) | [العربية](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.ar.md)
 
-[로드맵 Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/ROADMAP.md) · [개발 로그 Development Log](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md)
+[로드맵 Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.ko.md) · [개발 로그 Development Log](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.ko.md)
 
 ---
 
@@ -41,7 +41,7 @@ Physora는 TypeScript를 위한 경량·렌더러 독립형 **3D 모션 제어, 
   * 120 Hz 기준 81노드 전신 인체 제약 솔버 틱당 중앙값 **0.61 ms**;
   * **폐루프 포즈 추종** (60 / 120 / 240 Hz): 로봇 팔 및 신장 1.55 m / 1.85 m 양발 고정 리치에서 최대 위치 추종 오차 **< 0.5 mm**, 발 드리프트는 부동소수점 정밀도 수준(~10⁻¹⁵ m).
 
-상세 버전 이력과 벤치마크는 [DEVELOPMENT.md](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md), 향후 계획은 [ROADMAP.md](https://github.com/Paulzhang2023/Physora/blob/main/ROADMAP.md)에서 확인할 수 있습니다.
+상세 버전 이력과 벤치마크는 [DEVELOPMENT.md](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.ko.md), 향후 계획은 [ROADMAP.md](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.ko.md)에서 확인할 수 있습니다.
 
 > 참고: 현재 이 저장소는 프로젝트 개요, 로드맵 및 로컬 검증 로그를 공개하고 있습니다. 정식 소스 코드와 npm 패키지 배포는 준비 중이며, 모든 측정값은 소프트웨어 시뮬레이션 기준입니다.
 
