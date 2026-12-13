@@ -8,6 +8,14 @@ This log tracks Physora's version milestones and local software simulation bench
 
 ---
 
+## Avatar 0.2 · Shoulder assistance and gaze tracking
+
+Both arms use their own measured lengths. Relative gestures ease through changes of direction, while world targets stay fixed. Eyes lead the head visually without changing physical contacts.
+
+At 120 Hz, after 1.5 s, shoulder assistance reduced palm error from 25.02 to 4.09 mm for a 1.70 m rig reaching 0.68 m forward from shoulder level. All 151 local tests passed.
+
+---
+
 ## Avatar 0.1 · Expression 0.1 · Human 0.13 — Character retargeting and expressions
 
 Both human demos now offer two Rocketbox characters, Walker and a skeleton view. Compatible MPFB files can be opened locally. A face close-up shows gaze, blinks, smiles, jaw movement and eight mouth shapes. Breathing and sway affect presentation only.

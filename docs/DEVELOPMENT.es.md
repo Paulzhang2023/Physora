@@ -8,6 +8,14 @@ Este registro documenta la evolución por versiones de Physora y los resultados 
 
 ---
 
+## Avatar 0.2 · Coordinación de hombros y mirada
+
+Cada brazo se adapta a su longitud medida. Los gestos relativos cambian de dirección suavemente y los objetivos en coordenadas globales permanecen fijos. Los ojos se adelantan a la cabeza sin modificar los contactos físicos.
+
+En un modelo de 1,70 m con el objetivo a 0,68 m delante del hombro, la asistencia redujo el error de la palma de 25,02 a 4,09 mm tras 1,5 s a 120 Hz. Se superaron 151 pruebas locales.
+
+---
+
 ## Avatar 0.1 · Expression 0.1 · Human 0.13 — Adaptación de movimiento y expresiones
 
 Ambas demos permiten elegir dos personajes Rocketbox, Walker o el esqueleto, y abrir archivos MPFB compatibles en local. El primer plano muestra mirada, parpadeo, sonrisa, mandíbula y ocho formas de boca. La respiración y el balanceo son efectos visuales.
