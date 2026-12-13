@@ -39,6 +39,7 @@
 - **0.12.3**: Optional native/WASM batch kernel evaluation remains planned; zero-toolchain pure TypeScript remains the default.
 - **0.12.4**: Completed local prototypes for spatial curve paths, automatic corner speed limiting, pose trajectories, and multi-waypoint smoothing.
 - **0.12.5**: Completed closed-loop pose trajectory following with the multi-joint solver across 60 / 120 / 240 Hz, varied arm dimensions, and fixed-foot full-body scenarios, with **138 tests passing**. [See Development Log](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md)
+- **Avatar 0.1 / Expression 0.1** · Character retargeting and expressions. Next steps include more rig mappings, body measurements and clothing deformation.
 - **Next**: Advance live online retargeting (0.12.8) and corridor constraints (0.12.7), then initiate 0.13 hybrid force/position control.
 
 ---

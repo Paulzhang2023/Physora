@@ -8,6 +8,16 @@
 
 ---
 
+## Avatar 0.1 · Expression 0.1 · Human 0.13 — 人物动作重定向与表情
+
+双臂和全身演示可切换两款 Rocketbox 人物、Walker 与骨架视图，也可本地打开兼容的 MPFB 文件。面部近景支持视线、眨眼、微笑、下颌与八种口型。呼吸和轻微摆动仅用于显示。
+
+本地 145 项测试通过。
+
+[Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) · MIT · Male Adult 04 / Female Adult 07
+
+---
+
 ## Motion 0.12.6 & Rig 0.7.3 · 人体角色与工具轴跟踪
 
 双臂与全身演示新增穿衣人物模型，由实时关节姿态驱动。关闭 **Show character** 可查看骨架。接触和伸手误差仍按求解器骨架计算。

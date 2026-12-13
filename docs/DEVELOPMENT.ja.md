@@ -8,6 +8,16 @@
 
 ---
 
+## Avatar 0.1 · Expression 0.1 · Human 0.13 — 動作のリターゲティングと表情
+
+両腕と全身のデモでは Rocketbox の 2 人、Walker、骨格表示を切り替えられます。対応する MPFB ファイルもローカルで開けます。顔の拡大表示では視線、まばたき、笑顔、顎と 8 種類の口形を確認できます。呼吸と揺れは表示のみに反映されます。
+
+ローカルテスト 145 件に合格しました。
+
+[Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) · MIT · Male Adult 04 / Female Adult 07
+
+---
+
 ## Motion 0.12.6 & Rig 0.7.3 · 人物モデルとツール軸の追従
 
 両腕と全身のデモでは、関節の動きに合わせて衣服を着た人物モデルが動きます。**Show character** をオフにすると骨格が表示されます。接触と到達誤差は引き続きソルバーの骨格から計算します。

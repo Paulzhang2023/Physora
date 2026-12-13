@@ -39,6 +39,7 @@
 - **0.12.3**: La evaluación opcional de lotes nativos/WASM sigue planificada; TypeScript puro sin toolchain sigue siendo el estándar.
 - **0.12.4**: Completados los prototipos locales de curvas espaciales, límite automático en curvas, trayectorias de pose y suavizado multipunto.
 - **0.12.5**: Completada la verificación de seguimiento de pose en lazo cerrado con el solver multiarticular a 60 / 120 / 240 Hz en múltiples longitudes de brazo y escenarios humanos de pies fijos, con **138 pruebas aprobadas**. [Ver registro de desarrollo](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.es.md)
+- **Avatar 0.1 / Expression 0.1** · Adaptación de movimiento y expresiones. Se evaluarán más esqueletos, medidas corporales y deformaciones de la ropa.
 - **Siguiente paso**: Avanzar en replanificación en vivo (0.12.8) y restricciones de corredor (0.12.7), e iniciar el control híbrido fuerza/posición (0.13).
 
 ---

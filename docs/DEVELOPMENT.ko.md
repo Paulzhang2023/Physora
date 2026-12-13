@@ -8,6 +8,16 @@
 
 ---
 
+## Avatar 0.1 · Expression 0.1 · Human 0.13 — 동작 리타기팅과 표정
+
+양팔 및 전신 데모에서 Rocketbox 캐릭터 두 명과 Walker, 골격 보기 사이를 전환할 수 있습니다. 호환되는 MPFB 파일을 로컬에서 열 수 있습니다. 얼굴 확대 보기에서 시선, 눈 깜박임, 미소, 턱과 여덟 가지 입 모양을 확인할 수 있습니다. 호흡과 흔들림은 화면에만 반영됩니다.
+
+로컬 테스트 145개를 통과했습니다.
+
+[Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) · MIT · Male Adult 04 / Female Adult 07
+
+---
+
 ## Motion 0.12.6 & Rig 0.7.3 · 인체 모델과 도구 축 추적
 
 양팔 및 전신 데모에서 옷을 입은 인체 모델이 실시간 관절 자세에 따라 움직입니다. **Show character** 를 끄면 골격이 표시됩니다. 접촉과 도달 오차는 기존과 같이 솔버 골격을 기준으로 계산합니다.

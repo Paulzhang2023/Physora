@@ -8,6 +8,16 @@ This log tracks Physora's version milestones and local software simulation bench
 
 ---
 
+## Avatar 0.1 · Expression 0.1 · Human 0.13 — Character retargeting and expressions
+
+Both human demos now offer two Rocketbox characters, Walker and a skeleton view. Compatible MPFB files can be opened locally. A face close-up shows gaze, blinks, smiles, jaw movement and eight mouth shapes. Breathing and sway affect presentation only.
+
+145 local tests passed.
+
+[Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) · MIT · Male Adult 04 / Female Adult 07
+
+---
+
 ## Motion 0.12.6 & Rig 0.7.3 · Human character and tool-axis tracking
 
 The two-arm and whole-body demos now drive a clothed 3D character from live joint poses. Toggle **Show character** to inspect the skeleton. Contact and reach metrics still use the solver skeleton.

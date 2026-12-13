@@ -8,6 +8,16 @@ Este registro acompanha a evolução por versões do Physora e os resultados loc
 
 ---
 
+## Avatar 0.1 · Expression 0.1 · Human 0.13 — Adaptação de movimentos e expressões
+
+As duas demonstrações permitem escolher dois personagens Rocketbox, Walker ou o esqueleto e abrir arquivos MPFB compatíveis localmente. O rosto em destaque mostra olhar, piscadas, sorriso, mandíbula e oito formatos de boca. A respiração e a oscilação afetam apenas a imagem.
+
+Os 145 testes locais passaram.
+
+[Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) · MIT · Male Adult 04 / Female Adult 07
+
+---
+
 ## Motion 0.12.6 & Rig 0.7.3 · Personagem 3D e rastreamento do eixo da ferramenta
 
 Nas demonstrações dos dois braços e do corpo inteiro, as articulações movem um personagem vestido em tempo real. Desative **Show character** para ver o esqueleto. O contato e o erro de alcance usam o esqueleto do solucionador.
