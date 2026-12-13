@@ -8,6 +8,14 @@ Este registro documenta la evolución por versiones de Physora y los resultados 
 
 ---
 
+## Motion 0.23 · Dinámica de pie y reclutamiento muscular
+
+Se aplican las reacciones del suelo a los pies y se estima la activación según el par articular, la longitud y la velocidad de las fibras. Un paso inviable conserva la postura anterior.
+
+Se completaron 27 elevaciones simuladas de la palma de 8 cm con tres cuerpos, fuerzas descendentes de 0–80 N y frecuencias de 60–240 Hz. El margen mínimo superó 44 mm. Se usaron una base fija y grupos musculares sintéticos sin calibración clínica.
+
+---
+
 ## Motion 0.21 / 0.22 · Grafos de tareas y transporte cooperativo
 
 La versión 0.21 añade bifurcaciones, esperas con límite de tiempo, pausa y reanudación. En la 0.22 varios mecanismos comparten una carga. Las articulaciones se actualizan juntas tras verificar fuerzas de contacto, límites de los actuadores, equilibrio y colisiones de los eslabones seleccionados.

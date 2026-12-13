@@ -50,6 +50,7 @@
 - **Motion 0.18 / 0.19** · Límites de actuadores y transiciones de contacto · 0.18 estima los esfuerzos articulares a partir de la inercia, la gravedad y las fuerzas externas. 0.19 comprueba el barrido de cápsulas de los eslabones y coordina agarre, transporte y liberación.
 - **Motion 0.20** · Órdenes de movimiento y ejecución por lotes · Una cola común permite programar el agarre, el transporte y la liberación mediante llamadas encadenadas o JSON. Se comparó el rendimiento de TypeScript, Rust nativo y WebAssembly.
 - **Motion 0.21 / 0.22** · Grafos de tareas y transporte cooperativo · La versión 0.21 añade bifurcaciones, esperas con límite de tiempo, pausa y reanudación. En la 0.22 varios mecanismos comparten una carga. Las articulaciones se actualizan juntas tras verificar fuerzas de contacto, límites de los actuadores, equilibrio y colisiones de los eslabones seleccionados.
+- **Motion 0.23** · Dinámica de pie y reclutamiento muscular · Se aplican las reacciones del suelo a los pies y se estima la activación según el par articular, la longitud y la velocidad de las fibras. Un paso inviable conserva la postura anterior.
 
 ---
 

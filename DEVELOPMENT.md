@@ -8,6 +8,14 @@ This log tracks Physora's version milestones and local software simulation bench
 
 ---
 
+## Motion 0.23 · Standing dynamics and muscle recruitment
+
+The solver applies ground reactions to the feet and estimates muscle activation from joint torque, fibre length and speed. Infeasible steps leave the pose unchanged.
+
+All 27 simulated 8 cm palm lifts completed across three bodies, 0–80 N downward force and 60–240 Hz. Minimum sampled support margin exceeded 44 mm. The fixed-base model uses synthetic muscle groups without clinical calibration.
+
+---
+
 ## Motion 0.21 / 0.22 · Task graphs and shared loads
 
 0.21 adds conditional branches, timed gates and pause/resume. In 0.22 independent rigs share one payload. All joint updates commit together after checking contact forces, drive limits, support and selected link collisions.

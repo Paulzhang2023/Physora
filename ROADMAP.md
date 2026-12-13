@@ -50,6 +50,7 @@
 - **Motion 0.18 / 0.19** · Actuator limits and contact transitions · 0.18 estimates joint effort from inertia, gravity and external forces. 0.19 checks swept link capsules and sequences pickup, transport and release.
 - **Motion 0.20** · Motion commands and batch execution · A shared queue runs pickup, transport and release from chained calls or JSON. The benchmark compares TypeScript, native Rust and WebAssembly.
 - **Motion 0.21 / 0.22** · Task graphs and shared loads · 0.21 adds conditional branches, timed gates and pause/resume. In 0.22 independent rigs share one payload. All joint updates commit together after checking contact forces, drive limits, support and selected link collisions.
+- **Motion 0.23** · Standing dynamics and muscle recruitment · The solver applies ground reactions to the feet and estimates muscle activation from joint torque, fibre length and speed. Infeasible steps leave the pose unchanged.
 
 ---
 
