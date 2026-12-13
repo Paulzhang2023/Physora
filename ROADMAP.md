@@ -53,6 +53,7 @@
 - **Motion 0.23** · Standing dynamics and muscle recruitment · The solver applies ground reactions to the feet and estimates muscle activation from joint torque, fibre length and speed. Infeasible steps leave the pose unchanged.
 - **Motion 0.24** · Rust and WebAssembly kernels · Batch planar IK caches pivots. Optional WASM SIMD composes 3D world transforms.
 - **Motion 0.25** · Language instructions and motion validation · A constrained Chinese and English grammar or an optional model adapter proposes a crate transfer. The demo checks a fresh simulation before enabling playback.
+- **Motion 0.25.1** · Motion DSL v1 and planner contracts · The host supplies the goal, current state and available capabilities. A future planner can propose an action graph or choose how to decompose and revise the task.
 
 ---
 

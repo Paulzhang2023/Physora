@@ -8,6 +8,14 @@ Este registro acompanha a evolução por versões do Physora e os resultados loc
 
 ---
 
+## Motion 0.25.1 · Motion DSL v1 e interface de planejamento
+
+O aplicativo fornece o objetivo, o estado atual e os recursos disponíveis. Um futuro modelo poderá propor um grafo de ações ou decidir como decompor e revisar a tarefa.
+
+Um exemplo de câmera offline rejeitou uma rota obstruída e validou outra. As duas propostas eram dados de teste. O SDK verifica a solicitação e a versão da cena. O aplicativo escolhe o modelo e a política de novas tentativas.
+
+---
+
 ## Motion 0.25 · Instruções em linguagem natural e validação
 
 Uma gramática limitada em chinês e inglês ou um modelo opcional propõe o transporte de uma caixa. A demonstração valida uma simulação independente antes de liberar a reprodução.

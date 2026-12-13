@@ -8,6 +8,14 @@ This log tracks Physora's version milestones and local software simulation bench
 
 ---
 
+## Motion 0.25.1 · Motion DSL v1 and planner contracts
+
+The host supplies the goal, current state and available capabilities. A future planner can propose an action graph or choose how to decompose and revise the task.
+
+An offline camera example rejected an obstructed path and validated a replacement. Both proposals were fixtures. The SDK checks request and scene identifiers and leaves model selection and retry policy to the host.
+
+---
+
 ## Motion 0.25 · Language instructions and motion validation
 
 A constrained Chinese and English grammar or an optional model adapter proposes a crate transfer. The demo checks a fresh simulation before enabling playback.
