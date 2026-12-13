@@ -10,38 +10,38 @@
 
 ## ¿Qué es Physora?
 
-Physora no es otro motor de renderizado 3D. Es el núcleo faltante de **control de movimiento, cinemática inversa (IK) y simulación de contacto blando** para aplicaciones Web 3D e ingeniería.
+Physora es un motor ligero e independiente del renderizador para **control de movimiento 3D, cinemática y simulación de contacto blando** en TypeScript.
 
-Permite describir brazos robóticos, esqueletos humanos, mecanismos de lazo cerrado y superficies deformables con una sola arquitectura TypeScript headless y determinista—ejecutándose offline en **Node.js** para validación masiva o impulsando **Three.js / WebGPU** y otros renderizadores en tiempo real.
+Permite controlar brazos robóticos, esqueletos humanos, mecanismos industriales y superficies deformables bajo una arquitectura headless y determinista—ejecutándose offline en **Node.js** para validación por lotes o impulsando **Three.js / WebGPU** y otros renderizadores en tiempo real.
 
-* **Sin acoplamiento al renderizador**: Los paquetes centrales (`rig`, `surface`, `motion`, `human`) no dependen de APIs del navegador ni de motores gráficos.
-* **Orientado a ingeniería real**: Ideal para robótica web y teleoperación, verificación ligera headless para IA encarnada (Embodied AI), gemelos digitales industriales y simulación médica o de wearables con contacto blando.
+* **Sin acoplamiento al renderizador**: Los módulos centrales de movimiento, rig y superficie no dependen de APIs del navegador ni de motores gráficos.
+* **Orientado a ingeniería real**: Ideal para robótica web y teleoperación, verificación headless ligera para IA encarnada (Embodied AI), gemelos digitales industriales y simulación interactiva de contacto blando.
 
 ---
 
-## Arquitectura y Módulos
+## Arquitectura Básica
 
-| Módulo | Capacidades Principales |
+| Módulo | Resumen |
 | :--- | :--- |
-| **`@physora/motion`** | Desacoplamiento de trayectoria geométrica y ley temporal (splines cúbicos / Bézier / arcos, inversión de longitud de arco, límites por curvatura), perfiles S-curve de 7 segmentos y sincronización de fase multieje, trayectorias de pose SE(3) (splines SO(3) / interpolación helicoidal), optimización Minimum-Jerk/Snap, `PoseFollower`, planificación en espacio de configuración y eje implícito de control de fuerza |
-| **`@physora/rig`** | Rigs genéricos en árbol y lazo cerrado sin dependencias, QP-IK en espacio de tareas de 6-DOF, apuntado con giro libre, prioridades de tareas, barreras de amortiguación por distancia y barrido continuo de colisión de cápsulas (`sweepCapsules`) |
-| **`@physora/human`** | Presets independientes de esqueleto humano (81 nodos cuerpo completo / 25 nodos simplificado), proporciones paramétricas de cuerpo y extremidades, y alcance de cuerpo completo con pies fijos o un paso |
-| **`@physora/surface`** | Consultas espaciales BVH en mallas triangulares dinámicas y barrido continuo anti-túnel sin dependencias, arrastre tangencial stick-slip (`MeshDrag`), almohadillas viscoelásticas multicapa Kelvin–Voigt (`LayeredPad`) y reacciones de contacto en sólidos deformables |
-| **`@physora/core` & Adapters** | Bucle de simulación de paso fijo, `@physora/rapier` (acoplamiento de impulsos rígidos con Rapier WASM) y `@physora/three` (vinculación de esqueletos GLB e interpolación de render) |
+| **`@physora/motion`** | Trayectorias curvas espaciales suaves, limitación automática de velocidad en curvas, coordinación de pose, sincronización multieje, seguimiento en lazo cerrado, evasión de obstáculos y control de fuerza |
+| **`@physora/rig`** | Rigs genéricos sin dependencias para estructuras en árbol y lazo cerrado, cinemática inversa (IK) multi-DOF, prioridades de tareas, límites articulares y prevención continua de colisiones |
+| **`@physora/human`** | Presets independientes de esqueleto humano (cuerpo completo y simplificado), proporciones paramétricas de cuerpo y extremidades, y alcance coordinado de cuerpo completo |
+| **`@physora/surface`** | Consultas de contacto en mallas dinámicas sin dependencias, detección antitúnel, arrastre tangencial, materiales blandos multicapa y retroalimentación de fuerza de contacto |
+| **`@physora/core` & Adapters** | Bucle de simulación de paso fijo, integración con física rígida y adaptadores de renderizado (como Three.js y retargeting GLB) |
 
 ---
 
 ## Línea Base Verificada (Physora 0.2 en Desarrollo)
 
-El desarrollo actual se centra en **Physora 0.2** (trayectorias curvas desacopladas, seguimiento en lazo cerrado con `TaskRig` y control híbrido fuerza/posición):
+El desarrollo actual se centra en **Physora 0.2** (trayectorias curvas desacopladas, seguimiento multiarticular en lazo cerrado y control híbrido fuerza/posición):
 
-* **Verificación automatizada**: **138 pruebas unitarias aprobadas** (trayectorias, seguimiento de pose, QP-IK global, restricciones de lazo cerrado, mallas dinámicas y materiales blandos multicapa), además de pruebas interactivas en escritorio y móvil.
+* **Verificación automatizada**: **138 pruebas unitarias aprobadas** (trayectorias, seguimiento de pose, restricciones multiarticulares y de lazo cerrado, mallas dinámicas y materiales blandos), además de pruebas en escritorio y móvil.
 * **Rendimiento de alta frecuencia** (Apple M5 Pro · Node.js 24.24.0 · simulación por software):
   * **0.38 ms** de mediana por tick a 120 Hz para 20 cadenas seriales en extensión máxima;
-  * **0.61 ms** de mediana por tick a 120 Hz para QP-IK de cuerpo completo humano de 81 nodos;
-  * **`PoseFollower` + `TaskRig`** (60 / 120 / 240 Hz): error pico de posición **< 0.5 mm** en brazos robóticos y alcance humano con pies fijos (1.55 m / 1.85 m), con deriva de pies a nivel de precisión de punto flotante (~10⁻¹⁵ m).
+  * **0.61 ms** de mediana por tick a 120 Hz para resolución de restricciones de cuerpo completo humano de 81 nodos;
+  * **Seguimiento de pose en lazo cerrado** (60 / 120 / 240 Hz): error pico de posición **< 0.5 mm** en brazos robóticos y alcance humano con pies fijos (1.55 m / 1.85 m), con deriva de pies a nivel de precisión de punto flotante (~10⁻¹⁵ m).
 
-Consulta [DEVELOPMENT.md](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md) para ver las tablas detalladas de benchmarks y [ROADMAP.md](https://github.com/Paulzhang2023/Physora/blob/main/ROADMAP.md) para los próximos hitos.
+Consulta [DEVELOPMENT.md](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md) para ver el historial de versiones y benchmarks, y [ROADMAP.md](https://github.com/Paulzhang2023/Physora/blob/main/ROADMAP.md) para los próximos hitos.
 
 > Nota: Este repositorio publica actualmente la descripción del proyecto, la hoja de ruta y los registros de validación local. La publicación del código fuente y los paquetes npm está en preparación. Todas las mediciones provienen de simulaciones por software.
 

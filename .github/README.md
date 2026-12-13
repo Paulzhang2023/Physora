@@ -10,38 +10,38 @@
 
 ## What is Physora?
 
-Physora is not another 3D rendering engine. It is the missing **motion control, inverse kinematics, and soft-contact simulation kernel** for Web 3D and engineering applications.
+Physora is a lightweight, renderer-independent **3D motion control, kinematics, and soft-contact simulation engine** for TypeScript.
 
-It lets developers describe robotic arms, human skeletons, closed-loop linkages, and deformable contact surfaces with a single headless, deterministic TypeScript architecture—running offline in **Node.js** for batch verification or driving **Three.js / WebGPU** and other renderers in real time.
+It lets developers drive robotic arms, human skeletons, industrial linkages, and deformable contact surfaces with a unified headless and deterministic architecture—running offline in **Node.js** for batch verification or powering **Three.js / WebGPU** and other renderers in real time.
 
-* **Zero renderer lock-in**: Core packages (`rig`, `surface`, `motion`, `human`) have no browser or rendering dependencies.
-* **Built for engineering workloads**: Designed for web robotics & teleoperation, lightweight Embodied AI headless verification, industrial digital twins, and medical/wearable soft-contact simulation.
+* **Zero renderer lock-in**: Core motion, rig, and surface packages have no browser or rendering dependencies.
+* **Built for engineering workloads**: Designed for web robotics & teleoperation, lightweight Embodied AI headless verification, industrial digital twins, and interactive soft-contact simulation.
 
 ---
 
-## Architecture & Modules
+## Core Architecture
 
-| Module | Core Capabilities |
+| Module | Overview |
 | :--- | :--- |
-| **`@physora/motion`** | Decoupled geometric path & time-scaling (cubic splines / Bézier / arcs, arc-length inversion, curvature speed limits), 7-segment S-curve & multi-axis phase sync, SE(3) pose trajectories (SO(3) rotation splines / screw interpolation), Minimum-Jerk/Snap optimization, `PoseFollower`, configuration-space planning, and implicit force-control axis |
-| **`@physora/rig`** | Zero-dependency tree & closed-loop rigs, 6-DOF task-space QP-IK, free-spin pointing, task priorities, distance velocity-damper guards, and continuous capsule sweep collision checking (`sweepCapsules`) |
-| **`@physora/human`** | Standalone human rig presets (81-node full body / 25-node simplified), parametric body & limb dimensions, and fixed-foot or single-step whole-body reach coordination |
-| **`@physora/surface`** | Zero-dependency dynamic triangle-mesh BVH spatial queries & continuous anti-tunneling sweep, tangential stick-slip drag (`MeshDrag`), multi-layer Kelvin–Voigt viscoelastic pads (`LayeredPad`), and deformable solid contact reactions |
-| **`@physora/core` & Adapters** | Fixed-timestep simulation loop, `@physora/rapier` (Rapier WASM rigid-body impulse coupling), and `@physora/three` (GLB skeleton binding & render interpolation) |
+| **`@physora/motion`** | Smooth spatial curve trajectories, automatic corner speed control, pose trajectory coordination, multi-axis synchronization, closed-loop trajectory following, obstacle avoidance, and force-controlled motion |
+| **`@physora/rig`** | Zero-dependency generic rigs supporting tree and closed-loop mechanisms, multi-DOF inverse kinematics, task priorities, joint limits, and continuous collision prevention |
+| **`@physora/human`** | Standalone human skeleton presets (full-body & simplified), parametric body/limb proportions, and whole-body reach coordination |
+| **`@physora/surface`** | Zero-dependency dynamic mesh contact queries, anti-tunneling detection, tangential drag, multi-layer deformable materials, and contact force feedback |
+| **`@physora/core` & Adapters** | Fixed-timestep simulation loop, rigid-body physics integration, and renderer adapters (such as Three.js & GLB retargeting) |
 
 ---
 
 ## Verified Local Baseline (Physora 0.2 in Progress)
 
-Current development focuses on **Physora 0.2** (decoupled curve trajectories, closed-loop `TaskRig` pose following, and upcoming hybrid force/position control):
+Current development focuses on **Physora 0.2** (decoupled curve trajectories, closed-loop multi-joint pose following, and upcoming hybrid force/position control):
 
-* **Automated verification**: **138 unit tests passing** across trajectories, pose following, global QP-IK, closed-loop constraints, dynamic meshes, and layered soft materials, plus desktop and mobile browser smoke checks.
+* **Automated verification**: **138 unit tests passing** across trajectories, pose following, multi-joint & closed-loop constraints, dynamic meshes, and soft materials, plus desktop and mobile browser checks.
 * **High-frequency solver benchmarks** (Apple M5 Pro · Node.js 24.24.0 · software simulation):
   * **0.38 ms** median per tick at 120 Hz for 20 serial chains at full extension;
-  * **0.61 ms** median per tick at 120 Hz for 81-node full-body human QP-IK;
-  * **`PoseFollower` + `TaskRig`** (60 / 120 / 240 Hz): **< 0.5 mm** peak position tracking error on robotic arms and 1.55 m / 1.85 m fixed-foot human reaches, with foot drift at floating-point precision (~10⁻¹⁵ m).
+  * **0.61 ms** median per tick at 120 Hz for full-body 81-node human constraint solving;
+  * **Closed-loop pose following** (60 / 120 / 240 Hz): **< 0.5 mm** peak position tracking error on robotic arms and 1.55 m / 1.85 m fixed-foot human reaches, with foot drift at floating-point precision (~10⁻¹⁵ m).
 
-See [DEVELOPMENT.md](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md) for detailed benchmark tables and [ROADMAP.md](https://github.com/Paulzhang2023/Physora/blob/main/ROADMAP.md) for upcoming milestones.
+See [DEVELOPMENT.md](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md) for version history and benchmarks, and [ROADMAP.md](https://github.com/Paulzhang2023/Physora/blob/main/ROADMAP.md) for upcoming milestones.
 
 > Note: This repository currently publishes the project overview, roadmap, and local validation logs. Public source release and npm packages are in preparation. All measurements are from software simulations.
 
