@@ -46,7 +46,8 @@
 - **Motion 0.13** · Planificación de poses y control híbrido de fuerza y posición · Una trayectoria se adapta a distintas longitudes de brazo, límites articulares y proporciones corporales. Los gestos relativos admiten amplitudes reducidas autorizadas. El control sigue la tangente de la superficie y regula la fuerza normal.
 - **Motion 0.13.1** · Corredores y cambio de objetivo en movimiento · El planificador comprueba la curva completa del centro de la herramienta dentro de cada caja reducida. Al cambiar de objetivo mantiene la continuidad hasta la tercera derivada de la posición y la aceleración angular. Si rechaza el cambio, conserva la trayectoria anterior.
 - **Motion 0.14 / 0.15** · Superficies móviles y fuerzas de contacto · 0.14 sigue puntos materiales de una malla deformable. 0.15 añade adherencia y deslizamiento, realimentación de fuerza y par, y reparto de cargas con restricciones.
-- **Siguiente paso** · Coordinar el agarre con dos brazos en lazo cerrado y replanificar ante obstáculos móviles (0.16).
+- **Motion 0.16 / 0.17** · Transporte con dos brazos y equilibrio dinámico · 0.16 coordina dos puntos de agarre y replantea la ruta tras frenar. 0.17 comprueba el equilibrio en cada paso a partir de la inercia de los eslabones, el momento y las reacciones del suelo.
+- **Siguiente paso** · Estimar los pares articulares y comprobar los límites de los actuadores bajo carga (0.18).
 
 ---
 

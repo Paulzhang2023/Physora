@@ -8,6 +8,14 @@ Este registro documenta la evolución por versiones de Physora y los resultados 
 
 ---
 
+## Motion 0.16 / 0.17 · Transporte con dos brazos y equilibrio dinámico
+
+0.16 coordina dos puntos de agarre y replantea la ruta tras frenar. 0.17 comprueba el equilibrio en cada paso a partir de la inercia de los eslabones, el momento y las reacciones del suelo.
+
+Las 27 simulaciones con cargas de 3, 8 y 14 kg a 60–240 Hz completaron el desvío. El margen mínimo del centro de presión por fotograma superó 25 mm. La separación durante el barrido del disco de carga frente al obstáculo móvil superó 20 mm. El barrido excluye los eslabones.
+
+---
+
 ## Motion 0.14 / 0.15 · Superficies móviles y fuerzas de contacto
 
 0.14 sigue puntos materiales de una malla deformable. 0.15 añade adherencia y deslizamiento, realimentación de fuerza y par, y reparto de cargas con restricciones.

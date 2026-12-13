@@ -46,7 +46,8 @@
 - **Motion 0.13** · Planejamento de poses e controle híbrido de força e posição · Uma trajetória se adapta a diferentes comprimentos de braço, limites articulares e proporções corporais. Gestos relativos admitem amplitudes menores autorizadas. O controle segue a tangente da superfície e regula a força normal.
 - **Motion 0.13.1** · Corredores e mudança de alvo em movimento · O planejador verifica toda a curva do centro da ferramenta dentro de cada caixa reduzida. A mudança de alvo mantém a continuidade até a terceira derivada da posição e a aceleração angular. Se a mudança for rejeitada, a trajetória anterior permanece ativa.
 - **Motion 0.14 / 0.15** · Superfícies móveis e forças de contato · A versão 0.14 acompanha pontos materiais da malha deformável. A 0.15 inclui aderência e deslizamento, realimentação de força e torque e distribuição de cargas com restrições.
-- **Próximos passos** · Coordenar a preensão com dois braços em malha fechada e replanejar diante de obstáculos móveis (0.16).
+- **Motion 0.16 / 0.17** · Transporte com dois braços e equilíbrio dinâmico · A versão 0.16 coordena dois pontos de preensão e replaneja após a frenagem. A 0.17 verifica o equilíbrio a cada passo com a inércia dos elos, o momento e as reações do solo.
+- **Próximos passos** · Estimar torques articulares e verificar limites dos atuadores sob carga (0.18).
 
 ---
 

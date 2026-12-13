@@ -8,6 +8,14 @@ Este registro acompanha a evolução por versões do Physora e os resultados loc
 
 ---
 
+## Motion 0.16 / 0.17 · Transporte com dois braços e equilíbrio dinâmico
+
+A versão 0.16 coordena dois pontos de preensão e replaneja após a frenagem. A 0.17 verifica o equilíbrio a cada passo com a inércia dos elos, o momento e as reações do solo.
+
+As 27 simulações com cargas de 3, 8 e 14 kg a 60–240 Hz concluíram o desvio. A margem mínima do centro de pressão por quadro superou 25 mm. A folga entre o disco da carga e o obstáculo móvel durante a varredura superou 20 mm. A varredura exclui os elos dos braços.
+
+---
+
 ## Motion 0.14 / 0.15 · Superfícies móveis e forças de contato
 
 A versão 0.14 acompanha pontos materiais da malha deformável. A 0.15 inclui aderência e deslizamento, realimentação de força e torque e distribuição de cargas com restrições.

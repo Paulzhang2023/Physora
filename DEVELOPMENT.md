@@ -8,6 +8,14 @@ This log tracks Physora's version milestones and local software simulation bench
 
 ---
 
+## Motion 0.16 / 0.17 · Dual-arm transport and dynamic balance
+
+0.16 coordinates two grasp sites and replans after braking. 0.17 uses link inertia, momentum and ground reactions to check stability at each step.
+
+All 27 simulations with 3, 8 and 14 kg payloads at 60–240 Hz completed the detour. The minimum sampled pressure-centre margin exceeded 25 mm. Swept clearance between the payload disc and the moving obstacle exceeded 20 mm. The sweep excludes arm links.
+
+---
+
 ## Motion 0.14 / 0.15 · Moving surfaces and contact forces
 
 0.14 tracks material points as a mesh deforms. 0.15 adds stick and slip, force and torque feedback, and constrained load sharing across point contacts.
