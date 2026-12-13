@@ -8,6 +8,14 @@ This log tracks Physora's version milestones and local software simulation bench
 
 ---
 
+## Motion 0.13 · Pose planning and hybrid contact
+
+A shared pose path drives different arm lengths, joint limits and human proportions. Relative gestures can use smaller approved displacements. Contact tracking follows the surface tangent and regulates normal force.
+
+Seven moving-surface simulations used a 12 N target. Once path time advanced, peak force error stayed below 0.242 N and probe centre error below 0.020 mm. The model uses a lumped two-layer pad. These results exclude initial contact and have no hardware calibration.
+
+---
+
 ## Avatar 0.4 · Body calibration and continuous walking
 
 The solver uses measured torso and leg dimensions. Characters can switch mid-walk, change cadence and stop with both feet together on level ground. Close garments can inherit skin weights and supported body shapes.

@@ -43,7 +43,8 @@
 - **Avatar 0.2** · Coordinación de hombros y mirada · Cada brazo se adapta a su longitud medida. Los gestos relativos cambian de dirección suavemente y los objetivos en coordenadas globales permanecen fijos. Los ojos se adelantan a la cabeza sin modificar los contactos físicos.
 - **Avatar 0.3** · Cambio de personaje durante un paso · Al seleccionar un GLB compatible, el solucionador de cuerpo entero se ajusta a la estatura y la longitud de cada brazo. Se mantienen el objetivo global y la fase del paso. La longitud de las piernas se estima a partir de la estatura.
 - **Avatar 0.4** · Calibración corporal y marcha continua · Se usan las medidas del torso y de cada pierna. En terreno llano se puede caminar, cambiar de personaje o cadencia y detenerse con los pies juntos. Las prendas ajustadas pueden heredar los pesos del esqueleto y las formas corporales compatibles.
-- **Siguiente paso**: Avanzar en replanificación en vivo (0.12.8) y restricciones de corredor (0.12.7), e iniciar el control híbrido fuerza/posición (0.13).
+- **Motion 0.13** · Planificación de poses y control híbrido de fuerza y posición · Una trayectoria se adapta a distintas longitudes de brazo, límites articulares y proporciones corporales. Los gestos relativos admiten amplitudes reducidas autorizadas. El control sigue la tangente de la superficie y regula la fuerza normal.
+- **Siguiente paso** · Continuar con cambios de objetivo en línea (0.12.8), restricciones de corredor (0.12.7) y contacto continuo con superficies móviles (0.14).
 
 ---
 

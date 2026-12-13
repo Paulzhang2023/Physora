@@ -8,6 +8,14 @@ Este registro acompanha a evolução por versões do Physora e os resultados loc
 
 ---
 
+## Motion 0.13 · Planejamento de poses e controle híbrido de força e posição
+
+Uma trajetória se adapta a diferentes comprimentos de braço, limites articulares e proporções corporais. Gestos relativos admitem amplitudes menores autorizadas. O controle segue a tangente da superfície e regula a força normal.
+
+Em sete simulações com superfície móvel e alvo de 12 N, o erro máximo de força ficou abaixo de 0,242 N e o do centro da sonda abaixo de 0,020 mm após o início do percurso. Usamos um modelo concentrado de duas camadas. A medição exclui o contato inicial e não houve calibração física.
+
+---
+
 ## Avatar 0.4 · Calibração corporal e caminhada contínua
 
 Usamos as medidas do tronco e de cada perna. Em piso plano é possível caminhar, mudar de personagem ou cadência e parar com os pés juntos. Roupas justas podem herdar os pesos do esqueleto e as formas corporais compatíveis.
