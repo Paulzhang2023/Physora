@@ -4,7 +4,7 @@
 
 [Descripción general](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.es.md) · [Registro de desarrollo](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.es.md) · [Repositorio en GitHub](https://github.com/Paulzhang2023/Physora)
 
-**Physora 0.2 es un hito a nivel de sistema.** Motion, Rig, Human y Surface evolucionan sus versiones de paquete de forma independiente. La tabla siguiente describe la secuencia de capacidades principales.
+**Physora 0.2 es un hito a nivel de sistema.** Desde el SDK 0.31.0 todos los paquetes comparten una versión. Las entradas anteriores conservan su numeración original.
 
 ---
 
@@ -59,6 +59,7 @@
 - **Motion 0.28** · MotionScene · Los vecinos y compañeros de equipo se agrupan. Los grupos independientes se procesan en paralelo y el fotograma se confirma en bloque.
 - **Motion 0.29** · firstSphereImpact · Las esferas opcionales detectan el primer contacto entre grupos en movimiento lineal y bloquean el paso entero.
 - **Motion 0.30** · replayScene · Una instantánea permite abrir otra rama de simulación. La reproducción compara también los pasos rechazados e indica la primera diferencia.
+- **SDK 0.31.0** · Las trayectorias, el control, la dinámica, las escenas, el DSL y los núcleos de cálculo tienen paquetes separados. Motion conserva las entradas anteriores y Avatar ya no depende de Motion.
 
 ---
 

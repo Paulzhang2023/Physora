@@ -8,6 +8,18 @@ Este registro acompanha a evolução por versões do Physora e os resultados loc
 
 ---
 
+## SDK 0.31.0
+
+A partir do SDK 0.31.0 todos os pacotes usam a mesma versão. Os registros anteriores mantêm a numeração original.
+
+Trajetórias, controle, dinâmica, cenas, DSL e núcleos de cálculo têm pacotes separados. Motion mantém os pontos de entrada anteriores e Avatar deixou de depender de Motion.
+
+`@physora/trajectory` · `@physora/control` · `@physora/dynamics` · `@physora/scene` · `@physora/dsl` · `@physora/kernels`
+
+Verificamos os limites de dependência de 16 pacotes. Os 13 pacotes públicos passaram na instalação individual offline e os 296 testes locais passaram.
+
+---
+
 ## Motion 0.29 / 0.30
 
 **Motion 0.29** · firstSphereImpact · Esferas opcionais detectam o primeiro contato entre grupos em movimento linear e bloqueiam o passo inteiro.

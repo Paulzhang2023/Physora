@@ -8,6 +8,18 @@ This log tracks Physora's version milestones and local software simulation bench
 
 ---
 
+## SDK 0.31.0
+
+Starting with SDK 0.31.0, all workspace packages share one version. Earlier entries retain their original versions.
+
+Trajectory, control, dynamics, scene execution, DSL and compute kernels now have separate packages. Motion preserves the previous entry points. Avatar no longer depends on Motion.
+
+`@physora/trajectory` · `@physora/control` · `@physora/dynamics` · `@physora/scene` · `@physora/dsl` · `@physora/kernels`
+
+Boundary checks cover 16 packages. All 13 public package archives passed isolated offline installation and 296 tests passed locally.
+
+---
+
 ## Motion 0.29 / 0.30
 
 **Motion 0.29** · firstSphereImpact · Optional swept spheres detect first contact across groups during linear motion and block the entire step.

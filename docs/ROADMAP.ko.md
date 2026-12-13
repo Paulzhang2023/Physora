@@ -4,7 +4,7 @@
 
 [프로젝트 개요](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.ko.md) · [개발 로그](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.ko.md) · [GitHub 저장소](https://github.com/Paulzhang2023/Physora)
 
-**Physora 0.2는 시스템 수준의 마일스톤입니다.** Motion, Rig, Human, Surface는 각 패키지 버전을 독립적으로 관리하며, 아래 표는 핵심 기능의 개발 순서와 목표를 정리합니다.
+**Physora 0.2는 시스템 수준의 마일스톤입니다.** SDK 0.31.0부터 모든 패키지가 동일한 버전을 사용합니다. 과거 기록에는 당시 버전을 유지합니다.
 
 ---
 
@@ -59,6 +59,7 @@
 - **Motion 0.28** · MotionScene · 인접 액터와 팀원을 묶고 독립 그룹을 병렬로 계산한 뒤 프레임 전체를 함께 반영합니다.
 - **Motion 0.29** · firstSphereImpact · 직선으로 움직이는 구형 경계로 그룹 간 첫 접촉을 감지하고 전체 단계를 취소할 수 있습니다.
 - **Motion 0.30** · replayScene · 장면 스냅샷에서 분기할 수 있습니다. 재생 시 거부된 단계도 비교하고 첫 차이를 보고합니다.
+- **SDK 0.31.0** · 궤적, 제어, 동역학, 장면 실행, DSL, 계산 커널을 별도 패키지로 분리했습니다. Motion의 기존 진입점을 유지하고 Avatar의 Motion 의존성을 제거했습니다.
 
 ---
 

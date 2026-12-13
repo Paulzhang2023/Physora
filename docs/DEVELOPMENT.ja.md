@@ -8,6 +8,18 @@
 
 ---
 
+## SDK 0.31.0
+
+SDK 0.31.0 から全パッケージのバージョンを統一しました。過去の記録には当時の番号を残しています。
+
+軌道、制御、動力学、シーン実行、DSL、計算カーネルを個別のパッケージに分離しました。Motion の既存の入口は維持し、Avatar から Motion への依存を解消しました。
+
+`@physora/trajectory` · `@physora/control` · `@physora/dynamics` · `@physora/scene` · `@physora/dsl` · `@physora/kernels`
+
+16 パッケージの依存境界を確認し、公開対象の 13 パッケージを個別にオフラインでインストールしました。ローカルの 296 件のテストが成功しました。
+
+---
+
 ## Motion 0.29 / 0.30
 
 **Motion 0.29** · firstSphereImpact · 直線移動する球形の境界でグループ間の最初の接触を検出し、ステップ全体を取り消せます。

@@ -8,6 +8,18 @@
 
 ---
 
+## SDK 0.31.0
+
+自 SDK 0.31.0 起，全部工作区包统一版本。历史条目保留当时的包版本。
+
+轨迹、控制、动力学、场景执行、DSL 和计算内核已分包。Motion 保留旧入口，Avatar 已解除对 Motion 的依赖。
+
+`@physora/trajectory` · `@physora/control` · `@physora/dynamics` · `@physora/scene` · `@physora/dsl` · `@physora/kernels`
+
+边界检查覆盖 16 个包。13 个可公开发布的包均通过独立离线安装验证，本地 296 项测试通过。
+
+---
+
 ## Motion 0.29 / 0.30
 
 **Motion 0.29** · firstSphereImpact · 可选的球形包络沿直线运动，检测不同组之间的首次接触，碰撞时整步不提交。

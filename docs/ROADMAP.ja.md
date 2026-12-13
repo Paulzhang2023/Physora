@@ -4,7 +4,7 @@
 
 [プロジェクト概要](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.ja.md) · [開発ログ](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.ja.md) · [GitHub リポジトリ](https://github.com/Paulzhang2023/Physora)
 
-**Physora 0.2 はシステムレベルのマイルストーンです。** Motion・Rig・Human・Surface はそれぞれ独立してバージョンを更新します。以下は中核機能の開発順序と目標です。
+**Physora 0.2 はシステムレベルのマイルストーンです。** SDK 0.31.0 から全パッケージのバージョンを統一しました。過去の記録には当時の番号を残しています。
 
 ---
 
@@ -59,6 +59,7 @@
 - **Motion 0.28** · MotionScene · 近くのアクターとチームをまとめ、独立したグループを並列処理してフレーム単位で確定します。
 - **Motion 0.29** · firstSphereImpact · 直線移動する球形の境界でグループ間の最初の接触を検出し、ステップ全体を取り消せます。
 - **Motion 0.30** · replayScene · スナップショットから分岐できます。再生時には拒否したステップも照合し、最初の差異を報告します。
+- **SDK 0.31.0** · 軌道、制御、動力学、シーン実行、DSL、計算カーネルを個別のパッケージに分離しました。Motion の既存の入口は維持し、Avatar から Motion への依存を解消しました。
 
 ---
 

@@ -4,7 +4,7 @@
 
 [Visão geral](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.pt-BR.md) · [Registro de desenvolvimento](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.pt-BR.md) · [Repositório no GitHub](https://github.com/Paulzhang2023/Physora)
 
-**Physora 0.2 é um marco em nível de sistema.** Motion, Rig, Human e Surface evoluem suas versões de pacote de forma independente. A tabela abaixo resume a ordem de trabalho e os objetivos de cada etapa.
+**Physora 0.2 é um marco em nível de sistema.** A partir do SDK 0.31.0 todos os pacotes usam a mesma versão. Os registros anteriores mantêm a numeração original.
 
 ---
 
@@ -59,6 +59,7 @@
 - **Motion 0.28** · MotionScene · Vizinhos e colegas de equipe ficam juntos. Grupos independentes são processados em paralelo e o quadro é confirmado por inteiro.
 - **Motion 0.29** · firstSphereImpact · Esferas opcionais detectam o primeiro contato entre grupos em movimento linear e bloqueiam o passo inteiro.
 - **Motion 0.30** · replayScene · Uma captura do estado permite ramificar a simulação. A reprodução também compara os passos rejeitados e indica a primeira divergência.
+- **SDK 0.31.0** · Trajetórias, controle, dinâmica, cenas, DSL e núcleos de cálculo têm pacotes separados. Motion mantém os pontos de entrada anteriores e Avatar deixou de depender de Motion.
 
 ---
 

@@ -8,6 +8,18 @@
 
 ---
 
+## SDK 0.31.0
+
+SDK 0.31.0부터 모든 패키지가 동일한 버전을 사용합니다. 과거 기록에는 당시 버전을 유지합니다.
+
+궤적, 제어, 동역학, 장면 실행, DSL, 계산 커널을 별도 패키지로 분리했습니다. Motion의 기존 진입점을 유지하고 Avatar의 Motion 의존성을 제거했습니다.
+
+`@physora/trajectory` · `@physora/control` · `@physora/dynamics` · `@physora/scene` · `@physora/dsl` · `@physora/kernels`
+
+패키지 16개의 의존성 경계를 검사했습니다. 공개 대상 패키지 13개의 개별 오프라인 설치와 로컬 테스트 296개를 통과했습니다.
+
+---
+
 ## Motion 0.29 / 0.30
 
 **Motion 0.29** · firstSphereImpact · 직선으로 움직이는 구형 경계로 그룹 간 첫 접촉을 감지하고 전체 단계를 취소할 수 있습니다.

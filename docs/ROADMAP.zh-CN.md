@@ -4,7 +4,7 @@
 
 [项目说明](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.zh-CN.md) · [开发日志](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.zh-CN.md) · [GitHub 仓库](https://github.com/Paulzhang2023/Physora)
 
-**Physora 0.2 是系统级里程碑。** Motion、Rig、Human 和 Surface 各自独立演进版本，下表反映核心能力的工作顺序与阶段目标。
+**Physora 0.2 是系统级里程碑。** 自 SDK 0.31.0 起，全部工作区包统一版本。历史条目保留当时的包版本。
 
 ---
 
@@ -59,6 +59,7 @@
 - **Motion 0.28** · MotionScene · 相邻角色和队友保持同组，独立组并行求解，整帧统一提交。
 - **Motion 0.29** · firstSphereImpact · 可选的球形包络沿直线运动，检测不同组之间的首次接触，碰撞时整步不提交。
 - **Motion 0.30** · replayScene · 场景快照支持分支模拟。回放逐步核对通过和拒绝的结果，报告首次偏差。
+- **SDK 0.31.0** · 轨迹、控制、动力学、场景执行、DSL 和计算内核已分包。Motion 保留旧入口，Avatar 已解除对 Motion 的依赖。
 
 ---
 

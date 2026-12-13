@@ -4,7 +4,7 @@
 
 [Overview](https://github.com/Paulzhang2023/Physora/blob/main/.github/README.md) · [Development Log](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md) · [GitHub Repository](https://github.com/Paulzhang2023/Physora)
 
-**Physora 0.2 is a system-level milestone.** Motion, Rig, Human, and Surface evolve their package versions independently. The table below outlines the core capability sequence and stage goals.
+**Physora 0.2 is a system-level milestone.** Starting with SDK 0.31.0, all workspace packages share one version. Earlier entries retain their original versions.
 
 ---
 
@@ -59,6 +59,7 @@
 - **Motion 0.28** · MotionScene · Nearby actors and teammates stay together. Independent groups run in parallel and commit as one frame.
 - **Motion 0.29** · firstSphereImpact · Optional swept spheres detect first contact across groups during linear motion and block the entire step.
 - **Motion 0.30** · replayScene · Scene snapshots support branching. Replay checks rejected steps as well as accepted ones and reports the first mismatch.
+- **SDK 0.31.0** · Trajectory, control, dynamics, scene execution, DSL and compute kernels now have separate packages. Motion preserves the previous entry points. Avatar no longer depends on Motion.
 
 ---
 
