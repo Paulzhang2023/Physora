@@ -8,6 +8,21 @@ Este registro documenta la evolución por versiones de Physora y los resultados 
 
 ---
 
+## Motion 0.20 · Órdenes de movimiento y ejecución por lotes
+
+Una cola común permite programar el agarre, el transporte y la liberación mediante llamadas encadenadas o JSON. Se comparó el rendimiento de TypeScript, Rust nativo y WebAssembly.
+
+Se completaron los 27 ciclos. Dos trabajadores de Node ejecutaron dos simulaciones de brazos y dos de cuerpos humanos. Los pasos, los valores máximos y las configuraciones articulares finales coincidieron con la ejecución en serie. El módulo WASM opcional muestrea trayectorias cúbicas. La comparación de cinemática inversa de tres articulaciones abarca solo el núcleo de cálculo.
+
+| IK × 1,024 | p50 (µs) | p95 (µs) |
+| --- | ---: | ---: |
+| TypeScript | 1009.2 | 1091.1 |
+| Rust → WASM (direct) | 880.6 | 929.5 |
+| Rust → WASM (copy) | 845.6 | 1012.5 |
+| Rust (native) | 708.2 | 759.7 |
+
+---
+
 ## Motion 0.18 / 0.19 · Límites de actuadores y transiciones de contacto
 
 0.18 estima los esfuerzos articulares a partir de la inercia, la gravedad y las fuerzas externas. 0.19 comprueba el barrido de cápsulas de los eslabones y coordina agarre, transporte y liberación.

@@ -48,7 +48,7 @@
 - **Motion 0.14 / 0.15** · Superficies móviles y fuerzas de contacto · 0.14 sigue puntos materiales de una malla deformable. 0.15 añade adherencia y deslizamiento, realimentación de fuerza y par, y reparto de cargas con restricciones.
 - **Motion 0.16 / 0.17** · Transporte con dos brazos y equilibrio dinámico · 0.16 coordina dos puntos de agarre y replantea la ruta tras frenar. 0.17 comprueba el equilibrio en cada paso a partir de la inercia de los eslabones, el momento y las reacciones del suelo.
 - **Motion 0.18 / 0.19** · Límites de actuadores y transiciones de contacto · 0.18 estima los esfuerzos articulares a partir de la inercia, la gravedad y las fuerzas externas. 0.19 comprueba el barrido de cápsulas de los eslabones y coordina agarre, transporte y liberación.
-- **Siguiente paso** · Unificar las API de control y comparar el rendimiento de TypeScript y Rust/WASM (0.20).
+- **Motion 0.20** · Órdenes de movimiento y ejecución por lotes · Una cola común permite programar el agarre, el transporte y la liberación mediante llamadas encadenadas o JSON. Se comparó el rendimiento de TypeScript, Rust nativo y WebAssembly.
 
 ---
 

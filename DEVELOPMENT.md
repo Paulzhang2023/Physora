@@ -8,6 +8,21 @@ This log tracks Physora's version milestones and local software simulation bench
 
 ---
 
+## Motion 0.20 · Motion commands and batch execution
+
+A shared queue runs pickup, transport and release from chained calls or JSON. The benchmark compares TypeScript, native Rust and WebAssembly.
+
+All 27 transfer cycles completed. Two Node workers reproduced the serial results for two arm and two human simulations, including step counts, peak values and final joint configurations. The optional WASM sampler handles cubic trajectories. The three-hinge IK comparison covers the kernel alone.
+
+| IK × 1,024 | p50 (µs) | p95 (µs) |
+| --- | ---: | ---: |
+| TypeScript | 1009.2 | 1091.1 |
+| Rust → WASM (direct) | 880.6 | 929.5 |
+| Rust → WASM (copy) | 845.6 | 1012.5 |
+| Rust (native) | 708.2 | 759.7 |
+
+---
+
 ## Motion 0.18 / 0.19 · Actuator limits and contact transitions
 
 0.18 estimates joint effort from inertia, gravity and external forces. 0.19 checks swept link capsules and sequences pickup, transport and release.

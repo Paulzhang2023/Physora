@@ -48,7 +48,7 @@
 - **Motion 0.14 / 0.15** · Superfícies móveis e forças de contato · A versão 0.14 acompanha pontos materiais da malha deformável. A 0.15 inclui aderência e deslizamento, realimentação de força e torque e distribuição de cargas com restrições.
 - **Motion 0.16 / 0.17** · Transporte com dois braços e equilíbrio dinâmico · A versão 0.16 coordena dois pontos de preensão e replaneja após a frenagem. A 0.17 verifica o equilíbrio a cada passo com a inércia dos elos, o momento e as reações do solo.
 - **Motion 0.18 / 0.19** · Limites dos atuadores e transições de contato · A versão 0.18 estima os esforços articulares a partir da inércia, da gravidade e das forças externas. A 0.19 verifica a varredura das cápsulas dos elos e coordena a preensão, o transporte e a liberação.
-- **Próximos passos** · Unificar as APIs de controle e comparar o desempenho de TypeScript e Rust/WASM (0.20).
+- **Motion 0.20** · Comandos de movimento e execução em lote · Uma fila comum permite programar a preensão, o transporte e a liberação por chamadas encadeadas ou JSON. Comparamos o desempenho de TypeScript, Rust nativo e WebAssembly.
 
 ---
 
