@@ -42,6 +42,7 @@
 - **Avatar 0.1 / Expression 0.1** · Character retargeting and expressions. Next steps include more rig mappings, body measurements and clothing deformation.
 - **Avatar 0.2** · Shoulder assistance and gaze tracking · Both arms use their own measured lengths. Relative gestures ease through changes of direction, while world targets stay fixed. Eyes lead the head visually without changing physical contacts.
 - **Avatar 0.3** · Switching characters during a step · Select a compatible GLB to fit the full-body solver to its height and arm lengths. Switching preserves the world target and step phase. Leg lengths still scale with height.
+- **Avatar 0.4** · Body calibration and continuous walking · The solver uses measured torso and leg dimensions. Characters can switch mid-walk, change cadence and stop with both feet together on level ground. Close garments can inherit skin weights and supported body shapes.
 - **Next**: Advance live online retargeting (0.12.8) and corridor constraints (0.12.7), then initiate 0.13 hybrid force/position control.
 
 ---

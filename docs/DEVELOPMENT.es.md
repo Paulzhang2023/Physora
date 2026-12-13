@@ -8,6 +8,14 @@ Este registro documenta la evolución por versiones de Physora y los resultados 
 
 ---
 
+## Avatar 0.4 · Calibración corporal y marcha continua
+
+Se usan las medidas del torso y de cada pierna. En terreno llano se puede caminar, cambiar de personaje o cadencia y detenerse con los pies juntos. Las prendas ajustadas pueden heredar los pesos del esqueleto y las formas corporales compatibles.
+
+Dos modelos avanzaron y volvieron con cada pie. El error de altura de la suela fue inferior a 0,001 mm en 320 lecturas de la malla deformada. Solo se midió la geometría simulada. La marcha sigue un patrón predefinido sin equilibrio dinámico ni adaptación al terreno.
+
+---
+
 ## Avatar 0.3 · Cambio de personaje durante un paso
 
 Al seleccionar un GLB compatible, el solucionador de cuerpo entero se ajusta a la estatura y la longitud de cada brazo. Se mantienen el objetivo global y la fase del paso. La longitud de las piernas se estima a partir de la estatura.

@@ -8,6 +8,14 @@ This log tracks Physora's version milestones and local software simulation bench
 
 ---
 
+## Avatar 0.4 · Body calibration and continuous walking
+
+The solver uses measured torso and leg dimensions. Characters can switch mid-walk, change cadence and stop with both feet together on level ground. Close garments can inherit skin weights and supported body shapes.
+
+Two models stepped forward and back on each side. In 320 scans of the deformed mesh, sole height error stayed below 0.001 mm. These tests measure simulated geometry. Walking uses prescribed motion without dynamic balance or terrain adaptation.
+
+---
+
 ## Avatar 0.3 · Switching characters during a step
 
 Select a compatible GLB to fit the full-body solver to its height and arm lengths. Switching preserves the world target and step phase. Leg lengths still scale with height.

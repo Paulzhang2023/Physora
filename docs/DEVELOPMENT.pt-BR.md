@@ -8,6 +8,14 @@ Este registro acompanha a evolução por versões do Physora e os resultados loc
 
 ---
 
+## Avatar 0.4 · Calibração corporal e caminhada contínua
+
+Usamos as medidas do tronco e de cada perna. Em piso plano é possível caminhar, mudar de personagem ou cadência e parar com os pés juntos. Roupas justas podem herdar os pesos do esqueleto e as formas corporais compatíveis.
+
+Dois modelos avançaram e voltaram com cada pé. O erro de altura da sola ficou abaixo de 0,001 mm em 320 leituras da malha deformada. Medimos apenas a geometria simulada. A caminhada segue um padrão predefinido sem equilíbrio dinâmico nem adaptação ao terreno.
+
+---
+
 ## Avatar 0.3 · Troca de personagem durante um passo
 
 Ao selecionar um GLB compatível, o solucionador de corpo inteiro se ajusta à altura e ao comprimento de cada braço. A troca preserva o alvo global e a fase do passo. O comprimento das pernas é estimado pela altura.
