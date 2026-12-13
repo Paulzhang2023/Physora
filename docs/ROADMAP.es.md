@@ -63,6 +63,17 @@
 
 ---
 
+## Requisitos de ingeniería
+
+1. Asigne a cada paquete una sola responsabilidad principal y documente su alcance.
+2. El cálculo general no debe depender de las capas médicas, de modelos humanos o de renderizado.
+3. Antes de implementar una función, identifique el módulo responsable, sus dependencias y la dirección de cada una.
+4. Instale el archivo de cada paquete publicable en un proyecto consumidor aislado y pruebe sus entradas públicas sin enlaces al espacio de trabajo.
+5. Todo módulo nuevo debe superar las comprobaciones de límites arquitectónicos. Declare las dependencias permitidas. Se prohíben los ciclos y las dependencias de paquetes públicos hacia paquetes privados.
+6. Priorice la composición, la sustitución, la facilidad de prueba y la compatibilidad con versiones anteriores. Pruebe los usos existentes y documente el impacto y la migración si la incompatibilidad es inevitable.
+
+---
+
 ## Estándares Continuos de Ingeniería
 
 - **Determinismo y reproducibilidad**: Resultados reproducibles bajo la misma versión, runtime y paso temporal, con cotas explícitas entre plataformas.

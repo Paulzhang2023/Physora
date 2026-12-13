@@ -63,6 +63,17 @@
 
 ---
 
+## Requisitos de engenharia
+
+1. Defina uma única responsabilidade principal por pacote e documente seu escopo.
+2. A camada de cálculo geral não pode depender das camadas médica, de modelos humanos ou de renderização.
+3. Antes de implementar uma funcionalidade, identifique o módulo responsável, suas dependências e a direção de cada uma.
+4. Instale o arquivo de cada pacote publicável em um projeto consumidor isolado e teste suas entradas públicas sem vínculos com o espaço de trabalho.
+5. Todo módulo novo deve passar nas verificações de limites arquiteturais. Declare as dependências permitidas. Proíba ciclos e dependências de pacotes públicos em pacotes privados.
+6. Priorize a composição, a substituição, a facilidade de teste e a compatibilidade com versões anteriores. Valide os usos existentes e documente o impacto e a migração se a incompatibilidade for inevitável.
+
+---
+
 ## Padrões Contínuos de Engenharia
 
 - **Determinismo e reprodutibilidade**: Resultados reproduzíveis na mesma versão, runtime e passo temporal, com margens explícitas entre plataformas.

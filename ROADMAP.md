@@ -63,6 +63,17 @@
 
 ---
 
+## Engineering admission criteria
+
+1. Give each package one clear core responsibility and document its scope.
+2. General computation must stay independent of medical, human-model and rendering layers. Domain adapters may depend on computation only in that direction.
+3. Before implementing a feature, identify its owning module, required dependencies and dependency direction.
+4. Install the actual archive of every publishable package in an isolated consumer project and exercise its public entry points without workspace links.
+5. Every new module must pass architecture boundary checks. Declare allowed dependencies for new packages. Reject cycles and dependencies from public packages to private ones.
+6. Prioritize composability, replaceability, testability and backward compatibility. Test existing usage when changing public APIs. Document the impact and migration path for unavoidable breaking changes.
+
+---
+
 ## Ongoing Engineering Standards
 
 - **Determinism & Reproducibility**: Bitwise-reproducible results under identical version, runtime, and step size, with explicit cross-platform tolerance bounds.
