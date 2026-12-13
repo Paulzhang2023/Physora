@@ -8,6 +8,16 @@ Este registro documenta la evolución por versiones de Physora y los resultados 
 
 ---
 
+## Motion 0.12.6 & Rig 0.7.3 · Personaje 3D y seguimiento del eje de la herramienta
+
+Las demos de ambos brazos y de cuerpo completo animan un personaje vestido a partir de las articulaciones en tiempo real. Desactiva **Show character** para ver el esqueleto. El contacto y el error de alcance se calculan sobre el esqueleto del solucionador.
+
+El seguimiento con cinco grados de libertad mantiene la dirección de la herramienta y permite el giro axial. Se superaron las 140 pruebas locales.
+
+[Casual Walker · tevy](https://tevy.dev/models/casual-walker) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+---
+
 ## Motion 0.12.5 & Rig 0.7.2 · Seguimiento Multiarticular en Lazo Cerrado
 
 Se conectaron las trayectorias de pose espacial con el solver multiarticular para que brazos robóticos y esqueletos humanos sigan trayectorias 3D bajo límites articulares, límites de velocidad/aceleración y guardas de seguridad.

@@ -8,6 +8,16 @@ This log tracks Physora's version milestones and local software simulation bench
 
 ---
 
+## Motion 0.12.6 & Rig 0.7.3 · Human character and tool-axis tracking
+
+The two-arm and whole-body demos now drive a clothed 3D character from live joint poses. Toggle **Show character** to inspect the skeleton. Contact and reach metrics still use the solver skeleton.
+
+Five-axis tracking preserves tool direction and permits free spin. All 140 local tests passed.
+
+[Casual Walker · tevy](https://tevy.dev/models/casual-walker) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+---
+
 ## Motion 0.12.5 & Rig 0.7.2 · Closed-Loop Multi-Joint Pose Following
 
 Connected spatial pose trajectories with the multi-joint motion solver so robotic arms and full-body skeletons can track 3D pose paths under joint limits, velocity/acceleration bounds, and safety guards.

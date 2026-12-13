@@ -8,6 +8,16 @@
 
 ---
 
+## Motion 0.12.6 & Rig 0.7.3 · 人體角色與工具軸追蹤
+
+雙臂與全身示範新增穿著服裝的人物模型，由即時關節姿態驅動。關閉 **Show character** 可查看骨架。接觸與伸手誤差仍依求解器骨架計算。
+
+五自由度追蹤維持工具指向，允許繞工具軸自由旋轉。本機 140 項測試全數通過。
+
+[Casual Walker · tevy](https://tevy.dev/models/casual-walker) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+---
+
 ## Motion 0.12.5 & Rig 0.7.2 · 位姿軌跡與多關節閉迴路跟隨
 
 本版本將軌跡規劃與多關節運動求解器打通，使機械手臂與全身骨架能在關節限位、速度／加速度限制及安全邊界約束下，穩定跟隨空間位姿軌跡。
