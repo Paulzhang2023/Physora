@@ -47,7 +47,8 @@
 - **Motion 0.13.1** · Corredores e mudança de alvo em movimento · O planejador verifica toda a curva do centro da ferramenta dentro de cada caixa reduzida. A mudança de alvo mantém a continuidade até a terceira derivada da posição e a aceleração angular. Se a mudança for rejeitada, a trajetória anterior permanece ativa.
 - **Motion 0.14 / 0.15** · Superfícies móveis e forças de contato · A versão 0.14 acompanha pontos materiais da malha deformável. A 0.15 inclui aderência e deslizamento, realimentação de força e torque e distribuição de cargas com restrições.
 - **Motion 0.16 / 0.17** · Transporte com dois braços e equilíbrio dinâmico · A versão 0.16 coordena dois pontos de preensão e replaneja após a frenagem. A 0.17 verifica o equilíbrio a cada passo com a inércia dos elos, o momento e as reações do solo.
-- **Próximos passos** · Estimar torques articulares e verificar limites dos atuadores sob carga (0.18).
+- **Motion 0.18 / 0.19** · Limites dos atuadores e transições de contato · A versão 0.18 estima os esforços articulares a partir da inércia, da gravidade e das forças externas. A 0.19 verifica a varredura das cápsulas dos elos e coordena a preensão, o transporte e a liberação.
+- **Próximos passos** · Unificar as APIs de controle e comparar o desempenho de TypeScript e Rust/WASM (0.20).
 
 ---
 

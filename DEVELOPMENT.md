@@ -8,6 +8,14 @@ This log tracks Physora's version milestones and local software simulation bench
 
 ---
 
+## Motion 0.18 / 0.19 · Actuator limits and contact transitions
+
+0.18 estimates joint effort from inertia, gravity and external forces. 0.19 checks swept link capsules and sequences pickup, transport and release.
+
+All 27 simulated cycles completed with 3, 8 or 14 kg at 60–240 Hz. Peak lift demand per arm was below 78.88 N. Limiting each lift to 40 N stopped the 14 kg case during load transfer. The model assumes ideal docking and excludes intended contact pairs.
+
+---
+
 ## Motion 0.16 / 0.17 · Dual-arm transport and dynamic balance
 
 0.16 coordinates two grasp sites and replans after braking. 0.17 uses link inertia, momentum and ground reactions to check stability at each step.

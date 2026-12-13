@@ -8,6 +8,14 @@ Este registro acompanha a evolução por versões do Physora e os resultados loc
 
 ---
 
+## Motion 0.18 / 0.19 · Limites dos atuadores e transições de contato
+
+A versão 0.18 estima os esforços articulares a partir da inércia, da gravidade e das forças externas. A 0.19 verifica a varredura das cápsulas dos elos e coordena a preensão, o transporte e a liberação.
+
+Os 27 ciclos com 3, 8 ou 14 kg a 60–240 Hz foram concluídos com pico de elevação por braço inferior a 78,88 N. Com limite de 40 N por braço, o caso de 14 kg parou durante a transferência da carga. O modelo pressupõe acoplamento ideal e exclui contatos intencionais.
+
+---
+
 ## Motion 0.16 / 0.17 · Transporte com dois braços e equilíbrio dinâmico
 
 A versão 0.16 coordena dois pontos de preensão e replaneja após a frenagem. A 0.17 verifica o equilíbrio a cada passo com a inércia dos elos, o momento e as reações do solo.

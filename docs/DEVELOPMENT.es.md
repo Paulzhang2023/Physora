@@ -8,6 +8,14 @@ Este registro documenta la evolución por versiones de Physora y los resultados 
 
 ---
 
+## Motion 0.18 / 0.19 · Límites de actuadores y transiciones de contacto
+
+0.18 estima los esfuerzos articulares a partir de la inercia, la gravedad y las fuerzas externas. 0.19 comprueba el barrido de cápsulas de los eslabones y coordina agarre, transporte y liberación.
+
+Los 27 ciclos con 3, 8 o 14 kg a 60–240 Hz se completaron con un máximo por brazo inferior a 78,88 N de elevación. Al limitar cada brazo a 40 N, el caso de 14 kg se detuvo durante la transferencia de carga. Se supone un acoplamiento ideal y se excluyen los contactos previstos.
+
+---
+
 ## Motion 0.16 / 0.17 · Transporte con dos brazos y equilibrio dinámico
 
 0.16 coordina dos puntos de agarre y replantea la ruta tras frenar. 0.17 comprueba el equilibrio en cada paso a partir de la inercia de los eslabones, el momento y las reacciones del suelo.
