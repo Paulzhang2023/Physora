@@ -2,7 +2,7 @@
 
 **TypeScript 向けのレンダラー非依存・ヘッドレス 3D モーション、キネマティクス & 軟体接触シミュレーションエンジン。**
 
-[English](https://github.com/Paulzhang2023/Physora/blob/main/.github/README.md) | [中文](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.zh-CN.md) | **日本語** | [Español](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.es.md) | [Português](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.pt-BR.md)
+[English](https://github.com/Paulzhang2023/Physora/blob/main/.github/README.md) | [简体中文](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.zh-CN.md) | [繁體中文](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.zh-TW.md) | **日本語** | [한국어](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.ko.md) | [Español](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.es.md) | [Português](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.pt-BR.md) | [العربية](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.ar.md)
 
 [ロードマップ Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/ROADMAP.md) · [開発ログ Development Log](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md)
 

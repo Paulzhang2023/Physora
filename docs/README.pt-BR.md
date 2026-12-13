@@ -2,7 +2,7 @@
 
 **Motor 3D headless e independente de renderizador para movimento, cinemática e contato deformável em TypeScript.**
 
-[English](https://github.com/Paulzhang2023/Physora/blob/main/.github/README.md) | [中文](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.zh-CN.md) | [日本語](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.ja.md) | [Español](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.es.md) | **Português**
+[English](https://github.com/Paulzhang2023/Physora/blob/main/.github/README.md) | [简体中文](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.zh-CN.md) | [繁體中文](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.zh-TW.md) | [日本語](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.ja.md) | [한국어](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.ko.md) | [Español](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.es.md) | **Português** | [العربية](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.ar.md)
 
 [Roteiro Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/ROADMAP.md) · [Registro de Desenvolvimento Development Log](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md)
 

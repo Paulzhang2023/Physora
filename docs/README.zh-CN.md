@@ -2,7 +2,7 @@
 
 **面向 TypeScript 的渲染器无关无头 3D 运动学、轨迹规划与柔性接触仿真内核。**
 
-[English](https://github.com/Paulzhang2023/Physora/blob/main/.github/README.md) | **中文** | [日本語](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.ja.md) | [Español](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.es.md) | [Português](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.pt-BR.md)
+[English](https://github.com/Paulzhang2023/Physora/blob/main/.github/README.md) | **简体中文** | [繁體中文](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.zh-TW.md) | [日本語](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.ja.md) | [한국어](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.ko.md) | [Español](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.es.md) | [Português](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.pt-BR.md) | [العربية](https://github.com/Paulzhang2023/Physora/blob/main/docs/README.ar.md)
 
 [开发路线 Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/ROADMAP.md) · [开发日志 Development Log](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md)
 
