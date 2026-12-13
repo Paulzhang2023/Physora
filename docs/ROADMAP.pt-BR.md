@@ -52,6 +52,7 @@
 - **Motion 0.21 / 0.22** · Grafos de tarefas e transporte cooperativo · A versão 0.21 inclui ramificações condicionais, espera com prazo, pausa e retomada. Na 0.22, mecanismos independentes compartilham uma carga. As juntas são atualizadas em conjunto após verificar forças de contato, limites dos atuadores, equilíbrio e colisões dos elos selecionados.
 - **Motion 0.23** · Dinâmica em pé e recrutamento muscular · O modelo aplica as reações do solo aos pés e estima a ativação pelo torque articular, comprimento e velocidade das fibras. Um passo inviável preserva a postura anterior.
 - **Motion 0.24** · Núcleos Rust e WebAssembly · A cinemática inversa plana reutiliza os pivôs. WASM SIMD permite calcular transformações globais em 3D.
+- **Motion 0.25** · Instruções em linguagem natural e validação · Uma gramática limitada em chinês e inglês ou um modelo opcional propõe o transporte de uma caixa. A demonstração valida uma simulação independente antes de liberar a reprodução.
 
 ---
 

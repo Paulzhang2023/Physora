@@ -8,6 +8,14 @@ Este registro documenta la evolución por versiones de Physora y los resultados 
 
 ---
 
+## Motion 0.25 · Instrucciones en lenguaje natural y validación
+
+Una gramática limitada en chino e inglés o un modelo opcional propone el traslado de una caja. La demostración verifica una simulación independiente antes de habilitar la reproducción.
+
+De 48 casos de gramática, 24 se completaron y reprodujeron, 8 superaron los límites de los actuadores y 16 excedieron la altura disponible. Se probó el adaptador con un servicio simulado. Falta evaluar la precisión de un modelo real.
+
+---
+
 ## Motion 0.24 · Núcleos de Rust y WebAssembly
 
 La cinemática inversa plana reutiliza los pivotes. WASM SIMD permite calcular las transformaciones globales en 3D.

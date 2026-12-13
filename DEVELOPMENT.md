@@ -8,6 +8,14 @@ This log tracks Physora's version milestones and local software simulation bench
 
 ---
 
+## Motion 0.25 · Language instructions and motion validation
+
+A constrained Chinese and English grammar or an optional model adapter proposes a crate transfer. The demo checks a fresh simulation before enabling playback.
+
+Of 48 grammar cases, 24 completed and replayed, 8 failed drive limits and 16 exceeded lift clearance. The model adapter used a mock service. Live model accuracy remains untested.
+
+---
+
 ## Motion 0.24 · Rust and WebAssembly kernels
 
 Batch planar IK caches pivots. Optional WASM SIMD composes 3D world transforms.

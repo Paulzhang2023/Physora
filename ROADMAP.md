@@ -52,6 +52,7 @@
 - **Motion 0.21 / 0.22** · Task graphs and shared loads · 0.21 adds conditional branches, timed gates and pause/resume. In 0.22 independent rigs share one payload. All joint updates commit together after checking contact forces, drive limits, support and selected link collisions.
 - **Motion 0.23** · Standing dynamics and muscle recruitment · The solver applies ground reactions to the feet and estimates muscle activation from joint torque, fibre length and speed. Infeasible steps leave the pose unchanged.
 - **Motion 0.24** · Rust and WebAssembly kernels · Batch planar IK caches pivots. Optional WASM SIMD composes 3D world transforms.
+- **Motion 0.25** · Language instructions and motion validation · A constrained Chinese and English grammar or an optional model adapter proposes a crate transfer. The demo checks a fresh simulation before enabling playback.
 
 ---
 
