@@ -8,6 +8,14 @@ Este registro documenta la evolución por versiones de Physora y los resultados 
 
 ---
 
+## Motion 0.24 · Núcleos de Rust y WebAssembly
+
+La cinemática inversa plana reutiliza los pivotes. WASM SIMD permite calcular las transformaciones globales en 3D.
+
+Con 1024 personajes de 64 huesos, la mediana fue de 851 µs en TypeScript, 239 µs con datos en WASM y 424 µs con copias. Para 1024 objetivos de tres articulaciones, TypeScript optimizado superó a WASM. Se excluyó el renderizado.
+
+---
+
 ## Motion 0.23 · Dinámica de pie y reclutamiento muscular
 
 Se aplican las reacciones del suelo a los pies y se estima la activación según el par articular, la longitud y la velocidad de las fibras. Un paso inviable conserva la postura anterior.

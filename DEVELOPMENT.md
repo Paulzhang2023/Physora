@@ -8,6 +8,14 @@ This log tracks Physora's version milestones and local software simulation bench
 
 ---
 
+## Motion 0.24 · Rust and WebAssembly kernels
+
+Batch planar IK caches pivots. Optional WASM SIMD composes 3D world transforms.
+
+For 1,024 actors with 64 bones each, median transform time was 851 µs in TypeScript, 239 µs in resident WASM and 424 µs including copies. Optimized TypeScript was faster than WASM for 1,024 three-hinge targets. These timings exclude rendering.
+
+---
+
 ## Motion 0.23 · Standing dynamics and muscle recruitment
 
 The solver applies ground reactions to the feet and estimates muscle activation from joint torque, fibre length and speed. Infeasible steps leave the pose unchanged.

@@ -51,6 +51,7 @@
 - **Motion 0.20** · Comandos de movimento e execução em lote · Uma fila comum permite programar a preensão, o transporte e a liberação por chamadas encadeadas ou JSON. Comparamos o desempenho de TypeScript, Rust nativo e WebAssembly.
 - **Motion 0.21 / 0.22** · Grafos de tarefas e transporte cooperativo · A versão 0.21 inclui ramificações condicionais, espera com prazo, pausa e retomada. Na 0.22, mecanismos independentes compartilham uma carga. As juntas são atualizadas em conjunto após verificar forças de contato, limites dos atuadores, equilíbrio e colisões dos elos selecionados.
 - **Motion 0.23** · Dinâmica em pé e recrutamento muscular · O modelo aplica as reações do solo aos pés e estima a ativação pelo torque articular, comprimento e velocidade das fibras. Um passo inviável preserva a postura anterior.
+- **Motion 0.24** · Núcleos Rust e WebAssembly · A cinemática inversa plana reutiliza os pivôs. WASM SIMD permite calcular transformações globais em 3D.
 
 ---
 
