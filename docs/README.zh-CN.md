@@ -6,6 +6,8 @@
 
 [开发路线 Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.zh-CN.md) · [开发日志 Development Log](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.zh-CN.md)
 
+**[在线体验](https://paulzhang2023.github.io/Physora/)** · [双臂搬运](https://paulzhang2023.github.io/Physora/?dual) · [计划校验](https://paulzhang2023.github.io/Physora/?plan)
+
 ---
 
 ## 项目简介
@@ -35,7 +37,7 @@ Physora 是一款轻量、渲染器无关的 **TypeScript 3D 运动控制、运�
 
 当前优先验证精密控制与接触反馈闭环。以下结果来自软件仿真，尚未经过实物标定。
 
-**SDK 0.31.0 · 307/307 ✓**
+**SDK 0.31.0 · 311/311 ✓**
 
 * **高频求解性能**（Apple M5 Pro · Node.js 24.24.0 · 软件模拟）：
   * 120 Hz 下，20 条机械臂链极限伸展单帧中位耗时 **0.38 ms**；

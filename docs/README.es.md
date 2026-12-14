@@ -6,6 +6,8 @@
 
 [Hoja de ruta Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.es.md) · [Registro de desarrollo Development Log](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.es.md)
 
+**[Demo en línea](https://paulzhang2023.github.io/Physora/)** · [Transporte con dos brazos](https://paulzhang2023.github.io/Physora/?dual) · [Validación de planes](https://paulzhang2023.github.io/Physora/?plan)
+
 ---
 
 ## ¿Qué es Physora?
@@ -35,7 +37,7 @@ Permite controlar brazos robóticos, esqueletos humanos, mecanismos industriales
 
 La prioridad es el control de precisión con realimentación de contacto. Los resultados proceden de simulaciones sin calibración física.
 
-**SDK 0.31.0 · 307/307 ✓**
+**SDK 0.31.0 · 311/311 ✓**
 
 * **Rendimiento de alta frecuencia** (Apple M5 Pro · Node.js 24.24.0 · simulación por software):
   * **0.38 ms** de mediana por tick a 120 Hz para 20 cadenas seriales en extensión máxima;

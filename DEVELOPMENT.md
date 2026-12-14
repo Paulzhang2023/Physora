@@ -10,13 +10,15 @@ This log tracks Physora's version milestones and local software simulation bench
 
 ## SDK 0.31.0
 
+Two arms now check their moving links throughout the transfer. In a separate local test, a language model revised a rejected path after receiving collision feedback and a routing hint. The revised path passed simulation. The public demo uses offline rules.
+
 Current priority: precision control and closed-loop contact. The results below are from software simulations without hardware calibration. Pickup and release now pause when the two docking points drift out of alignment. Contact tests at 60–240 Hz held a 12 N target within 2% after settling.
 
 Starting with SDK 0.31.0, all workspace packages share one version. Earlier entries retain their original versions.
 
 Trajectory, control, dynamics, scene execution, DSL and compute kernels now have separate packages. Motion preserves the previous entry points. Avatar no longer depends on Motion.
 
-Boundary checks cover 16 packages. All 13 public package archives passed isolated offline installation and <!-- tests -->307<!-- /tests --> tests passed locally.
+Boundary checks cover 16 packages. All 13 public package archives passed isolated offline installation and <!-- tests -->311<!-- /tests --> tests passed locally.
 
 ---
 

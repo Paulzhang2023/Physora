@@ -8,6 +8,8 @@
 
 [خارطة الطريق Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.ar.md) · [سجل التطوير Development Log](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.ar.md)
 
+**[عرض مباشر](https://paulzhang2023.github.io/Physora/)** · [النقل بذراعين](https://paulzhang2023.github.io/Physora/?dual) · [التحقق من الخطط](https://paulzhang2023.github.io/Physora/?plan)
+
 ---
 
 ## ما هو Physora؟
@@ -37,7 +39,7 @@ Physora هو محرك خفيف ومستقل عن محرك التصيير لـ **
 
 الأولوية للتحكم الدقيق والتغذية الراجعة عند التلامس. النتائج من محاكاة برمجية دون معايرة على أجهزة فعلية.
 
-**SDK 0.31.0 · 307/307 ✓**
+**SDK 0.31.0 · 311/311 ✓**
 
 * **أداء الحل عالي التردد** (Apple M5 Pro · Node.js 24.24.0 · محاكاة برمجية):
   * وسيط **0.38 ms** لكل خطوة عند 120 Hz لـ 20 سلسلة ذراع عند الامتداد الكامل؛

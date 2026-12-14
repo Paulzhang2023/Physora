@@ -6,6 +6,8 @@
 
 [Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/ROADMAP.md) · [Development Log](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md)
 
+**[Live demo](https://paulzhang2023.github.io/Physora/)** · [Dual-arm carry](https://paulzhang2023.github.io/Physora/?dual) · [Plan validation](https://paulzhang2023.github.io/Physora/?plan)
+
 ---
 
 ## What is Physora?
@@ -35,7 +37,7 @@ It lets developers drive robotic arms, human skeletons, industrial linkages, and
 
 Current priority: precision control and closed-loop contact. The results below are from software simulations without hardware calibration.
 
-**SDK 0.31.0 · 307/307 ✓**
+**SDK 0.31.0 · 311/311 ✓**
 
 * **High-frequency solver benchmarks** (Apple M5 Pro · Node.js 24.24.0 · software simulation):
   * **0.38 ms** median per tick at 120 Hz for 20 serial chains at full extension;

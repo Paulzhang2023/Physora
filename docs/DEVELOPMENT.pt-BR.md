@@ -10,13 +10,15 @@ Este registro acompanha a evolução por versões do Physora e os resultados loc
 
 ## SDK 0.31.0
 
+O sistema verifica os elos móveis dos dois braços durante o transporte. Em um teste local separado, um modelo de linguagem recebeu informações sobre a colisão e uma orientação de desvio. A nova rota passou na simulação. A demonstração pública usa regras locais.
+
 A prioridade é o controle de precisão com realimentação de contato. Os resultados vêm de simulações sem calibração física. A captura e a liberação pausam se os pontos de encaixe se desalinharem. Entre 60 e 240 Hz, o erro de força após a estabilização ficou abaixo de 2% para uma meta de 12 N.
 
 A partir do SDK 0.31.0 todos os pacotes usam a mesma versão. Os registros anteriores mantêm a numeração original.
 
 Trajetórias, controle, dinâmica, cenas, DSL e núcleos de cálculo têm pacotes separados. Motion mantém os pontos de entrada anteriores e Avatar deixou de depender de Motion.
 
-Verificamos os limites de dependência de 16 pacotes. Os 13 pacotes públicos passaram na instalação individual offline e os <!-- tests -->307<!-- /tests --> testes locais passaram.
+Verificamos os limites de dependência de 16 pacotes. Os 13 pacotes públicos passaram na instalação individual offline e os <!-- tests -->311<!-- /tests --> testes locais passaram.
 
 ---
 

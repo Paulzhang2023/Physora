@@ -6,6 +6,8 @@
 
 [로드맵 Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.ko.md) · [개발 로그 Development Log](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.ko.md)
 
+**[온라인 데모](https://paulzhang2023.github.io/Physora/)** · [양팔 운반](https://paulzhang2023.github.io/Physora/?dual) · [계획 검증](https://paulzhang2023.github.io/Physora/?plan)
+
 ---
 
 ## Physora란?
@@ -35,7 +37,7 @@ Physora는 TypeScript를 위한 경량·렌더러 독립형 **3D 모션 제어, 
 
 정밀 제어와 접촉 피드백 검증을 우선합니다. 아래 결과는 실물 보정 전의 소프트웨어 시뮬레이션입니다.
 
-**SDK 0.31.0 · 307/307 ✓**
+**SDK 0.31.0 · 311/311 ✓**
 
 * **고주파 솔버 벤치마크** (Apple M5 Pro · Node.js 24.24.0 · 소프트웨어 시뮬레이션):
   * 120 Hz 기준 20개 직렬 체인 최대 신전 시 틱당 중앙값 **0.38 ms**;

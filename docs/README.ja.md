@@ -6,6 +6,8 @@
 
 [ロードマップ Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.ja.md) · [開発ログ Development Log](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.ja.md)
 
+**[オンラインデモ](https://paulzhang2023.github.io/Physora/)** · [双腕搬送](https://paulzhang2023.github.io/Physora/?dual) · [計画の検証](https://paulzhang2023.github.io/Physora/?plan)
+
 ---
 
 ## Physora とは？
@@ -35,7 +37,7 @@ Physora は、TypeScript 向けの軽量かつレンダラー非依存な **3D �
 
 現在は精密制御と接触フィードバックの検証を優先しています。以下は実機で校正していないシミュレーション結果です。
 
-**SDK 0.31.0 · 307/307 ✓**
+**SDK 0.31.0 · 311/311 ✓**
 
 * **高周波ソルバーベンチマーク**（Apple M5 Pro · Node.js 24.24.0 · ソフトウェアシミュレーション）：
   * 120 Hz で 20 本のシリアルチェーン最大伸展時の 1 ティック中央値 **0.38 ms**；
