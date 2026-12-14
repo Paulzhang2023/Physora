@@ -31,11 +31,12 @@ Permite controlar brazos robóticos, esqueletos humanos, mecanismos industriales
 
 ---
 
-## Línea Base Verificada (Physora 0.2 en Desarrollo)
+## Verificación local
 
-El desarrollo actual se centra en **Physora 0.2** (trayectorias curvas desacopladas, seguimiento multiarticular en lazo cerrado y control híbrido fuerza/posición):
+La prioridad es el control de precisión con realimentación de contacto. Los resultados proceden de simulaciones sin calibración física.
 
-* **Verificación automatizada**: **138 pruebas unitarias aprobadas** (trayectorias, seguimiento de pose, restricciones multiarticulares y de lazo cerrado, mallas dinámicas y materiales blandos), además de pruebas en escritorio y móvil.
+**SDK 0.31.0 · 307/307 ✓**
+
 * **Rendimiento de alta frecuencia** (Apple M5 Pro · Node.js 24.24.0 · simulación por software):
   * **0.38 ms** de mediana por tick a 120 Hz para 20 cadenas seriales en extensión máxima;
   * **0.61 ms** de mediana por tick a 120 Hz para resolución de restricciones de cuerpo completo humano de 81 nodos;

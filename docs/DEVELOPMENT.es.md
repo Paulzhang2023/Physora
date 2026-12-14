@@ -10,21 +10,21 @@ Este registro documenta la evolución por versiones de Physora y los resultados 
 
 ## SDK 0.31.0
 
+La prioridad es el control de precisión con realimentación de contacto. Los resultados proceden de simulaciones sin calibración física. El agarre y la liberación se pausan si los puntos de acoplamiento se desalinean. Entre 60 y 240 Hz, el error de fuerza tras la estabilización fue inferior al 2 % para un objetivo de 12 N.
+
 Desde el SDK 0.31.0 todos los paquetes comparten una versión. Las entradas anteriores conservan su numeración original.
 
 Las trayectorias, el control, la dinámica, las escenas, el DSL y los núcleos de cálculo tienen paquetes separados. Motion conserva las entradas anteriores y Avatar ya no depende de Motion.
 
-`@physora/trajectory` · `@physora/control` · `@physora/dynamics` · `@physora/scene` · `@physora/dsl` · `@physora/kernels`
-
-Se comprobaron las dependencias de 16 paquetes. Los 13 paquetes públicos se instalaron por separado sin conexión y pasaron las 296 pruebas locales.
+Se comprobaron las dependencias de 16 paquetes. Los 13 paquetes públicos se instalaron por separado sin conexión y pasaron las <!-- tests -->307<!-- /tests --> pruebas locales.
 
 ---
 
 ## Motion 0.29 / 0.30
 
-**Motion 0.29** · firstSphereImpact · Las esferas opcionales detectan el primer contacto entre grupos en movimiento lineal y bloquean el paso entero.
+**Motion 0.29** · Las esferas opcionales detectan el primer contacto entre grupos en movimiento lineal y bloquean el paso entero.
 
-**Motion 0.30** · replayScene · Una instantánea permite abrir otra rama de simulación. La reproducción compara también los pasos rechazados e indica la primera diferencia.
+**Motion 0.30** · Una instantánea permite abrir otra rama de simulación. La reproducción compara también los pasos rechazados e indica la primera diferencia.
 
 Dos hilos reprodujeron la ejecución en serie, incluido el contacto al 31,25 % del paso rechazado y el reintento exitoso con un paso más corto.
 
@@ -32,11 +32,11 @@ Dos hilos reprodujeron la ejecución en serie, incluido el contacto al 31,25 % d
 
 ## Motion 0.26 / 0.27 / 0.28
 
-**Motion 0.26** · RigidCarry · Tres brazos transportan una carga de 6 kg y la giran 90°. Una colisión en el trayecto detiene el paso de todo el equipo.
+**Motion 0.26** · Tres brazos transportan una carga de 6 kg y la giran 90°. Una colisión en el trayecto detiene el paso de todo el equipo.
 
-**Motion 0.27** · MotionPlugins · Los complementos por actor validan argumentos DSL, expanden comandos y pueden vetar un paso.
+**Motion 0.27** · Los complementos por actor validan argumentos DSL, expanden comandos y pueden vetar un paso.
 
-**Motion 0.28** · MotionScene · Los vecinos y compañeros de equipo se agrupan. Los grupos independientes se procesan en paralelo y el fotograma se confirma en bloque.
+**Motion 0.28** · Los vecinos y compañeros de equipo se agrupan. Los grupos independientes se procesan en paralelo y el fotograma se confirma en bloque.
 
 Con 2048 actores, los 8 fotogramas medidos tras el calentamiento coincidieron. Mediana en ms por fotograma para 1 y 32 cálculos de cinemática inversa plana por actor (serie → cuatro hilos) · `1 × IK  11.88 → 12.42 ms` · `32 × IK  86.30 → 30.83 ms`
 
@@ -60,7 +60,7 @@ De 48 casos de gramática, 24 se completaron y reprodujeron, 8 superaron los lí
 
 ## Motion 0.24 · Núcleos de Rust y WebAssembly
 
-La cinemática inversa plana reutiliza los pivotes. WASM SIMD permite calcular las transformaciones globales en 3D.
+Se compara la velocidad del cálculo del movimiento en distintos entornos.
 
 Con 1024 personajes de 64 huesos, la mediana fue de 851 µs en TypeScript, 239 µs con datos en WASM y 424 µs con copias. Para 1024 objetivos de tres articulaciones, TypeScript optimizado superó a WASM. Se excluyó el renderizado.
 
@@ -86,7 +86,7 @@ Dos plataformas cartesianas completaron los 54 traslados simulados con cargas de
 
 Una cola común permite programar el agarre, el transporte y la liberación mediante llamadas encadenadas o JSON. Se comparó el rendimiento de TypeScript, Rust nativo y WebAssembly.
 
-Se completaron los 27 ciclos. Dos trabajadores de Node ejecutaron dos simulaciones de brazos y dos de cuerpos humanos. Los pasos, los valores máximos y las configuraciones articulares finales coincidieron con la ejecución en serie. El módulo WASM opcional muestrea trayectorias cúbicas. La comparación de cinemática inversa de tres articulaciones abarca solo el núcleo de cálculo.
+Se completaron 27 ciclos. La posición final, el número de pasos y las cargas máximas coincidieron en serie y en paralelo.
 
 | IK × 1,024 | p50 (µs) | p95 (µs) |
 | --- | ---: | ---: |
@@ -99,7 +99,7 @@ Se completaron los 27 ciclos. Dos trabajadores de Node ejecutaron dos simulacion
 
 ## Motion 0.18 / 0.19 · Límites de actuadores y transiciones de contacto
 
-0.18 estima los esfuerzos articulares a partir de la inercia, la gravedad y las fuerzas externas. 0.19 comprueba el barrido de cápsulas de los eslabones y coordina agarre, transporte y liberación.
+0.18 verifica las cargas y 0.19 comprueba colisiones durante el agarre, transporte y liberación.
 
 Los 27 ciclos con 3, 8 o 14 kg a 60–240 Hz se completaron con un máximo por brazo inferior a 78,88 N de elevación. Al limitar cada brazo a 40 N, el caso de 14 kg se detuvo durante la transferencia de carga. Se supone un acoplamiento ideal y se excluyen los contactos previstos.
 

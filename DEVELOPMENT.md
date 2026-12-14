@@ -10,21 +10,21 @@ This log tracks Physora's version milestones and local software simulation bench
 
 ## SDK 0.31.0
 
+Current priority: precision control and closed-loop contact. The results below are from software simulations without hardware calibration. Pickup and release now pause when the two docking points drift out of alignment. Contact tests at 60–240 Hz held a 12 N target within 2% after settling.
+
 Starting with SDK 0.31.0, all workspace packages share one version. Earlier entries retain their original versions.
 
 Trajectory, control, dynamics, scene execution, DSL and compute kernels now have separate packages. Motion preserves the previous entry points. Avatar no longer depends on Motion.
 
-`@physora/trajectory` · `@physora/control` · `@physora/dynamics` · `@physora/scene` · `@physora/dsl` · `@physora/kernels`
-
-Boundary checks cover 16 packages. All 13 public package archives passed isolated offline installation and 296 tests passed locally.
+Boundary checks cover 16 packages. All 13 public package archives passed isolated offline installation and <!-- tests -->307<!-- /tests --> tests passed locally.
 
 ---
 
 ## Motion 0.29 / 0.30
 
-**Motion 0.29** · firstSphereImpact · Optional swept spheres detect first contact across groups during linear motion and block the entire step.
+**Motion 0.29** · Optional swept spheres detect first contact across groups during linear motion and block the entire step.
 
-**Motion 0.30** · replayScene · Scene snapshots support branching. Replay checks rejected steps as well as accepted ones and reports the first mismatch.
+**Motion 0.30** · Scene snapshots support branching. Replay checks rejected steps as well as accepted ones and reports the first mismatch.
 
 Two workers reproduced the serial run, including contact at 31.25% of the rejected step and a successful shorter retry.
 
@@ -32,11 +32,11 @@ Two workers reproduced the serial run, including contact at 31.25% of the reject
 
 ## Motion 0.26 / 0.27 / 0.28
 
-**Motion 0.26** · RigidCarry · Three arms move a 6 kg load through a 90° turn. A swept collision blocks the whole step.
+**Motion 0.26** · Three arms move a 6 kg load through a 90° turn. A swept collision blocks the whole step.
 
-**Motion 0.27** · MotionPlugins · Actor plugins validate DSL arguments, expand commands and can veto a step.
+**Motion 0.27** · Actor plugins validate DSL arguments, expand commands and can veto a step.
 
-**Motion 0.28** · MotionScene · Nearby actors and teammates stay together. Independent groups run in parallel and commit as one frame.
+**Motion 0.28** · Nearby actors and teammates stay together. Independent groups run in parallel and commit as one frame.
 
 2,048 actors, 8 measured frames after warmup. Serial and four-worker results matched. Median ms per frame at 1 and 32 planar IK solves per actor respectively · `1 × IK  11.88 → 12.42 ms` · `32 × IK  86.30 → 30.83 ms`
 
@@ -60,7 +60,7 @@ Of 48 grammar cases, 24 completed and replayed, 8 failed drive limits and 16 exc
 
 ## Motion 0.24 · Rust and WebAssembly kernels
 
-Batch planar IK caches pivots. Optional WASM SIMD composes 3D world transforms.
+The tests compare motion calculation speed across different execution environments.
 
 For 1,024 actors with 64 bones each, median transform time was 851 µs in TypeScript, 239 µs in resident WASM and 424 µs including copies. Optimized TypeScript was faster than WASM for 1,024 three-hinge targets. These timings exclude rendering.
 
@@ -86,7 +86,7 @@ Two Cartesian stages completed all 54 simulated transfers with 3, 8 or 14 kg, th
 
 A shared queue runs pickup, transport and release from chained calls or JSON. The benchmark compares TypeScript, native Rust and WebAssembly.
 
-All 27 transfer cycles completed. Two Node workers reproduced the serial results for two arm and two human simulations, including step counts, peak values and final joint configurations. The optional WASM sampler handles cubic trajectories. The three-hinge IK comparison covers the kernel alone.
+All 27 transfer cycles finished. Parallel and serial simulations agreed on the final positions, step counts and peak loads.
 
 | IK × 1,024 | p50 (µs) | p95 (µs) |
 | --- | ---: | ---: |
@@ -99,7 +99,7 @@ All 27 transfer cycles completed. Two Node workers reproduced the serial results
 
 ## Motion 0.18 / 0.19 · Actuator limits and contact transitions
 
-0.18 estimates joint effort from inertia, gravity and external forces. 0.19 checks swept link capsules and sequences pickup, transport and release.
+0.18 checks actuator loads. 0.19 checks collisions during motion and coordinates pickup, transport and release.
 
 All 27 simulated cycles completed with 3, 8 or 14 kg at 60–240 Hz. Peak lift demand per arm was below 78.88 N. Limiting each lift to 40 N stopped the 14 kg case during load transfer. The model assumes ideal docking and excludes intended contact pairs.
 

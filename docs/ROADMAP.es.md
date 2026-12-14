@@ -47,19 +47,20 @@
 - **Motion 0.13.1** · Corredores y cambio de objetivo en movimiento · El planificador comprueba la curva completa del centro de la herramienta dentro de cada caja reducida. Al cambiar de objetivo mantiene la continuidad hasta la tercera derivada de la posición y la aceleración angular. Si rechaza el cambio, conserva la trayectoria anterior.
 - **Motion 0.14 / 0.15** · Superficies móviles y fuerzas de contacto · 0.14 sigue puntos materiales de una malla deformable. 0.15 añade adherencia y deslizamiento, realimentación de fuerza y par, y reparto de cargas con restricciones.
 - **Motion 0.16 / 0.17** · Transporte con dos brazos y equilibrio dinámico · 0.16 coordina dos puntos de agarre y replantea la ruta tras frenar. 0.17 comprueba el equilibrio en cada paso a partir de la inercia de los eslabones, el momento y las reacciones del suelo.
-- **Motion 0.18 / 0.19** · Límites de actuadores y transiciones de contacto · 0.18 estima los esfuerzos articulares a partir de la inercia, la gravedad y las fuerzas externas. 0.19 comprueba el barrido de cápsulas de los eslabones y coordina agarre, transporte y liberación.
+- **Motion 0.18 / 0.19** · Límites de actuadores y transiciones de contacto · 0.18 verifica las cargas y 0.19 comprueba colisiones durante el agarre, transporte y liberación.
 - **Motion 0.20** · Órdenes de movimiento y ejecución por lotes · Una cola común permite programar el agarre, el transporte y la liberación mediante llamadas encadenadas o JSON. Se comparó el rendimiento de TypeScript, Rust nativo y WebAssembly.
 - **Motion 0.21 / 0.22** · Grafos de tareas y transporte cooperativo · La versión 0.21 añade bifurcaciones, esperas con límite de tiempo, pausa y reanudación. En la 0.22 varios mecanismos comparten una carga. Las articulaciones se actualizan juntas tras verificar fuerzas de contacto, límites de los actuadores, equilibrio y colisiones de los eslabones seleccionados.
 - **Motion 0.23** · Dinámica de pie y reclutamiento muscular · Se aplican las reacciones del suelo a los pies y se estima la activación según el par articular, la longitud y la velocidad de las fibras. Un paso inviable conserva la postura anterior.
-- **Motion 0.24** · Núcleos de Rust y WebAssembly · La cinemática inversa plana reutiliza los pivotes. WASM SIMD permite calcular las transformaciones globales en 3D.
+- **Motion 0.24** · Núcleos de Rust y WebAssembly · Se compara la velocidad del cálculo del movimiento en distintos entornos.
 - **Motion 0.25** · Instrucciones en lenguaje natural y validación · Una gramática limitada en chino e inglés o un modelo opcional propone el traslado de una caja. La demostración verifica una simulación independiente antes de habilitar la reproducción.
 - **Motion 0.25.1** · Motion DSL v1 e interfaz de planificación · La aplicación proporciona el objetivo, el estado actual y las capacidades disponibles. Un futuro modelo podrá proponer un grafo de acciones o decidir cómo dividir y revisar la tarea.
-- **Motion 0.26** · RigidCarry · Tres brazos transportan una carga de 6 kg y la giran 90°. Una colisión en el trayecto detiene el paso de todo el equipo.
-- **Motion 0.27** · MotionPlugins · Los complementos por actor validan argumentos DSL, expanden comandos y pueden vetar un paso.
-- **Motion 0.28** · MotionScene · Los vecinos y compañeros de equipo se agrupan. Los grupos independientes se procesan en paralelo y el fotograma se confirma en bloque.
-- **Motion 0.29** · firstSphereImpact · Las esferas opcionales detectan el primer contacto entre grupos en movimiento lineal y bloquean el paso entero.
-- **Motion 0.30** · replayScene · Una instantánea permite abrir otra rama de simulación. La reproducción compara también los pasos rechazados e indica la primera diferencia.
+- **Motion 0.26** · Tres brazos transportan una carga de 6 kg y la giran 90°. Una colisión en el trayecto detiene el paso de todo el equipo.
+- **Motion 0.27** · Los complementos por actor validan argumentos DSL, expanden comandos y pueden vetar un paso.
+- **Motion 0.28** · Los vecinos y compañeros de equipo se agrupan. Los grupos independientes se procesan en paralelo y el fotograma se confirma en bloque.
+- **Motion 0.29** · Las esferas opcionales detectan el primer contacto entre grupos en movimiento lineal y bloquean el paso entero.
+- **Motion 0.30** · Una instantánea permite abrir otra rama de simulación. La reproducción compara también los pasos rechazados e indica la primera diferencia.
 - **SDK 0.31.0** · Las trayectorias, el control, la dinámica, las escenas, el DSL y los núcleos de cálculo tienen paquetes separados. Motion conserva las entradas anteriores y Avatar ya no depende de Motion.
+- **Physora 0.3** · La prioridad es el control de precisión con realimentación de contacto. Los resultados proceden de simulaciones sin calibración física.
 
 ---
 

@@ -31,11 +31,12 @@ It lets developers drive robotic arms, human skeletons, industrial linkages, and
 
 ---
 
-## Verified Local Baseline (Physora 0.2 in Progress)
+## Local verification
 
-Current development focuses on **Physora 0.2** (decoupled curve trajectories, closed-loop multi-joint pose following, and upcoming hybrid force/position control):
+Current priority: precision control and closed-loop contact. The results below are from software simulations without hardware calibration.
 
-* **Automated verification**: **138 unit tests passing** across trajectories, pose following, multi-joint & closed-loop constraints, dynamic meshes, and soft materials, plus desktop and mobile browser checks.
+**SDK 0.31.0 · 307/307 ✓**
+
 * **High-frequency solver benchmarks** (Apple M5 Pro · Node.js 24.24.0 · software simulation):
   * **0.38 ms** median per tick at 120 Hz for 20 serial chains at full extension;
   * **0.61 ms** median per tick at 120 Hz for full-body 81-node human constraint solving;

@@ -47,19 +47,20 @@
 - **Motion 0.13.1** · Corridors and live replanning · The planner checks the entire tool-centre curve against each inset box. Changing the goal preserves translation through jerk and rotation through angular acceleration. A rejected change leaves the current route intact.
 - **Motion 0.14 / 0.15** · Moving surfaces and contact forces · 0.14 tracks material points as a mesh deforms. 0.15 adds stick and slip, force and torque feedback, and constrained load sharing across point contacts.
 - **Motion 0.16 / 0.17** · Dual-arm transport and dynamic balance · 0.16 coordinates two grasp sites and replans after braking. 0.17 uses link inertia, momentum and ground reactions to check stability at each step.
-- **Motion 0.18 / 0.19** · Actuator limits and contact transitions · 0.18 estimates joint effort from inertia, gravity and external forces. 0.19 checks swept link capsules and sequences pickup, transport and release.
+- **Motion 0.18 / 0.19** · Actuator limits and contact transitions · 0.18 checks actuator loads. 0.19 checks collisions during motion and coordinates pickup, transport and release.
 - **Motion 0.20** · Motion commands and batch execution · A shared queue runs pickup, transport and release from chained calls or JSON. The benchmark compares TypeScript, native Rust and WebAssembly.
 - **Motion 0.21 / 0.22** · Task graphs and shared loads · 0.21 adds conditional branches, timed gates and pause/resume. In 0.22 independent rigs share one payload. All joint updates commit together after checking contact forces, drive limits, support and selected link collisions.
 - **Motion 0.23** · Standing dynamics and muscle recruitment · The solver applies ground reactions to the feet and estimates muscle activation from joint torque, fibre length and speed. Infeasible steps leave the pose unchanged.
-- **Motion 0.24** · Rust and WebAssembly kernels · Batch planar IK caches pivots. Optional WASM SIMD composes 3D world transforms.
+- **Motion 0.24** · Rust and WebAssembly kernels · The tests compare motion calculation speed across different execution environments.
 - **Motion 0.25** · Language instructions and motion validation · A constrained Chinese and English grammar or an optional model adapter proposes a crate transfer. The demo checks a fresh simulation before enabling playback.
 - **Motion 0.25.1** · Motion DSL v1 and planner contracts · The host supplies the goal, current state and available capabilities. A future planner can propose an action graph or choose how to decompose and revise the task.
-- **Motion 0.26** · RigidCarry · Three arms move a 6 kg load through a 90° turn. A swept collision blocks the whole step.
-- **Motion 0.27** · MotionPlugins · Actor plugins validate DSL arguments, expand commands and can veto a step.
-- **Motion 0.28** · MotionScene · Nearby actors and teammates stay together. Independent groups run in parallel and commit as one frame.
-- **Motion 0.29** · firstSphereImpact · Optional swept spheres detect first contact across groups during linear motion and block the entire step.
-- **Motion 0.30** · replayScene · Scene snapshots support branching. Replay checks rejected steps as well as accepted ones and reports the first mismatch.
+- **Motion 0.26** · Three arms move a 6 kg load through a 90° turn. A swept collision blocks the whole step.
+- **Motion 0.27** · Actor plugins validate DSL arguments, expand commands and can veto a step.
+- **Motion 0.28** · Nearby actors and teammates stay together. Independent groups run in parallel and commit as one frame.
+- **Motion 0.29** · Optional swept spheres detect first contact across groups during linear motion and block the entire step.
+- **Motion 0.30** · Scene snapshots support branching. Replay checks rejected steps as well as accepted ones and reports the first mismatch.
 - **SDK 0.31.0** · Trajectory, control, dynamics, scene execution, DSL and compute kernels now have separate packages. Motion preserves the previous entry points. Avatar no longer depends on Motion.
+- **Physora 0.3** · Current priority: precision control and closed-loop contact. The results below are from software simulations without hardware calibration.
 
 ---
 
