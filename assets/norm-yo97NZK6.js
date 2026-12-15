@@ -1,0 +1,1 @@
+function s(r){let t=0;for(let e=0;e<r.length;e++)t=Math.max(t,Math.abs(r[e]));if(!t||!Number.isFinite(t))return t;let n=0,a=0;for(let e=0;e<r.length;e++){const i=r[e]/t,l=i*i-a,o=n+l;a=o-n-l,n=o}return Math.sqrt(n)*t}export{s as r};

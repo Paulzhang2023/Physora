@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <link rel="icon" href="data:," />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Physora · Gravity lift</title>
+  <script type="module" crossorigin src="./assets/index-CZ8529Vr.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CiGVIJIB.css">
+
+  <body>
+    <header>
+      <strong>◒ Physora</strong> Playground
+      <a class="rig-link" href="?demos">Demos</a>
+      <a class="rig-link" href="?rig=human">Rigs</a>
+      <a class="rig-link" href="?models">GLB</a>
+      <a class="rig-link" href="?surface">Surface</a>
+      <a class="rig-link" href="?precision" aria-label="Precision Lab"
+        >Precision<span> Lab</span></a
+      >
+      <a href="?motion" id="switch">Motion lab</a>
+    </header>
+    <main>
+      <section>
+        <h1>Gravity lift</h1>
+        <p>
+          Drop a ball, then raise the platform to launch the stack. Drag the
+          scene to orbit.
+        </p>
+        <div class="row">
+          <button id="drop">+ Drop ball</button
+          ><button id="lift">Raise lift</button>
+        </div>
+        <label
+          >Gravity <output>9.81 m/s²</output>
+          <input
+            id="gravity"
+            type="range"
+            min="0"
+            max="25"
+            value="9.81"
+            step=".01"
+        /></label>
+        <div class="row">
+          <button id="pause">Pause</button><button id="reset">Reset</button>
+        </div>
+      </section>
+      <div id="stage" aria-label="Physics simulation"></div>
+    </main>
+    <footer>
+      <span id="status" role="status">Loading physics…</span
+      ><span>Rapier / Three.js</span>
+    </footer>
+  </body>
+</html>
