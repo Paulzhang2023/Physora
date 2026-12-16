@@ -27,8 +27,8 @@
       if (legacy.some((k) => new URLSearchParams(location.search).has(k)))
         location.replace("./playground.html" + location.search + location.hash);
     </script>
-    <script type="module" crossorigin src="./lab-assets/index-DFKW6GWK.js"></script>
-    <link rel="stylesheet" crossorigin href="./lab-assets/index-BMV318He.css">
+    <script type="module" crossorigin src="./lab-assets/index-D9zl2AR4.js"></script>
+    <link rel="stylesheet" crossorigin href="./lab-assets/index-DT6ZgUz8.css">
   </head>
   <body>
     <header>
@@ -61,7 +61,7 @@
     <main class="wrap" id="lab">
       <div class="intro">
         <div>
-          <h1>Interactive Lab</h1>
+          <h1>Interactive Lab <sup>0.2</sup></h1>
           <p data-w="intro"></p>
         </div>
         <button class="share" id="share">
@@ -78,6 +78,9 @@
         <button data-id="2">
           <i data-icon="team"></i><span data-w="team"></span>
         </button>
+        <button data-id="3">
+          <i data-icon="grip"></i><span data-w="grip"></span>
+        </button>
       </div>
       <div class="workspace">
         <div id="view">
@@ -89,12 +92,13 @@
             <button id="camera"><i data-icon="focus"></i></button
             ><button id="full"><i data-icon="full"></i></button>
           </div>
+          <div id="phase" hidden></div>
           <div id="status" role="status"></div>
           <div class="player">
             <button id="play"></button
             ><button id="reset"><i data-icon="reset"></i></button
             ><span class="divider"></span><i data-icon="mouse"></i
-            ><span data-w="hint"></span
+            ><span id="hint"></span
             ><button id="return" hidden data-w="resume"></button>
           </div>
         </div>
@@ -104,7 +108,7 @@
             <span class="index" id="counter"></span>
           </div>
           <p id="explain"></p>
-          <fieldset>
+          <fieldset id="normal">
             <legend>
               <i data-icon="sliders"></i><span data-w="controls"></span>
             </legend>
@@ -120,18 +124,40 @@
               ><span data-w="path"></span
               ><input type="checkbox" id="path" checked
             /></label>
+            <button id="reachTest"></button>
+          </fieldset>
+          <fieldset id="extra" hidden>
+            <legend>
+              <i data-icon="sliders"></i><span id="extraTitle"></span>
+            </legend>
+            <label for="first"
+              ><span id="firstName"></span><output id="firstValue"></output
+            ></label>
+            <input type="range" id="first" />
+            <label for="second"
+              ><span id="secondName"></span><output id="secondValue"></output
+            ></label>
+            <input type="range" id="second" />
+            <div class="presets">
+              <button id="safe"></button><button id="challenge"></button>
+            </div>
           </fieldset>
           <section class="metrics">
             <h3><i data-icon="pulse"></i><span data-w="metrics"></span></h3>
             <div class="row">
               <div>
-                <small data-w="height"></small><strong id="height">–</strong>
+                <small id="metric1"></small><strong id="height">–</strong>
               </div>
               <div>
-                <small data-w="error"></small><strong id="error">–</strong>
+                <small id="metric2"></small><strong id="error">–</strong>
               </div>
             </div>
+            <div id="scale" hidden><div></div></div>
+            <p id="values" hidden></p>
           </section>
+          <details id="trajectory" hidden>
+            <summary data-w="controls"></summary>
+          </details>
         </aside>
       </div>
       <div class="heading" id="more">
