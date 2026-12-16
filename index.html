@@ -1,54 +1,186 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" />
-  <link rel="icon" href="data:," />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Physora · Gravity lift</title>
-  <script type="module" crossorigin src="./assets/index-B2_uzstW.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CiGVIJIB.css">
-
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Physora Interactive Lab · Motion in 3D</title>
+    <meta property="og:title" content="Physora Interactive Lab" />
+    <meta
+      property="og:image"
+      content="https://paulzhang2023.github.io/Physora/arm.jpg"
+    />
+    <meta
+      property="og:description"
+      content="Explore robot motion, human reach and shared tasks in real time."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="description"
+      content="Drag a robot's target, explore human reach and coordinate a shared lift in interactive 3D motion experiments."
+    />
+    <link rel="icon" href="./orbit.svg" type="image/svg+xml" />
+    <script>
+      const legacy =
+        "continuous corridor demos dual fusion integrated kernels layers mesh models motion plan precision rig solid strength surface team trajectory".split(
+          " ",
+        );
+      if (legacy.some((k) => new URLSearchParams(location.search).has(k)))
+        location.replace("./playground.html" + location.search + location.hash);
+    </script>
+    <script type="module" crossorigin src="./lab-assets/index-DFKW6GWK.js"></script>
+    <link rel="stylesheet" crossorigin href="./lab-assets/index-BMV318He.css">
+  </head>
   <body>
     <header>
-      <strong>◒ Physora</strong> Playground
-      <a class="rig-link" href="?demos">Demos</a>
-      <a class="rig-link" href="?rig=human">Rigs</a>
-      <a class="rig-link" href="?models">GLB</a>
-      <a class="rig-link" href="?surface">Surface</a>
-      <a class="rig-link" href="?precision" aria-label="Precision Lab"
-        >Precision<span> Lab</span></a
-      >
-      <a href="?motion" id="switch">Motion lab</a>
-    </header>
-    <main>
-      <section>
-        <h1>Gravity lift</h1>
-        <p>
-          Drop a ball, then raise the platform to launch the stack. Drag the
-          scene to orbit.
-        </p>
-        <div class="row">
-          <button id="drop">+ Drop ball</button
-          ><button id="lift">Raise lift</button>
+      <div class="wrap bar">
+        <a class="brand" href="./"
+          ><img src="./orbit.svg" width="37" height="37" alt="" />Physora</a
+        >
+        <nav>
+          <a href="#lab" data-w="lab"></a><a href="#more" data-w="more"></a
+          ><a href="#tech" data-w="tech"></a
+          ><a href="#people" data-w="people"></a>
+        </nav>
+        <div class="actions">
+          <label class="lang"
+            ><i data-icon="world"></i
+            ><select aria-label="Language" id="lang"></select
+          ></label>
+          <a
+            class="git"
+            href="https://github.com/Paulzhang2023/Physora"
+            aria-label="GitHub"
+            ><i data-icon="git"></i
+          ></a>
+          <a href="#join" class="primary"
+            ><span data-w="join"></span><i data-icon="out"></i
+          ></a>
         </div>
-        <label
-          >Gravity <output>9.81 m/s²</output>
-          <input
-            id="gravity"
-            type="range"
-            min="0"
-            max="25"
-            value="9.81"
-            step=".01"
-        /></label>
-        <div class="row">
-          <button id="pause">Pause</button><button id="reset">Reset</button>
+      </div>
+    </header>
+    <main class="wrap" id="lab">
+      <div class="intro">
+        <div>
+          <h1>Interactive Lab</h1>
+          <p data-w="intro"></p>
+        </div>
+        <button class="share" id="share">
+          <i data-icon="share"></i><span data-w="share"></span>
+        </button>
+      </div>
+      <div class="tabs" id="tabs">
+        <button data-id="0">
+          <i data-icon="robot"></i><span data-w="robot"></span>
+        </button>
+        <button data-id="1">
+          <i data-icon="human"></i><span data-w="human"></span>
+        </button>
+        <button data-id="2">
+          <i data-icon="team"></i><span data-w="team"></span>
+        </button>
+      </div>
+      <div class="workspace">
+        <div id="view">
+          <canvas id="stage" tabindex="0"></canvas>
+          <div class="hud">
+            <span class="live" id="live"></span><span>120 Hz</span>
+          </div>
+          <div class="tools">
+            <button id="camera"><i data-icon="focus"></i></button
+            ><button id="full"><i data-icon="full"></i></button>
+          </div>
+          <div id="status" role="status"></div>
+          <div class="player">
+            <button id="play"></button
+            ><button id="reset"><i data-icon="reset"></i></button
+            ><span class="divider"></span><i data-icon="mouse"></i
+            ><span data-w="hint"></span
+            ><button id="return" hidden data-w="resume"></button>
+          </div>
+        </div>
+        <aside>
+          <div class="row">
+            <h2 id="name"></h2>
+            <span class="index" id="counter"></span>
+          </div>
+          <p id="explain"></p>
+          <fieldset>
+            <legend>
+              <i data-icon="sliders"></i><span data-w="controls"></span>
+            </legend>
+            <label for="speed"
+              ><span data-w="speed"></span><output id="speedValue"></output
+            ></label>
+            <input type="range" id="speed" min="25" max="200" step="5" />
+            <label for="range"
+              ><span data-w="range"></span><output id="rangeValue"></output
+            ></label>
+            <input type="range" id="range" min="40" max="125" step="5" />
+            <label class="toggle"
+              ><span data-w="path"></span
+              ><input type="checkbox" id="path" checked
+            /></label>
+          </fieldset>
+          <section class="metrics">
+            <h3><i data-icon="pulse"></i><span data-w="metrics"></span></h3>
+            <div class="row">
+              <div>
+                <small data-w="height"></small><strong id="height">–</strong>
+              </div>
+              <div>
+                <small data-w="error"></small><strong id="error">–</strong>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+      <div class="heading" id="more">
+        <h2 data-w="more"></h2>
+        <a href="./playground.html?demos"
+          ><span data-w="all"></span><i data-icon="arrow"></i
+        ></a>
+      </div>
+      <div class="gallery"></div>
+      <section class="info" id="tech">
+        <h2 data-w="tech"></h2>
+        <div>
+          <p data-w="info"></p>
+          <a id="docs"><span data-w="docs"></span><i data-icon="out"></i></a
+          ><a href="./playground.html"
+            ><span>Developer Playground</span><i data-icon="out"></i
+          ></a>
         </div>
       </section>
-      <div id="stage" aria-label="Physics simulation"></div>
+      <section class="info" id="people">
+        <h2 data-w="people"></h2>
+        <div>
+          <a class="author" href="https://github.com/Paulzhang2023"
+            ><span>P</span>Paulzhang2023</a
+          >
+          <p data-w="credit"></p>
+          <a href="./studio-hd/THIRD_PARTY_NOTICES.md">Microsoft Rocketbox ↗</a
+          ><a href="./LICENSE-Three.txt">Three.js ↗</a>
+        </div>
+      </section>
+      <section id="join">
+        <div>
+          <h2 data-w="join"></h2>
+          <p data-w="invitation"></p>
+        </div>
+        <div>
+          <select id="role"></select
+          ><a class="primary" id="issue"
+            ><span data-w="post"></span><i data-icon="out"></i></a
+          ><small data-w="notice"></small>
+        </div>
+      </section>
     </main>
-    <footer>
-      <span id="status" role="status">Loading physics…</span
-      ><span>Rapier / Three.js</span>
+    <footer class="wrap">
+      <a class="brand" href="#lab"
+        ><img src="./orbit.svg" width="28" height="28" alt="" />Physora</a
+      ><a id="feedback" data-w="feedback"></a
+      ><a href="https://github.com/Paulzhang2023/Physora">GitHub ↗</a>
     </footer>
+    <noscript>Enable JavaScript to run Physora Interactive Lab.</noscript>
   </body>
 </html>
