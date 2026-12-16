@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Physora Interactive Lab · Motion in 3D</title>
+    <title>Physora Interactive Lab · Challenge &amp; Community</title>
     <meta property="og:title" content="Physora Interactive Lab" />
     <meta
       property="og:image"
@@ -27,8 +27,8 @@
       if (legacy.some((k) => new URLSearchParams(location.search).has(k)))
         location.replace("./playground.html" + location.search + location.hash);
     </script>
-    <script type="module" crossorigin src="./lab-assets/index-Bl3WmhVR.js"></script>
-    <link rel="stylesheet" crossorigin href="./lab-assets/index-va5VbWtU.css">
+    <script type="module" crossorigin src="./lab-assets/index-Br9bJlLm.js"></script>
+    <link rel="stylesheet" crossorigin href="./lab-assets/index-CewXMZIH.css">
   </head>
   <body>
     <header>
@@ -37,9 +37,10 @@
           ><img src="./orbit.svg" width="37" height="37" alt="" />Physora</a
         >
         <nav>
-          <a href="#lab" data-w="lab"></a><a href="#more" data-w="more"></a
+          <a href="#lab" data-w="lab"></a
+          ><a href="#missions" data-w="missions"></a
           ><a href="#tech" data-w="tech"></a
-          ><a href="#people" data-w="people"></a>
+          ><a href="#people" data-w="wall"></a>
         </nav>
         <div class="actions">
           <label class="lang"
@@ -61,12 +62,17 @@
     <main class="wrap" id="lab">
       <div class="intro">
         <div>
-          <h1>Interactive Lab <sup>0.3</sup></h1>
+          <h1>Interactive Lab <sup>0.4</sup></h1>
           <p data-w="intro"></p>
         </div>
-        <button class="share" id="share">
-          <i data-icon="share"></i><span data-w="share"></span>
-        </button>
+        <div class="introActions">
+          <a class="contest" href="#missions"
+            ><i data-icon="trophy"></i><span data-w="missions"></span
+          ></a>
+          <button class="share" id="share">
+            <i data-icon="share"></i><span data-w="share"></span>
+          </button>
+        </div>
       </div>
       <div class="tabs" id="tabs">
         <button data-id="0">
@@ -167,6 +173,38 @@
           </details>
         </aside>
       </div>
+      <section id="mission" hidden>
+        <div>
+          <h3><i data-icon="trophy"></i><span id="goal"></span></h3>
+          <p data-w="runInfo"></p>
+        </div>
+        <button id="verify" class="primary" data-w="checkRun"></button>
+        <div id="outcome" hidden>
+          <strong role="status" id="verdict"></strong
+          ><button id="shareRun"></button
+          ><button id="save" data-w="download"></button
+          ><a id="send" target="_blank" rel="noopener" data-w="sendResult"></a
+          ><small data-w="notice"></small>
+        </div>
+      </section>
+      <section id="missions">
+        <div class="heading">
+          <h2 data-w="missions"></h2>
+          <span id="progress"></span>
+        </div>
+        <div class="board">
+          <button id="mission3">
+            <span><i data-icon="grip"></i>01</span><b data-w="grip"></b
+            ><span data-w="goal3"></span><strong></strong></button
+          ><button id="mission5">
+            <span><i data-icon="avoid"></i>02</span><b data-w="avoid"></b
+            ><span data-w="goal5"></span><strong></strong></button
+          ><button id="mission6">
+            <span><i data-icon="multi"></i>03</span><b data-w="multi"></b
+            ><span data-w="goal6"></span><strong></strong>
+          </button>
+        </div>
+      </section>
       <div class="heading" id="more">
         <h2 data-w="more"></h2>
         <a href="./playground.html?demos"
@@ -185,12 +223,16 @@
         </div>
       </section>
       <section class="info" id="people">
-        <h2 data-w="people"></h2>
+        <h2 data-w="wall"></h2>
         <div>
-          <a class="author" href="https://github.com/Paulzhang2023"
-            ><span>P</span>Paulzhang2023</a
+          <div id="credits"></div>
+          <a id="propose" target="_blank" rel="noopener"
+            ><span data-w="propose"></span> ↗</a
           >
-          <p data-w="credit"></p>
+          <a href="https://github.com/Paulzhang2023/Physora/issues"
+            >GitHub Issues ↗</a
+          >
+          <p data-w="notice"></p>
           <a href="./studio-hd/THIRD_PARTY_NOTICES.md">Microsoft Rocketbox ↗</a
           ><a href="./LICENSE-Three.txt">Three.js ↗</a>
         </div>
