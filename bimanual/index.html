@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh">
-<script type="module" crossorigin src="./assets/index-Ca_-yBsT.js"></script>
-<link rel="stylesheet" crossorigin href="./assets/index-D0re8hBx.css">
+<script type="module" crossorigin src="./assets/index-Cka_XOdQ.js"></script>
+<link rel="stylesheet" crossorigin href="./assets/index-CEH60hLx.css">
 
   <meta charset="utf-8" /><meta
     name="viewport"
@@ -16,7 +16,7 @@
       ><button>机械臂交接</button><button>左右手换手</button
       ><button>铰接折叠</button><button>拧瓶盖</button><button>插拔接头</button
       ><button>螺丝刀</button><button>肺部听诊</button><button>模拟注射</button
-      ><button>递药片</button>
+      ><button>递药片</button><button>葡萄剥皮</button>
     </nav>
     <section>
       <article>
@@ -25,6 +25,39 @@
         <div id="hint">拖动旋转视角 · 滚轮缩放</div>
       </article>
       <aside>
+        <div id="micro" hidden>
+          <h2>微型双臂</h2>
+          <label
+            >机械臂类型<select id="armType">
+              <option value="wrist">腕式微创机械臂</option>
+              <option value="straight">直杆精细机械臂</option>
+            </select></label
+          >
+          <label
+            >B 端器械<select id="cutter">
+              <option value="blade">微型手术刀</option>
+              <option value="shears">微型剪刀</option>
+            </select></label
+          >
+          <label
+            >模拟接触力 <output></output
+            ><input
+              id="loadForce"
+              type="range"
+              min="0"
+              max=".24"
+              value=".12"
+              step=".01"
+          /></label>
+          <label
+            >进给速度 <output></output
+            ><input id="feed" type="range" min="1" max="6" value="4" step="1"
+          /></label>
+          <label
+            ><input id="clamp" type="checkbox" checked /> A 端夹住果皮</label
+          >
+          <p id="peelRead"></p>
+        </div>
         <div id="clinical" hidden>
           <h2 id="role"></h2>
           <p id="readout"></p>
@@ -89,8 +122,9 @@
       <div id="left"></div>
       <div id="right"></div>
     </footer>
+    <p id="contacts" hidden></p>
     <small
-      >箭头表示合力，力矩以物体中心为参考分配。刚性抓持仿真，接触与承重反馈由模型近似，未模拟逐指碰撞。仅供教学。</small
+      >箭头表示合力，力矩以物体中心为参考分配。刚性抓持仿真，接触与承重反馈由模型近似，手指采用指骨包络与简化接触面，未模拟皮肤网格碰撞。仅供教学。</small
     >
   </main>
 </html>
