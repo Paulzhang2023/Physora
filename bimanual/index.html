@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh">
+<script type="module" crossorigin src="./assets/index-DA6kZ9AW.js"></script>
+<link rel="stylesheet" crossorigin href="./assets/index-BKkoCPJe.css">
+
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><link rel="icon" href="data:," /><title>双手协作 · Physora</title>
+  <header>
+    <a href="../">◒ Physora</a> / 双手协作 <a href="../ASSETS.md">模型授权</a>
+  </header>
+  <main>
+    <nav>
+      <button>底托侧扶</button><button>双臂环抱</button
+      ><button>机械臂交接</button><button>左右手换手</button
+      ><button>铰接折叠</button>
+    </nav>
+    <section>
+      <article>
+        <div id="stage"></div>
+        <strong id="phase" role="status"></strong>
+        <div id="hint">拖动旋转视角 · 滚轮缩放</div>
+      </article>
+      <aside>
+        <h2>操作模型</h2>
+        <div class="row">
+          <label>A · 画面左侧<select id="a"></select></label
+          ><label>B · 画面右侧<select id="b"></select></label>
+        </div>
+        <p id="note"></p>
+        <label
+          >物体质量 <output></output
+          ><input id="mass" type="range" min=".5" max="4" step=".1" value="1.5"
+        /></label>
+        <label
+          >向内夹力 <output></output
+          ><input id="grip" type="range" min="0" max="35" value="14"
+        /></label>
+        <label id="bias"
+          >B 承重比例 <output></output
+          ><input id="share" type="range" min="0" max="100" value="24"
+        /></label>
+        <label id="fold"
+          >折叠角度 <output></output
+          ><input id="angle" type="range" min="0" max="155" value="68" /></label
+        ><label id="fault"
+          ><input id="slip" type="checkbox" /> 模拟接收端滑移</label
+        >
+        <div class="row">
+          <button id="play">暂停</button><button id="reset">重新开始</button
+          ><button id="view">正视图</button>
+        </div>
+      </aside>
+    </section>
+    <footer>
+      <div id="left"></div>
+      <div id="right"></div>
+    </footer>
+    <small
+      >箭头表示合力，力矩以物体中心为参考分配。刚性抓持仿真，接触与承重反馈由模型近似，未模拟逐指碰撞。仅供教学。</small
+    >
+  </main>
+</html>
