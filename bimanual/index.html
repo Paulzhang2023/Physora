@@ -1,12 +1,14 @@
 <!doctype html>
 <html lang="en">
-<script type="module" crossorigin src="./assets/index-BKV94bsJ.js"></script>
-<link rel="stylesheet" crossorigin href="./assets/index-CEH60hLx.css">
+<script type="module" crossorigin src="./assets/index-BOqS7M4k.js"></script>
+<link rel="stylesheet" crossorigin href="./assets/index-9yrtpVKX.css">
 
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width, initial-scale=1"
-  /><link rel="icon" href="data:," /><title>Bimanual Manipulation · Physora</title>
+  /><link rel="icon" href="data:," /><title>
+    Bimanual Manipulation · Physora
+  </title>
   <header>
     <a href="../">◒ Physora</a> / Bimanual Manipulation
     <a href="../ASSETS.md">Model Licenses</a>
@@ -76,6 +78,7 @@
           /></label>
         </div>
         <h2 id="modelHeading">Actors</h2>
+        <a href="#duo" id="duoLink">Two-person handoff ↗</a>
         <div class="row">
           <label>A · Left<select id="a"></select></label
           ><label>B · Right<select id="b"></select></label>
@@ -104,6 +107,27 @@
           /></label>
           <p id="travel"></p>
         </div>
+        <div id="pairOptions" hidden>
+          <label
+            >Handoff posture<select id="posture">
+              <option value="auto">Auto · by mass</option>
+              <option value="support">Support · palm up</option>
+              <option value="hold">Hold · inward and up</option>
+              <option value="grab">Grab · palm down</option>
+            </select></label
+          >
+          <label
+            >Heavy from <output></output
+            ><input
+              id="heavy"
+              type="range"
+              min="1"
+              max="4"
+              step=".25"
+              value="2"
+          /></label>
+          <small>Heavy objects always use support from below.</small>
+        </div>
         <label id="bias"
           >Side B Load Share <output></output
           ><input id="share" type="range" min="0" max="100" value="24"
@@ -121,6 +145,7 @@
         <button id="detail">Close-Up</button>
       </aside>
     </section>
+    <div id="audit" hidden></div>
     <footer>
       <div id="left"></div>
       <div id="right"></div>
