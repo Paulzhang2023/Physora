@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
-<script type="module" crossorigin src="./assets/index-BXP-fwZY.js"></script>
-<link rel="stylesheet" crossorigin href="./assets/index-GDfOOosF.css">
+<script type="module" crossorigin src="./assets/index-CIMeFxOl.js"></script>
+<link rel="stylesheet" crossorigin href="./assets/index-6AJ5ir5l.css">
 
   <meta charset="utf-8" /><meta
     name="viewport"
@@ -147,6 +147,14 @@
         ><label id="fault"
           ><input id="slip" type="checkbox" /> Simulate receiver slip</label
         >
+        <label>Playback speed<select id="pace"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+        <div id="sampling">
+          <label><input id="midpoints" type="checkbox" checked /> 240 Hz visual sampling</label>
+          <small>120 Hz solver · display refresh limits visible frames</small>
+          <label>Mass per side<select id="sampleMass"><option value="0.1">100 g</option><option value="0.25" selected>250 g</option><option value="0.5">500 g</option><option value="1">1 kg</option></select></label>
+          <button id="saveGrasp">Export verified pose · JSONL</button>
+          <small id="sampleNotice" role="status">Static load test per side · friction 0.6</small>
+        </div>
         <div class="row">
           <button id="play">Pause</button><button id="reset">Reset</button
           ><button id="view">Front View</button>
