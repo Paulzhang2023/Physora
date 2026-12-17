@@ -1,46 +1,48 @@
 <!doctype html>
-<html lang="zh">
-<script type="module" crossorigin src="./assets/index-xrfpnWSq.js"></script>
+<html lang="en">
+<script type="module" crossorigin src="./assets/index-B2tErneQ.js"></script>
 <link rel="stylesheet" crossorigin href="./assets/index-CEH60hLx.css">
 
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width, initial-scale=1"
-  /><link rel="icon" href="data:," /><title>双手协作 · Physora</title>
+  /><link rel="icon" href="data:," /><title>Bimanual Manipulation · Physora</title>
   <header>
-    <a href="../">◒ Physora</a> / 双手协作 <a href="../ASSETS.md">模型授权</a>
+    <a href="../">◒ Physora</a> / Bimanual Manipulation
+    <a href="../ASSETS.md">Model Licenses</a>
   </header>
   <main>
     <nav>
-      <button>底托侧扶</button><button>双臂环抱</button
-      ><button>机械臂交接</button><button>左右手换手</button
-      ><button>铰接折叠</button><button>拧瓶盖</button><button>插拔接头</button
-      ><button>螺丝刀</button><button>肺部听诊</button><button>模拟注射</button
-      ><button>递药片</button><button>葡萄剥皮</button>
+      <button>Support &amp; Stabilize</button><button>Bimanual Hug</button
+      ><button>Robot Handoff</button><button>Hand-to-Hand</button
+      ><button>Hinged Fold</button><button>Unscrew Cap</button
+      ><button>Mate Connector</button><button>Screwdriver</button
+      ><button>Lung Auscultation</button><button>Simulated Injection</button
+      ><button>Pill Handoff</button><button>Grape Peeling</button>
     </nav>
     <section>
       <article>
         <div id="stage"></div>
         <strong id="phase" role="status"></strong>
-        <div id="hint">拖动旋转视角 · 滚轮缩放</div>
+        <div id="hint">Drag to orbit · Scroll to zoom</div>
       </article>
       <aside>
         <div id="micro" hidden>
-          <h2>微型双臂</h2>
+          <h2>Micro Bimanual</h2>
           <label
-            >机械臂类型<select id="armType">
-              <option value="wrist">腕式微创机械臂</option>
-              <option value="straight">直杆精细机械臂</option>
+            >Arm Type<select id="armType">
+              <option value="wrist">Articulated Micro-Wrist</option>
+              <option value="straight">Straight Precision Arm</option>
             </select></label
           >
           <label
-            >B 端器械<select id="cutter">
-              <option value="blade">微型手术刀</option>
-              <option value="shears">微型剪刀</option>
+            >Side B Tool<select id="cutter">
+              <option value="blade">Micro-Scalpel</option>
+              <option value="shears">Micro-Shears</option>
             </select></label
           >
           <label
-            >模拟接触力 <output></output
+            >Simulated Contact Force <output></output
             ><input
               id="loadForce"
               type="range"
@@ -50,11 +52,12 @@
               step=".01"
           /></label>
           <label
-            >进给速度 <output></output
+            >Feed Rate <output></output
             ><input id="feed" type="range" min="1" max="6" value="4" step="1"
           /></label>
           <label
-            ><input id="clamp" type="checkbox" checked /> A 端夹住果皮</label
+            ><input id="clamp" type="checkbox" checked /> Side A clamps
+            peel</label
           >
           <p id="peelRead"></p>
         </div>
@@ -62,7 +65,7 @@
           <h2 id="role"></h2>
           <p id="readout"></p>
           <label
-            >模拟接触力 <output></output
+            >Simulated Contact Force <output></output
             ><input
               type="range"
               id="pressure"
@@ -72,50 +75,50 @@
               value="1"
           /></label>
         </div>
-        <h2 id="modelHeading">操作模型</h2>
+        <h2 id="modelHeading">Actors</h2>
         <div class="row">
-          <label>A · 画面左侧<select id="a"></select></label
-          ><label>B · 画面右侧<select id="b"></select></label>
+          <label>A · Left<select id="a"></select></label
+          ><label>B · Right<select id="b"></select></label>
         </div>
         <p id="note"></p>
         <label
-          >物体质量 <output></output
+          >Object Mass <output></output
           ><input id="mass" type="range" min=".5" max="4" step=".1" value="1.5"
         /></label>
         <label
-          >向内夹力 <output></output
+          >Inward Grip <output></output
           ><input id="grip" type="range" min="0" max="35" value="14"
         /></label>
         <div id="tools" hidden>
           <label
-            >A 固定握力 <output></output
+            >A Stabilizing Grip <output></output
             ><input id="holdA" type="range" min="0" max="32" value="18"
           /></label>
           <label
-            >B 操作握力 <output></output
+            >B Active Grip <output></output
             ><input id="holdB" type="range" min="0" max="32" value="16"
           /></label>
           <label
-            >操作阻力 <output></output
+            >Task Resistance <output></output
             ><input id="drag" type="range" min="50" max="180" value="100"
           /></label>
           <p id="travel"></p>
         </div>
         <label id="bias"
-          >B 承重比例 <output></output
+          >Side B Load Share <output></output
           ><input id="share" type="range" min="0" max="100" value="24"
         /></label>
         <label id="fold"
-          >折叠角度 <output></output
+          >Fold Angle <output></output
           ><input id="angle" type="range" min="0" max="155" value="68" /></label
         ><label id="fault"
-          ><input id="slip" type="checkbox" /> 模拟接收端滑移</label
+          ><input id="slip" type="checkbox" /> Simulate receiver slip</label
         >
         <div class="row">
-          <button id="play">暂停</button><button id="reset">重新开始</button
-          ><button id="view">正视图</button>
+          <button id="play">Pause</button><button id="reset">Reset</button
+          ><button id="view">Front View</button>
         </div>
-        <button id="detail">接触特写</button>
+        <button id="detail">Close-Up</button>
       </aside>
     </section>
     <footer>
@@ -124,7 +127,10 @@
     </footer>
     <p id="contacts" hidden></p>
     <small
-      >箭头表示合力，力矩以物体中心为参考分配。刚性抓持仿真，接触与承重反馈由模型近似，手指采用指骨包络与简化接触面，未模拟皮肤网格碰撞。仅供教学。</small
+      >Arrows show resultant forces; torques are resolved about the object
+      center. Rigid-grasp kinematic simulation with approximate contact and load
+      feedback; fingers use phalanx envelopes and simplified contact primitives
+      without skin-mesh collision. For educational demonstration only.</small
     >
   </main>
 </html>
