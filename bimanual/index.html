@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh">
-<script type="module" crossorigin src="./assets/index-DA6kZ9AW.js"></script>
-<link rel="stylesheet" crossorigin href="./assets/index-BKkoCPJe.css">
+<script type="module" crossorigin src="./assets/index-3-EFp4se.js"></script>
+<link rel="stylesheet" crossorigin href="./assets/index-CCoKhtd2.css">
 
   <meta charset="utf-8" /><meta
     name="viewport"
@@ -14,7 +14,8 @@
     <nav>
       <button>底托侧扶</button><button>双臂环抱</button
       ><button>机械臂交接</button><button>左右手换手</button
-      ><button>铰接折叠</button>
+      ><button>铰接折叠</button><button>拧瓶盖</button><button>插拔接头</button
+      ><button>螺丝刀</button>
     </nav>
     <section>
       <article>
@@ -37,6 +38,21 @@
           >向内夹力 <output></output
           ><input id="grip" type="range" min="0" max="35" value="14"
         /></label>
+        <div id="tools" hidden>
+          <label
+            >A 固定握力 <output></output
+            ><input id="holdA" type="range" min="0" max="32" value="18"
+          /></label>
+          <label
+            >B 操作握力 <output></output
+            ><input id="holdB" type="range" min="0" max="32" value="16"
+          /></label>
+          <label
+            >操作阻力 <output></output
+            ><input id="drag" type="range" min="50" max="180" value="100"
+          /></label>
+          <p id="travel"></p>
+        </div>
         <label id="bias"
           >B 承重比例 <output></output
           ><input id="share" type="range" min="0" max="100" value="24"
