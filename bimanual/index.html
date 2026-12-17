@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh">
-<script type="module" crossorigin src="./assets/index-3-EFp4se.js"></script>
-<link rel="stylesheet" crossorigin href="./assets/index-CCoKhtd2.css">
+<script type="module" crossorigin src="./assets/index-Ca_-yBsT.js"></script>
+<link rel="stylesheet" crossorigin href="./assets/index-D0re8hBx.css">
 
   <meta charset="utf-8" /><meta
     name="viewport"
@@ -15,7 +15,8 @@
       <button>底托侧扶</button><button>双臂环抱</button
       ><button>机械臂交接</button><button>左右手换手</button
       ><button>铰接折叠</button><button>拧瓶盖</button><button>插拔接头</button
-      ><button>螺丝刀</button>
+      ><button>螺丝刀</button><button>肺部听诊</button><button>模拟注射</button
+      ><button>递药片</button>
     </nav>
     <section>
       <article>
@@ -24,7 +25,21 @@
         <div id="hint">拖动旋转视角 · 滚轮缩放</div>
       </article>
       <aside>
-        <h2>操作模型</h2>
+        <div id="clinical" hidden>
+          <h2 id="role"></h2>
+          <p id="readout"></p>
+          <label
+            >模拟接触力 <output></output
+            ><input
+              type="range"
+              id="pressure"
+              min="0.3"
+              max="1.8"
+              step=".1"
+              value="1"
+          /></label>
+        </div>
+        <h2 id="modelHeading">操作模型</h2>
         <div class="row">
           <label>A · 画面左侧<select id="a"></select></label
           ><label>B · 画面右侧<select id="b"></select></label>
@@ -67,6 +82,7 @@
           <button id="play">暂停</button><button id="reset">重新开始</button
           ><button id="view">正视图</button>
         </div>
+        <button id="detail">接触特写</button>
       </aside>
     </section>
     <footer>
