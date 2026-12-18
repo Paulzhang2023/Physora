@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
-<script type="module" crossorigin src="./assets/index-CIMeFxOl.js"></script>
-<link rel="stylesheet" crossorigin href="./assets/index-6AJ5ir5l.css">
+<script type="module" crossorigin src="./assets/index-COVN7uz0.js"></script>
+<link rel="stylesheet" crossorigin href="./assets/index-DLPeWXDn.css">
 
   <meta charset="utf-8" /><meta
     name="viewport"
@@ -21,7 +21,7 @@
       ><button>Mate Connector</button><button>Screwdriver</button
       ><button>Lung Auscultation</button><button>Simulated Injection</button
       ><button>Pill Handoff</button><button>Grape Peeling</button>
-    <button>28-Axis Lab</button></nav>
+    <button>28-Axis Lab</button><button>Predict Grasp</button></nav>
     <section>
       <article>
         <div id="stage"></div>
@@ -29,6 +29,21 @@
         <div id="hint">Drag to orbit · Scroll to zoom</div>
       </article>
       <aside>
+<div id="poseLab" hidden>
+<h2>Predict Grasp</h2>
+<label>Model<select id="predictActor"><option value="emma_casual">Emma</option><option value="kenji_formal">Kenji</option><option value="aisha_formal">Aisha</option></select></label>
+<div class="row">
+<label>Object<select id="predictShape"><option value="sphere">Sphere</option><option value="cube">Cube</option><option value="step">Stepped</option></select></label>
+<label>Intent<select id="predictIntent"><option value="hold">Hold</option><option value="turn">Turn</option></select></label>
+</div>
+<label>Half-size <output>51 mm</output><input id="predictSize" type="range" min="36" max="60" value="51"></label>
+<label>Mass <output>400 g</output><input id="predictMass" type="range" min="100" max="1500" step="50" value="400"></label>
+<div class="offsets">Object offset · mm</div>
+<label>X <output>0</output><input id="predictX" type="range" min="-18" max="18" value="0"></label>
+<label>Y <output>0</output><input id="predictY" type="range" min="-20" max="20" value="0"></label>
+<label>Z <output>0</output><input id="predictZ" type="range" min="-18" max="18" value="0"></label>
+<div id="prediction" role="status"></div>
+</div>
 <div id="axisLab" hidden>
 <h2>Upper limb · 28 axes</h2>
 <label>Model<select id="axisModel"></select></label>
