@@ -29,6 +29,14 @@
     </script>
     <script type="module" crossorigin src="./lab-assets/index-Br9bJlLm.js"></script>
     <link rel="stylesheet" crossorigin href="./lab-assets/index-CewXMZIH.css">
+    <style>
+      header nav { white-space: nowrap; overflow-x: auto; }
+      @media (max-width: 920px) {
+        header .bar { flex-wrap: wrap; height: auto; gap: 0; padding-top: 10px; }
+        header nav { display: flex; order: 3; width: 100%; gap: 16px; }
+        header nav a { padding: 12px 0; }
+      }
+    </style>
   </head>
   <body>
     <header>
@@ -38,6 +46,7 @@
         >
         <nav>
           <a href="#lab" data-w="lab"></a
+          ><a href="./bimanual/">Bimanual</a
           ><a href="#missions" data-w="missions"></a
           ><a href="#tech" data-w="tech"></a
           ><a href="#people" data-w="wall"></a>
@@ -64,7 +73,6 @@
         <div>
           <h1>Interactive Lab <sup>0.4</sup></h1>
           <p data-w="intro"></p>
-          <a href="./bimanual/" style="width:fit-content;margin-top:10px;color:var(--blue);font-weight:600;font-size:14px">Bimanual Demo · 双手交互演示 ↗</a>
         </div>
         <div class="introActions">
           <a class="contest" href="#missions"
@@ -212,7 +220,6 @@
           ><span data-w="all"></span><i data-icon="arrow"></i
         ></a>
       </div>
-      <p><a href="./bimanual/">Bimanual manipulation · 双手协作 ↗</a></p>
       <div class="gallery"></div>
       <section class="info" id="tech">
         <h2 data-w="tech"></h2>
