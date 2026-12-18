@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<script type="module" crossorigin src="./assets/index-DHeJSYgD.js"></script>
+<script type="module" crossorigin src="./assets/index-CVjsPoFL.js"></script>
 <link rel="stylesheet" crossorigin href="./assets/index-D-899x_o.css">
 
   <meta charset="utf-8" /><meta
@@ -36,7 +36,7 @@
 <label>Object<select id="predictShape"><option value="sphere">Sphere</option><option value="cube">Cube</option><option value="step">Stepped</option><option value="cylinder">Cylinder</option><option value="handle">Handle</option><option value="offset">Off-center cube</option><option value="taper">Tapered mesh</option><option value="groove">Grooved block</option><option value="flange">Flanged cylinder</option></select></label>
 <label>Intent<select id="predictIntent"><option value="hold">Hold</option><option value="turn">Turn</option></select></label>
 </div>
-<label>Preview<select id="predictLift"><option value="static">Static grasp</option><option value="lift">Lift 12 mm and return</option></select></label>
+<label>Preview<select id="predictLift"><option value="static">Static grasp</option><option value="lift">Lift 12 mm and return</option><option value="cycle">Full grasp cycle · 9 phases</option></select></label>
 <label>Half-size <output>51 mm</output><input id="predictSize" type="range" min="36" max="60" value="51"></label>
 <label>Mass <output>400 g</output><input id="predictMass" type="range" min="100" max="1500" step="50" value="400"></label>
 <div class="offsets">Object offset · mm</div>
@@ -44,6 +44,9 @@
 <label>Y <output>0</output><input id="predictY" type="range" min="-20" max="20" value="0"></label>
 <label>Z <output>0</output><input id="predictZ" type="range" min="-18" max="18" value="0"></label>
 <div id="prediction" role="status"></div>
+<div id="cyclePanel" hidden>
+<progress id="cycleProgress" aria-label="Grasp cycle"></progress> <button type="button" id="cycleToggle">Pause</button>
+<div>Tips ≤ 2 mm · thumb to little</div><div id="cycleTips"></div></div>
 <div id="fingerReport" hidden><table><caption>Contact steps · predicted / verified</caption><thead><tr><th>12 steps</th><th>Right</th><th>Left</th></tr></thead><tbody></tbody></table>Amber marks a mismatch on any lift step.</div>
 </div>
 <div id="axisLab" hidden>
