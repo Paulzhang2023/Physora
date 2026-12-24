@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Physora · 五指抓握实验</title>
+    <script type="module" crossorigin src="./assets/index-qYxvUaUx.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C7tS4Xn7.css">
+  </head>
+  <body>
+    <header>
+      <strong><i>◈</i> Physora</strong><span>物理实验室　 /　 自适应接触</span
+      ><small>实验 06　 ·　 60 Hz</small> <a id="language"></a>
+    </header>
+    <main>
+      <nav class="lab-links" aria-label="Experiments">
+        <a href="../?scene=robot#tabs">Robot arm</a
+        ><a href="../?scene=human#tabs">Human reach</a
+        ><a href="../?scene=team#tabs">Shared lift</a
+        ><a href="../?scene=grip#tabs">Soft grip</a
+        ><a href="../?scene=walk#tabs">Walking</a
+        ><a href="../?scene=avoid#tabs">Avoidance</a
+        ><a href="../?scene=multi#tabs">Multi-grip</a
+        ><a href="../bimanual/">Bimanual</a
+        ><a aria-current="page" href="./">Hand Grip</a>
+      </nav>
+      <section class="intro">
+        <div>
+          <small>HAND MECHANICS　 /　 06</small>
+          <h1>五指摩擦抓握</h1>
+        </div>
+        <div class="options" id="presets">
+          <button data-mu=".6" class="on">标准摩擦　0.6</button
+          ><button data-mu=".2">低摩擦　0.2</button
+          ><button data-mu="0">无摩擦</button>
+        </div>
+      </section>
+      <div class="scenario">
+        <label
+          >抓握场景
+          <select id="fixture">
+            <option value="bottle">Emma 右手 · 偏心瓶</option>
+            <option value="cylinder">关节模型 · 圆柱</option>
+          </select></label
+        >
+        <label
+          >悬停前松开
+          <select id="loss">
+            <option value="-1">保持五指</option>
+            <option value="2" selected>中指</option>
+            <option value="1">食指</option>
+            <option value="3">无名指</option>
+            <option value="4">小指</option>
+            <option value="0">拇指</option>
+            <option value="2,3">中指 + 无名指</option>
+            <option value="1,4">食指 + 小指</option>
+            <option value="1,2">食指 + 中指</option>
+          </select></label
+        >
+        <label><input type="checkbox" id="retry" checked />脱手后自动回抓</label
+        ><span id="balance" aria-live="polite"></span>
+      </div>
+      <div class="layout">
+        <section class="stage">
+          <div id="view">
+            <div class="badge" id="phase">正在求解…</div>
+            <div class="views">
+              <button id="thumb">拇指侧</button><button id="wide">全身</button
+              ><button id="top">俯视</button><button id="home">复位视角</button>
+            </div>
+            <div class="hint">拖动旋转 · 滚轮缩放</div>
+            <div class="layers">
+              <label><input type="checkbox" id="showTiles" checked />瓦片</label
+              ><label><input type="checkbox" id="showPads" checked />触点</label
+              ><label
+                ><input type="checkbox" id="showHand" checked />手部</label
+              >
+            </div>
+          </div>
+          <div class="timeline">
+            <button id="play" aria-label="播放或暂停">▶</button>
+            <div>
+              <input
+                id="seek"
+                type="range"
+                min="0"
+                max="359"
+                value="198"
+                aria-label="回放进度"
+              />
+              <div id="marks"></div>
+            </div>
+            <output id="time">0.00 s</output>
+          </div>
+        </section>
+        <aside>
+          <div class="numbers">
+            <div>物体升高<b id="height">—</b></div>
+            <div>总法向力<b id="force">—</b></div>
+          </div>
+          <h2>各指法向力 <em>N</em></h2>
+          <div id="bars"></div>
+          <h2>握持区展开图 <em id="tileCount"></em></h2>
+          <canvas id="atlas" width="600" height="250"></canvas>
+          <div class="legend">
+            <span>估算峰压</span><i></i><output id="peak"></output>
+          </div>
+          <div class="detail" id="detail"></div>
+        </aside>
+      </div>
+      <footer>
+        80 g 自由刚体　 ·　 15 段指骨　 ·　 73 点皮肤采样　 ·　 指腹控制 120
+        Hz　 ·　 刚体 480 Hz <span>压力由指腹受力和名义面积估算</span>
+      </footer>
+    </main>
+  </body>
+</html>
