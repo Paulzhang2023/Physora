@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
-<script type="module" crossorigin src="./assets/index-D6CiPFez.js"></script>
-<link rel="stylesheet" crossorigin href="./assets/index-DBS36sFq.css">
+<script type="module" crossorigin src="./assets/index-DfmtJg18.js"></script>
+<link rel="stylesheet" crossorigin href="./assets/index-Cs1y8lWX.css">
 
   <meta charset="utf-8" /><meta
     name="viewport"
@@ -9,7 +9,6 @@
   /><link rel="icon" href="data:," /><title>
     Bimanual Manipulation · Physora
   </title>
-  <style id="hand-grid">.sceneLinks{grid-template-columns:repeat(9,minmax(0,1fr))}@media(max-width:730px){.sceneLinks{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
   <header class="site">
     <div class="bar">
       <a class="brand" href="../"><img src="../orbit.svg" width="37" height="37" alt="">Physora</a>
@@ -40,7 +39,7 @@
       ><button>Mate Connector</button><button>Screwdriver</button
       ><button>Lung Auscultation</button><button>Simulated Injection</button
       ><button>Pill Handoff</button><button>Grape Peeling</button>
-    <button>28-Axis Lab</button><button>Predict Grasp</button></nav>
+    <button>28-Axis Lab</button><button>Predict Grasp</button><button>Rapid Approach</button></nav>
     <section>
       <article>
         <div id="stage"></div>
@@ -48,6 +47,16 @@
         <div id="hint">Drag to orbit · Scroll to zoom</div>
       </article>
       <aside>
+<div id="approachLab" hidden>
+<h2>Rapid Approach</h2>
+<label>Target · 400 g<select id="reachShape">
+<option value="sphere">Sphere</option><option value="cube">Cube</option><option value="cylinder">Cylinder</option><option value="step">Stepped block</option><option value="handle">Handle</option><option value="taper">Tapered mesh</option>
+</select></label>
+<div id="reachInfo"><b id="reachPhase"></b><div id="reachRange"></div><div id="reachTips"></div><div id="reachDistance"></div></div>
+<label>Motion <output id="reachTime"></output><input type="range" id="reachSeek" min="0" max="360" value="0"></label>
+<div id="reachMarks"><button>Stride</button><button>Scan</button><button>Grip</button><button>Lift</button></div>
+<div class="row"><button id="reachPlay">Pause</button><label><input type="checkbox" id="reachCamera" checked> Auto zoom</label></div>
+</div>
 <div id="poseLab" hidden>
 <h2>Predict Grasp</h2>
 <label>Model<select id="predictActor"><option value="emma_casual">Emma</option><option value="kenji_formal">Kenji</option><option value="aisha_formal">Aisha</option></select></label>
