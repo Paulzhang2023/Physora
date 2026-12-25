@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Natural Hand · Adaptive Hand Lab | Physora</title>
+    <link rel="icon" href="../orbit.svg" />
+    <script type="module" crossorigin src="./assets/index-DTwLplAd.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DV-bSN2K.css">
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="../"
+          ><img src="../orbit.svg" width="32" height="32" />Physora</a
+        ><a href="../bimanual/#approach">Rapid Approach ↗</a
+        ><a href="../hand/">Hand Grip ↗</a><a id="lang"></a>
+      </nav>
+    </header>
+    <main>
+      <div class="title">
+        <div>
+          <small>C5　 /　 NATURAL HAND　 ·　 天然手</small>
+          <h1>Adaptive Hand Lab</h1>
+        </div>
+        <div id="actions"></div>
+      </div>
+      <div class="grid">
+        <section id="stage">
+          <div id="view"></div>
+          <strong id="status">Loading Emma…</strong>
+          <div id="tools">
+            <button id="xray" aria-pressed="false"></button
+            ><button id="camera"></button>
+          </div>
+          <div id="caption"></div>
+          <div id="metrics"></div>
+        </section>
+        <aside>
+          <div class="row">
+            <b id="setup"></b
+            ><select id="shape"></select>
+          </div>
+          <div id="sliders"></div>
+          <div class="row">
+            <label for="loss" id="lossName"></label
+            ><select id="loss"></select>
+          </div>
+          <div class="row">
+            <label
+              ><input type="checkbox" checked id="feedback" /><span
+                id="local"
+              ></span></label
+            ><label
+              ><input type="checkbox" checked id="pulse" /><span
+                id="shock"
+              ></span
+            ></label>
+          </div>
+          <hr />
+          <div class="row"><b id="channels"></b><small>5 × 5　 kPa</small></div>
+          <div id="pads"></div>
+          <div class="row note">
+            <span id="scale"></span><span class="ramp"></span> 120+
+          </div>
+        </aside>
+        <section class="timeline">
+          <div class="row">
+            <button id="play" disabled>▶</button><output id="clock"></output
+            ><span class="legend" id="legend"></span>
+          </div>
+          <canvas id="plot"></canvas
+          ><input
+            id="time"
+            aria-label="Replay"
+            type="range"
+            min="0"
+            max="300"
+            value="0"
+          />
+        </section>
+      </div>
+      <div id="layers"></div>
+      <details id="morph">
+        <summary id="calibrate"></summary>
+        <div id="digits"></div>
+      </details>
+      <details>
+        <summary id="about"></summary>
+        <p id="desc"></p>
+        <div id="sizes"></div>
+        <a href="../ASSETS.md">Model licenses ↗</a>
+      </details>
+    </main>
+  </body>
+</html>
