@@ -6,7 +6,14 @@
 
 [ロードマップ Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.ja.md) · [開発ログ Development Log](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.ja.md)
 
-**[オンラインデモ](https://paulzhang2023.github.io/Physora/)** · [双腕搬送](https://paulzhang2023.github.io/Physora/?dual) · [計画の検証](https://paulzhang2023.github.io/Physora/?plan)
+**[すべての実験](https://paulzhang2023.github.io/Physora/?lang=ja)** · [双腕搬送](https://paulzhang2023.github.io/Physora/?dual) · [計画の検証](https://paulzhang2023.github.io/Physora/?plan)
+
+ブラウザで体験できます。公開内容は資料と検証記録で、ソースと npm パッケージは準備中です。
+
+| [適応型ハンド](https://paulzhang2023.github.io/Physora/adaptive-hand-lab/) | [歩行](https://paulzhang2023.github.io/Physora/?scene=walk&cadence=105&rate=1&lang=ja) | [協調搬送](https://paulzhang2023.github.io/Physora/?scene=team&lang=ja) |
+| --- | --- | --- |
+| [![適応型ハンド](https://paulzhang2023.github.io/Physora/demo-natural.jpg)](https://paulzhang2023.github.io/Physora/adaptive-hand-lab/) | [![歩行](https://paulzhang2023.github.io/Physora/demo-walk.jpg)](https://paulzhang2023.github.io/Physora/?scene=walk&cadence=105&rate=1&lang=ja) | [![協調搬送](https://paulzhang2023.github.io/Physora/demo-team.jpg)](https://paulzhang2023.github.io/Physora/?scene=team&lang=ja) |
+| 物体を変えて指の動きを観察。 | 歩調を変えて足の接地を確認。 | 重心を動かして荷重の分担を確認。 |
 
 ---
 

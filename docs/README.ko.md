@@ -6,7 +6,14 @@
 
 [로드맵 Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.ko.md) · [개발 로그 Development Log](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.ko.md)
 
-**[온라인 데모](https://paulzhang2023.github.io/Physora/)** · [양팔 운반](https://paulzhang2023.github.io/Physora/?dual) · [계획 검증](https://paulzhang2023.github.io/Physora/?plan)
+**[모든 실험](https://paulzhang2023.github.io/Physora/?lang=ko)** · [양팔 운반](https://paulzhang2023.github.io/Physora/?dual) · [계획 검증](https://paulzhang2023.github.io/Physora/?plan)
+
+브라우저에서 체험하세요. 현재 문서와 검증 기록을 공개하며 소스와 npm 패키지는 준비 중입니다.
+
+| [적응형 손](https://paulzhang2023.github.io/Physora/adaptive-hand-lab/) | [보행](https://paulzhang2023.github.io/Physora/?scene=walk&cadence=105&rate=1&lang=ko) | [협동 운반](https://paulzhang2023.github.io/Physora/?scene=team&lang=ko) |
+| --- | --- | --- |
+| [![적응형 손](https://paulzhang2023.github.io/Physora/demo-natural.jpg)](https://paulzhang2023.github.io/Physora/adaptive-hand-lab/) | [![보행](https://paulzhang2023.github.io/Physora/demo-walk.jpg)](https://paulzhang2023.github.io/Physora/?scene=walk&cadence=105&rate=1&lang=ko) | [![협동 운반](https://paulzhang2023.github.io/Physora/demo-team.jpg)](https://paulzhang2023.github.io/Physora/?scene=team&lang=ko) |
+| 물체에 따라 손가락이 굽는 모습을 관찰하세요. | 보행 빈도를 바꿔 보세요. | 무게 중심에 따른 하중 분배를 확인하세요. |
 
 ---
 

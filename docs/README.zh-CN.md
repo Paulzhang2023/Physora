@@ -6,7 +6,14 @@
 
 [开发路线 Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.zh-CN.md) · [开发日志 Development Log](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.zh-CN.md)
 
-**[在线体验](https://paulzhang2023.github.io/Physora/)** · [双臂搬运](https://paulzhang2023.github.io/Physora/?dual) · [计划校验](https://paulzhang2023.github.io/Physora/?plan)
+**[浏览全部实验](https://paulzhang2023.github.io/Physora/?lang=zh-CN)** · [双臂搬运](https://paulzhang2023.github.io/Physora/?dual) · [计划校验](https://paulzhang2023.github.io/Physora/?plan)
+
+可直接在浏览器体验。公开仓库目前提供文档与验证记录，源码和 npm 包尚未发布。
+
+| [天然手实验室](https://paulzhang2023.github.io/Physora/adaptive-hand-lab/?lang=zh) | [人体步态](https://paulzhang2023.github.io/Physora/?scene=walk&cadence=105&rate=1&lang=zh-CN) | [人机协作搬运](https://paulzhang2023.github.io/Physora/?scene=team&lang=zh-CN) |
+| --- | --- | --- |
+| [![天然手实验室](https://paulzhang2023.github.io/Physora/demo-natural.jpg)](https://paulzhang2023.github.io/Physora/adaptive-hand-lab/?lang=zh) | [![人体步态](https://paulzhang2023.github.io/Physora/demo-walk.jpg)](https://paulzhang2023.github.io/Physora/?scene=walk&cadence=105&rate=1&lang=zh-CN) | [![人机协作搬运](https://paulzhang2023.github.io/Physora/demo-team.jpg)](https://paulzhang2023.github.io/Physora/?scene=team&lang=zh-CN) |
+| 切换物体，观察每根手指怎样收拢。 | 改变步频，观察双脚交替落地。 | 移动重心，观察人和机械臂如何分担重量。 |
 
 ---
 

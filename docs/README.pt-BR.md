@@ -6,7 +6,14 @@
 
 [Roteiro Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.pt-BR.md) · [Registro de Desenvolvimento Development Log](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.pt-BR.md)
 
-**[Demonstração online](https://paulzhang2023.github.io/Physora/)** · [Transporte com dois braços](https://paulzhang2023.github.io/Physora/?dual) · [Validação de planos](https://paulzhang2023.github.io/Physora/?plan)
+**[Ver experimentos](https://paulzhang2023.github.io/Physora/?lang=pt-BR)** · [Transporte com dois braços](https://paulzhang2023.github.io/Physora/?dual) · [Validação de planos](https://paulzhang2023.github.io/Physora/?plan)
+
+Teste no navegador. O repositório publica documentação e registros de validação. Código e pacotes npm em preparação.
+
+| [Mão adaptativa](https://paulzhang2023.github.io/Physora/adaptive-hand-lab/) | [Marcha humana](https://paulzhang2023.github.io/Physora/?scene=walk&cadence=105&rate=1&lang=pt-BR) | [Elevação conjunta](https://paulzhang2023.github.io/Physora/?scene=team&lang=pt-BR) |
+| --- | --- | --- |
+| [![Mão adaptativa](https://paulzhang2023.github.io/Physora/demo-natural.jpg)](https://paulzhang2023.github.io/Physora/adaptive-hand-lab/) | [![Marcha humana](https://paulzhang2023.github.io/Physora/demo-walk.jpg)](https://paulzhang2023.github.io/Physora/?scene=walk&cadence=105&rate=1&lang=pt-BR) | [![Elevação conjunta](https://paulzhang2023.github.io/Physora/demo-team.jpg)](https://paulzhang2023.github.io/Physora/?scene=team&lang=pt-BR) |
+| Troque o objeto e observe os dedos. | Ajuste a cadência e observe os passos. | Mova o centro de massa e compare as cargas. |
 
 ---
 

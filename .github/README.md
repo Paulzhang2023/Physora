@@ -6,7 +6,14 @@
 
 [Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/ROADMAP.md) · [Development Log](https://github.com/Paulzhang2023/Physora/blob/main/DEVELOPMENT.md)
 
-**[Live demo](https://paulzhang2023.github.io/Physora/)** · [Dual-arm carry](https://paulzhang2023.github.io/Physora/?dual) · [Plan validation](https://paulzhang2023.github.io/Physora/?plan)
+**[Explore all experiments](https://paulzhang2023.github.io/Physora/?lang=en)** · [Dual-arm carry](https://paulzhang2023.github.io/Physora/?dual) · [Plan validation](https://paulzhang2023.github.io/Physora/?plan)
+
+Try the simulations in your browser. The public repository contains documentation and validation logs. Source code and npm packages are still in preparation.
+
+| [Adaptive Hand Lab](https://paulzhang2023.github.io/Physora/adaptive-hand-lab/) | [Human gait](https://paulzhang2023.github.io/Physora/?scene=walk&cadence=105&rate=1&lang=en) | [Shared lift](https://paulzhang2023.github.io/Physora/?scene=team&lang=en) |
+| --- | --- | --- |
+| [![Adaptive Hand Lab](https://paulzhang2023.github.io/Physora/demo-natural.jpg)](https://paulzhang2023.github.io/Physora/adaptive-hand-lab/) | [![Human gait](https://paulzhang2023.github.io/Physora/demo-walk.jpg)](https://paulzhang2023.github.io/Physora/?scene=walk&cadence=105&rate=1&lang=en) | [![Shared lift](https://paulzhang2023.github.io/Physora/demo-team.jpg)](https://paulzhang2023.github.io/Physora/?scene=team&lang=en) |
+| Change the object and watch the fingers close. | Adjust cadence and follow each footfall. | Shift the load between a person and a robot. |
 
 ---
 

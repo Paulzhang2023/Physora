@@ -8,7 +8,14 @@
 
 [خارطة الطريق Roadmap](https://github.com/Paulzhang2023/Physora/blob/main/docs/ROADMAP.ar.md) · [سجل التطوير Development Log](https://github.com/Paulzhang2023/Physora/blob/main/docs/DEVELOPMENT.ar.md)
 
-**[عرض مباشر](https://paulzhang2023.github.io/Physora/)** · [النقل بذراعين](https://paulzhang2023.github.io/Physora/?dual) · [التحقق من الخطط](https://paulzhang2023.github.io/Physora/?plan)
+**[جميع التجارب](https://paulzhang2023.github.io/Physora/?lang=ar)** · [النقل بذراعين](https://paulzhang2023.github.io/Physora/?dual) · [التحقق من الخطط](https://paulzhang2023.github.io/Physora/?plan)
+
+جرّب المحاكاة في المتصفح. يضم المستودع الوثائق وسجلات التحقق. الشفرة وحزم npm قيد الإعداد.
+
+| [اليد التكيفية](https://paulzhang2023.github.io/Physora/adaptive-hand-lab/) | [المشي](https://paulzhang2023.github.io/Physora/?scene=walk&cadence=105&rate=1&lang=ar) | [الرفع المشترك](https://paulzhang2023.github.io/Physora/?scene=team&lang=ar) |
+| --- | --- | --- |
+| [![اليد التكيفية](https://paulzhang2023.github.io/Physora/demo-natural.jpg)](https://paulzhang2023.github.io/Physora/adaptive-hand-lab/) | [![المشي](https://paulzhang2023.github.io/Physora/demo-walk.jpg)](https://paulzhang2023.github.io/Physora/?scene=walk&cadence=105&rate=1&lang=ar) | [![الرفع المشترك](https://paulzhang2023.github.io/Physora/demo-team.jpg)](https://paulzhang2023.github.io/Physora/?scene=team&lang=ar) |
+| غيّر الجسم وراقب الأصابع. | غيّر وتيرة المشي وراقب الخطوات. | حرّك مركز الكتلة وقارن الأحمال. |
 
 ---
 
