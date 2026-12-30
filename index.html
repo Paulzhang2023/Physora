@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Physora Interactive Lab · Challenge &amp; Community</title>
-    <meta property="og:title" content="Physora Interactive Lab" />
+    <title>Physora · Interactive 3D motion and contact simulation</title>
+    <meta property="og:title" content="Physora · Physics in motion" />
     <meta
       property="og:image"
-      content="https://paulzhang2023.github.io/Physora/arm.jpg"
+      content="https://paulzhang2023.github.io/Physora/demo-share.jpg"
     />
     <meta
       property="og:description"
@@ -16,7 +16,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="description"
-      content="Drag a robot's target, explore human reach and coordinate a shared lift in interactive 3D motion experiments."
+      content="Explore human gait, five-finger grasping and robot motion in interactive 3D simulations in your browser."
     />
     <link rel="icon" href="./orbit.svg" type="image/svg+xml" />
     <script>
@@ -40,11 +40,10 @@
       @media(max-width:1100px){ #tabs a { flex-direction:column; gap:6px; font-size:13px; } }
       @media(max-width:730px){ #tabs { grid-template-columns:repeat(3,minmax(0,1fr)); } #tabs a { font-size:12px; gap:4px; min-height:50px; } }
     </style>
-    <script type="module" crossorigin src="./lab-assets/index-B_TKrdyQ.js"></script>
-    <link rel="stylesheet" crossorigin href="./lab-assets/index-CewXMZIH.css">
+    <script type="module" crossorigin src="./lab-assets/index-JuKsFb_K.js"></script>
   </head>
   <body>
-    <header>
+    <template><header>
       <div class="wrap bar">
         <a class="brand" href="./"
           ><img src="./orbit.svg" width="37" height="37" alt="" />Physora</a
@@ -271,7 +270,7 @@
         ><img src="./orbit.svg" width="28" height="28" alt="" />Physora</a
       ><a id="feedback" data-w="feedback"></a
       ><a href="https://github.com/Paulzhang2023/Physora">GitHub ↗</a>
-    </footer>
-    <noscript>Enable JavaScript to run Physora Interactive Lab.</noscript>
+    </footer></template>
+    <noscript><h1>Physora</h1><p>Enable JavaScript to run the 3D simulations.</p><a href="./adaptive-hand-lab/">Adaptive Hand Lab</a> · <a href="./?scene=walk">Human gait</a> · <a href="./?scene=team">Shared lift</a> · <a href="https://github.com/Paulzhang2023/Physora">Project documentation</a></noscript>
   </body>
 </html>
